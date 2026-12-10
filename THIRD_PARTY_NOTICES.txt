@@ -238,3 +238,18 @@ and docs/PROVENANCE.md for source and modification details.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+--------------------------------------------------------------------------------
+CyberStrikeAI skills (skills/: active-directory-attack, ai-llm-app-attack,
+attack-surface-recon, binary-mobile-reversing, blockchain-contract-attack,
+capability-primitive-search, cloud-attack-methods, component-vuln-intel,
+initial-access-phishing, pentest-agent-os, pentest-blackboard,
+pentest-output-standards, pentest-verification, post-exploitation,
+proxy-tool-bootstrap, redteam-opsec, source-code-hunting,
+specialized-attack-playbooks, web-attack-methods, wireless-hardware-attack,
+zero-day-discovery)
+
+Source: https://github.com/sunguofu19883/CyberStrike-AI (commit b6f75571)
+License: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+Modified: removed one section of specialized-attack-playbooks and the
+reference to the unlimited-attack-scope skill from pentest-agent-os.
