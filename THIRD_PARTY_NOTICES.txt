@@ -281,3 +281,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------------
+elite-0day-researcher skill (skills/elite-0day-researcher)
+
+Source: https://github.com/eppser/elite-0day-researcher (commit 54ed3e7), by Sergej Epp
+License: none stated in the source repository at time of import.
