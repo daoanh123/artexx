@@ -287,3 +287,21 @@ elite-0day-researcher skill (skills/elite-0day-researcher)
 
 Source: https://github.com/eppser/elite-0day-researcher (commit 54ed3e7), by Sergej Epp
 License: none stated in the source repository at time of import.
+
+--------------------------------------------------------------------------------
+Additional third-party skills (skills/), imported 2026-12-10. Full list of imported
+directories per source is in skills/THIRD_PARTY_SKILLS.md.
+
+- https://github.com/elementalsouls/Claude-OSINT (commit c359ec1)
+- https://github.com/elementalsouls/Claude-BugHunter (commit d4a12c9)
+- https://github.com/SnailSploit/Claude-Red (commit 6196ba7)
+- https://github.com/BrownFineSecurity/iothackbot (commit 2a26d17)
+- https://github.com/ADScanPro/Claude-AD (commit 73efec5)
+- https://github.com/x-glacier/kali-pentest (commit 43138c5)
+- https://github.com/incogbyte/android-reverse-engineering-claude-skill (commit 68ba6ce)
+- https://github.com/mukul975/Anthropic-Cybersecurity-Skills (commit 87435c9)
+
+Licenses: Claude-OSINT and Claude-BugHunter: MIT (code) + CC BY 4.0 (content);
+Claude-Red, iothackbot, Claude-AD: MIT; kali-pentest, Anthropic-Cybersecurity-Skills:
+Apache-2.0; android-reverse-engineering-claude-skill: Unlicense. Each source license
+text is reproduced in skills/THIRD_PARTY_SKILLS.md.
