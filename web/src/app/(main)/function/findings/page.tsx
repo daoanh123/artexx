@@ -54,7 +54,7 @@ import type {
 import { cn } from "@/lib/utils";
 
 import { AssetTree, assetPathOf } from "./_components/asset-tree";
-import { exportStyleLabels, FINDING_EXPORT_STYLES, type FindingExportStyle } from "./_components/export-style";
+import { FINDING_EXPORT_STYLES, type FindingExportStyle } from "./_components/export-style";
 import {
   FINDING_STATUSES,
   type FindingEdit,
@@ -1263,13 +1263,13 @@ export default function FindingsPage() {
 
             {exportFormat.startsWith("md-") && (
               <div className="flex flex-col gap-2">
-                <span className="text-muted-foreground text-xs">{exportStyleLabels(swLocale).label}</span>
+                <span className="text-muted-foreground text-xs">{swt("app.findingExportLayout")}</span>
                 <Select value={exportStyle} onValueChange={(v) => setExportStyle(v as FindingExportStyle)}>
-                  <SelectTrigger aria-label={exportStyleLabels(swLocale).label} className="w-full">
+                  <SelectTrigger aria-label={swt("app.findingExportLayout")} className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="default">{exportStyleLabels(swLocale).defaultStyle}</SelectItem>
+                    <SelectItem value="default">{swt("app.findingExportLayoutDefault")}</SelectItem>
                     {FINDING_EXPORT_STYLES.map((p) => (
                       <SelectItem key={p.id} value={p.id}>
                         {p.name}
@@ -1278,7 +1278,7 @@ export default function FindingsPage() {
                   </SelectContent>
                 </Select>
                 {exportStyle !== "default" && (
-                  <span className="text-muted-foreground text-xs">{exportStyleLabels(swLocale).help}</span>
+                  <span className="text-muted-foreground text-xs">{swt("app.findingExportLayoutHelp")}</span>
                 )}
               </div>
             )}

@@ -3584,6 +3584,10 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "Error al exportar: {status}",
   reportFailedStatus: "Error de informe: {status}",
   mockDownloadContent: "(demostración) Contenido de descarga de ejemplo para {path}.",
+  findingExportLayout: "Formato del informe",
+  findingExportLayoutDefault: "ScopeWeaver (predeterminado)",
+  findingExportLayoutHelp:
+    "Los formatos de plataforma siguen el formulario de envío de cada plataforma, en inglés. Las secciones que faltan en el informe guardado se marcan como TODO.",
 };
 
 import type { en as commonSource } from "./common.ts";
