@@ -206,9 +206,12 @@ export const english: Record<keyof typeof englishSource, string> = {
 import type { en as interfaceSource } from "./interface.ts";
 
 const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
-  fuzzyDomainHelp: "ドメイン（部分一致）は、ラベル全体で照合します。ブロック：.gov は x.gov と x.gov.uk に一致しますが、a.government.com には一致しません。許可：juice-shop.internal はそれ自体と a.juice-shop.internal に一致しますが、juice-shop.internal2 や juice-shop.internal.attacker.com には一致しません。",
-  assetRulesBoundaryNote: "資産の許可／ブロックルールは、記録（insert_assets、add_intent、エージェントによるスコープの書き込み）のみを制限し、ネットワーク呼び出しは止めません。タスクルールはタスク内でのみ適用され、チャットにはグローバルのブロックルールのみが適用されます。",
-  scopeBoundaryNote: "会社／タスクのスコープは、宣言したテスト範囲です。プロンプトの指針と、資産の記録・カバレッジのフィルターに使われ、ネットワーク境界ではありません。範囲外へのツール呼び出し（WebFetch、Bash など）を止めるには、インターセプトルールが必要です。組み込みの破壊的コマンドルール以外は、既定では設定されていません。",
+  fuzzyDomainHelp:
+    "ドメイン（部分一致）は、ラベル全体で照合します。ブロック：.gov は x.gov と x.gov.uk に一致しますが、a.government.com には一致しません。許可：juice-shop.internal はそれ自体と a.juice-shop.internal に一致しますが、juice-shop.internal2 や juice-shop.internal.attacker.com には一致しません。",
+  assetRulesBoundaryNote:
+    "資産の許可／ブロックルールは、記録（insert_assets、add_intent、エージェントによるスコープの書き込み）のみを制限し、ネットワーク呼び出しは止めません。タスクルールはタスク内でのみ適用され、チャットにはグローバルのブロックルールのみが適用されます。",
+  scopeBoundaryNote:
+    "会社／タスクのスコープは、宣言したテスト範囲です。プロンプトの指針と、資産の記録・カバレッジのフィルターに使われ、ネットワーク境界ではありません。範囲外へのツール呼び出し（WebFetch、Bash など）を止めるには、インターセプトルールが必要です。組み込みの破壊的コマンドルール以外は、既定では設定されていません。",
   chatContext: "コンテキスト",
   chatContextEstimated: "推定",
   chatContextMeasured: "測定済み",
@@ -1078,7 +1081,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0759: "完全削除",
   m0760: "この探索方針と、これだけを根拠とする下流ノードを物理的に削除します",
   m0761: "この探索方針だけを根拠とするものが対象です",
-  m0762: "（孤立データを防ぐため末端まで連鎖削除します）。共有ノード、継承ノード、目標、ルートタスクの事実は保持します。",
+  m0762:
+    "（孤立データを防ぐため末端まで連鎖削除します）。共有ノード、継承ノード、目標、ルートタスクの事実は保持します。",
   m0763: "この操作は元に戻せません。",
   m0764: "プランナーに削除を通知し、それに基づいて再計画します。",
   m0765: "論理削除",
@@ -1503,7 +1507,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1165: "ルールを削除しました",
   m1166: "資産のブロック",
   m1167: "グローバル資産ブロックリスト：一致するドメイン、IP、URL、サブネットの資産記録をフィルターします",
-  m1168: "ドメイン、IP、URL の完全一致／部分一致と CIDR サブネットに対応しています。組み込みの資産ブロックルールは、政府（.gov / .gov.cn）と教育（.edu / .edu.cn）のドメインを対象とします。",
+  m1168:
+    "ドメイン、IP、URL の完全一致／部分一致と CIDR サブネットに対応しています。組み込みの資産ブロックルールは、政府（.gov / .gov.cn）と教育（.edu / .edu.cn）のドメインを対象とします。",
   m1169: "新しいルール",
   m1170: "資産の禁止ルールはまだありません",
   m1171: "最初のルールを作成",
@@ -3367,7 +3372,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2885: "このドメインと、そのすべてのサブドメイン",
   m2886: "この探索方針を削除済みとしてマークし、理由を記録します。そのノード、実行記録、登録済みの事実、脆弱性は",
   m2887: "。プランナーはユーザーによる削除とその理由を受け取り、それに基づいて再計画します。",
-  m2888: "データと追跡可能性を保持"
+  m2888: "データと追跡可能性を保持",
 };
 
 export { interfaceMessages as interface };
@@ -3378,7 +3383,8 @@ export const providers: Record<keyof typeof providersSource, string> = {
   chooseTemplate: "テンプレートを選択…",
   general: "Z.ai GLM-5.3 · General API（推奨）",
   coding: "Z.ai GLM-5.3 · Coding Plan（参考）",
-  introduction: "テンプレートは新規プロファイルの欄を入力するだけで、保存や有効化は行いません。クラウドのテンプレートは入力済みのキーを保持し、Ollama と SDK のテンプレートは消去します。Ollama はインストール済みモデルを自動取得しますが、SDK は「モデルを読み込む」を押したときに取得します。SDK はプロキシとセッションヘッダーの設定も消去します。他の設定は引き続き編集できます。",
+  introduction:
+    "テンプレートは新規プロファイルの欄を入力するだけで、保存や有効化は行いません。クラウドのテンプレートは入力済みのキーを保持し、Ollama と SDK のテンプレートは消去します。Ollama はインストール済みモデルを自動取得しますが、SDK は「モデルを読み込む」を押したときに取得します。SDK はプロキシとセッションヘッダーの設定も消去します。他の設定は引き続き編集できます。",
   generalHelp:
     "General API のエンドポイントと API 課金を使用します。Coding Plan のサブスクリプション枠とは別です。Z.ai アカウントのモデル利用権限と課金を確認してください。",
   codingHelp:
@@ -3411,16 +3417,23 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "Cheaper Inference の OpenAI 互換ゲートウェイ（https://api.cheaperinference.com/v1）。推論強度は省略（モデルの既定値）、出力上限 16,384 トークン（max_completion_tokens として送信）、コンテキストウィンドウ 0（既定 200K）。「モデルを読み込む」で、このキーで使える他のモデル ID を表示します。このテンプレートを選ぶか、ベース URL をゲートウェイへ、またはゲートウェイから変更すると、別のエンドポイント用に入力したキーは消去されます。Cheaper Inference の API キーを明示的に入力してください。",
   opencodeSdk: "OpenCode SDK · ブリッジ",
   sdkGroup: "SDK ブリッジ",
-  sdkHelp: "ブリッジの実行環境は native CLI／クライアント 2.3.0（既定、ツール引数の原文を保持）または legacy SDK 1.19.4（安全な構造の JSON。元のバイト列は保持しません）です。どちらも Windows には対応していません。ホスト側のツール実行と承認は引き続き ScopeWeaver が管理します。",
-  sdkSecurity: "ループバックのブリッジもクラウドプロバイダーを呼び出せるため、ローカル専用 LLM モードでは使用できません。無料モデルの ID は現在の利用可能性を示すもので、サブスクリプションの利用権や無制限の利用枠を保証しません。",
+  sdkHelp:
+    "ブリッジの実行環境は native CLI／クライアント 2.3.0（既定、ツール引数の原文を保持）または legacy SDK 1.19.4（安全な構造の JSON。元のバイト列は保持しません）です。どちらも Windows には対応していません。ホスト側のツール実行と承認は引き続き ScopeWeaver が管理します。",
+  sdkSecurity:
+    "ループバックのブリッジもクラウドプロバイダーを呼び出せるため、ローカル専用 LLM モードでは使用できません。無料モデルの ID は現在の利用可能性を示すもので、サブスクリプションの利用権や無制限の利用枠を保証しません。",
   sdkToken: "ブリッジトークン",
   sdkTokenPlaceholder: "ブリッジトークンは必須です",
-  sdkTokenHelp: "クラウド API キーではなく、ブリッジに設定した専用の SCOPEWEAVER_OPENCODE_TOKEN を入力してください。空欄では同じ SDK エンドポイントの保存済みトークンだけを保持します。URL の編集で入力済みトークンを消去し、エンドポイントや形式の変更では保存済みトークンも保持しません。保存済みのプロバイダー認証情報は取り込みません。",
-  sdkModelHelp: "providerID/modelID 形式を使用してください。「モデルを読み込む」を押すと、推論を行わずにブリッジの一覧を取得します。テンプレートの選択だけではモデルの取得、プロファイルの保存や有効化は行いません。",
-  sdkOptionsHelp: "出力はネイティブモデルが宣言する上限までに制限します。選択したモデルが対応する推論オプションを使用してください。未対応の設定はプロバイダー側で失敗する場合があります。この出力フィールドの選択は適用されません。",
-  sdkSessionHelp: "このブリッジはカスタムセッションヘッダーに対応していません。ScopeWeaver がリクエストごとに会話履歴を渡します。",
+  sdkTokenHelp:
+    "クラウド API キーではなく、ブリッジに設定した専用の SCOPEWEAVER_OPENCODE_TOKEN を入力してください。空欄では同じ SDK エンドポイントの保存済みトークンだけを保持します。URL の編集で入力済みトークンを消去し、エンドポイントや形式の変更では保存済みトークンも保持しません。保存済みのプロバイダー認証情報は取り込みません。",
+  sdkModelHelp:
+    "providerID/modelID 形式を使用してください。「モデルを読み込む」を押すと、推論を行わずにブリッジの一覧を取得します。テンプレートの選択だけではモデルの取得、プロファイルの保存や有効化は行いません。",
+  sdkOptionsHelp:
+    "出力はネイティブモデルが宣言する上限までに制限します。選択したモデルが対応する推論オプションを使用してください。未対応の設定はプロバイダー側で失敗する場合があります。この出力フィールドの選択は適用されません。",
+  sdkSessionHelp:
+    "このブリッジはカスタムセッションヘッダーに対応していません。ScopeWeaver がリクエストごとに会話履歴を渡します。",
   sdkEndpoint: "ブリッジ URL",
-  sdkProxyHelp: "ブリッジ用のプロキシには対応していません。ループバック URL を使い、接続先プロバイダーへの接続はブリッジ側で設定してください。",
+  sdkProxyHelp:
+    "ブリッジ用のプロキシには対応していません。ループバック URL を使い、接続先プロバイダーへの接続はブリッジ側で設定してください。",
   officialModel: "GLM-5.3 モデルガイド",
   officialPolicy: "Coding Plan 利用ポリシー",
   groupCloud: "クラウドプロバイダー",
