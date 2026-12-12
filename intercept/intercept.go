@@ -373,7 +373,7 @@ func (i *Interceptor) judgeConfigFor(ctx context.Context, resolveProfile ...bool
 	}
 	timeoutDefault, failDefault := defaultJudgeTimeoutSecs, defaultJudgeFailAction
 	if native {
-		timeoutDefault, failDefault = 90, "allow"
+		timeoutDefault, failDefault = 90, "ask"
 	}
 	c := JudgeConfig{
 		preferredOrigin: preferred, originError: originError,
