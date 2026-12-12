@@ -23,6 +23,10 @@ services:
         condition: service_healthy
     environment:
       SCOPEWEAVER_LANGUAGE: ${SCOPEWEAVER_LANGUAGE:-en}
+      # The server drops root at start; set these to your host ids (id -u / id -g)
+      # so files it writes to ./data and ./skills stay owned by you.
+      SCOPEWEAVER_UID: ${SCOPEWEAVER_UID:-10001}
+      SCOPEWEAVER_GID: ${SCOPEWEAVER_GID:-}
       SCOPEWEAVER_PG_DSN: postgres://${POSTGRES_USER:-artex}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-artex}?sslmode=disable
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
