@@ -2028,5 +2028,9 @@
   "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "Salida conservada para auditoría: el usuario ha retirado la salida de las intenciones indicadas; no se base en esa salida ni en resúmenes que la contengan para planificar en adelante.",
   "local_llm_only: Claude Code subscription inference runs in Anthropic's cloud": "local_llm_only: la inferencia de la suscripción de Claude Code se ejecuta en la nube de Anthropic",
   "Claude Code CLI was not found (%s). Install Claude Code on the ScopeWeaver server and sign in with your Claude account.": "No se encontró la CLI de Claude Code (%s). Instale Claude Code en el servidor de ScopeWeaver e inicie sesión con su cuenta de Claude.",
-  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "Claude Code no ha iniciado sesión en una cuenta de Claude en el servidor de ScopeWeaver. Ejecute claude allí e inicie sesión con /login. (%s)"
+  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "Claude Code no ha iniciado sesión en una cuenta de Claude en el servidor de ScopeWeaver. Ejecute claude allí e inicie sesión con /login. (%s)",
+  "seed Claude credentials rule: %w": "inicializar la regla de credenciales de Claude: %w",
+  "[Built-in] Claude Code sign-in files": "[Integrado] Archivos de inicio de sesión de Claude Code",
+  "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "Se bloquea la lectura de archivos o tokens de inicio de sesión de Claude Code para que un objetivo no pueda robar la suscripción de Claude",
+  "Too many failed sign-in attempts; try again later": "Demasiados intentos fallidos de inicio de sesión; inténtelo más tarde"
 }

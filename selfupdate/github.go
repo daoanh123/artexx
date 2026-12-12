@@ -13,7 +13,10 @@ import (
 
 // Repo is the fixed release source. Making it configurable would grant anyone
 // who can edit configuration a remote-code-execution path, which is unacceptable here.
-const Repo = "cskwork/scopeweaver"
+// It names this fork, not upstream cskwork/scopeweaver: updating from upstream
+// would replace the fork's binary (its skills, providers and intercept changes)
+// with a build this project did not review.
+const Repo = "daoanh123/artexx"
 
 // latestURL is GitHub's latest stable release endpoint; prereleases and drafts are skipped.
 const latestURL = "https://api.github.com/repos/" + Repo + "/releases/latest"

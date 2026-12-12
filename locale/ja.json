@@ -2028,5 +2028,9 @@
   "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "監査用に保持された出力です。ユーザーは一覧のインテントの出力を撤回しました。今後の計画では、その出力やそれを含む要約を根拠にしないでください。",
   "local_llm_only: Claude Code subscription inference runs in Anthropic's cloud": "local_llm_only: Claude Code サブスクリプションの推論は Anthropic のクラウドで実行されます",
   "Claude Code CLI was not found (%s). Install Claude Code on the ScopeWeaver server and sign in with your Claude account.": "Claude Code CLI が見つかりません（%s）。ScopeWeaver サーバーに Claude Code をインストールし、Claude アカウントでサインインしてください。",
-  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "ScopeWeaver サーバーの Claude Code が Claude アカウントにサインインしていません。サーバーで claude を実行し、/login でサインインしてください。（%s）"
+  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "ScopeWeaver サーバーの Claude Code が Claude アカウントにサインインしていません。サーバーで claude を実行し、/login でサインインしてください。（%s）",
+  "seed Claude credentials rule: %w": "Claude 認証情報ルールの初期化に失敗: %w",
+  "[Built-in] Claude Code sign-in files": "[組み込み] Claude Code のサインインファイル",
+  "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "ターゲットに Claude サブスクリプションを盗まれないよう、Claude Code のサインインファイルやトークンの読み取りをブロックします",
+  "Too many failed sign-in attempts; try again later": "サインインの失敗が多すぎます。しばらくしてから再試行してください"
 }

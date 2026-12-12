@@ -18,6 +18,7 @@ func init() {
 	Register("New password cannot be empty", "New password cannot be empty", "새 암호는 비워 둘 수 없습니다")
 	Register("Password is not initialized; set it first", "Password is not initialized; set it first", "암호가 초기화되지 않았습니다. 먼저 설정하세요")
 	Register("Current password is incorrect", "Current password is incorrect", "현재 암호가 잘못되었습니다")
+	Register("Too many failed sign-in attempts; try again later", "Too many failed sign-in attempts; try again later", "로그인 실패가 너무 많습니다. 잠시 후 다시 시도하세요")
 	Register("Incorrect username or password", "Incorrect username or password", "사용자 이름 또는 암호가 잘못되었습니다")
 	Register("[auth] JWT key migrated from %s to %s (outside the browsable workspace)", "[auth] JWT key migrated from %s to %s (outside the browsable workspace)", "[auth] JWT 키를 %s에서 %s(탐색 가능한 작업 공간 밖)(으)로 이전했습니다")
 	Register("[auth] New JWT key written to %s", "[auth] New JWT key written to %s", "[auth] 새 JWT 키를 %s에 저장했습니다")
