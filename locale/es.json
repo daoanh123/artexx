@@ -1871,6 +1871,7 @@
   "seed interactive_shell defaults: %w": "inicializar valores predeterminados de interactive_shell: %w",
   "seed intercept rules v2: %w": "inicializar reglas de intercepción v2: %w",
   "seed intercept rules v3: %w": "inicializar reglas de intercepción v3: %w",
+  "migrate intercept rules to allow: %w": "migrar reglas de intercepción a permitir: %w",
   "seed intercept rules: %w": "inicializar reglas de intercepción: %w",
   "seed skill visibility: %w": "inicializar visibilidad de habilidades: %w",
   "server is shutting down": "el servidor se está apagando",

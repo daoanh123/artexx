@@ -315,7 +315,7 @@ const (
 	defaultJudgeTimeoutSecs      = 15
 	defaultJudgeFailAction       = "allow"
 	defaultJudgeAskTimeoutSecs   = 300
-	defaultJudgeAskTimeoutAction = "deny"
+	defaultJudgeAskTimeoutAction = "allow"
 )
 
 // JudgeConfig is the resolved LLM-fallback-judge configuration. Prompt is always
