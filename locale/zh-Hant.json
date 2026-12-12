@@ -2031,5 +2031,6 @@
   "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "ScopeWeaver 伺服器上的 Claude Code 尚未登入 Claude 帳號。請在伺服器上執行 claude 並使用 /login 登入。（%s）",
   "seed Claude credentials rule: %w": "初始化 Claude 憑證規則失敗：%w",
   "[Built-in] Claude Code sign-in files": "[內建] Claude Code 登入檔案",
-  "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "已阻止讀取 Claude Code 登入檔案或權杖，防止目標竊取 Claude 訂閱"
+  "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "已阻止讀取 Claude Code 登入檔案或權杖，防止目標竊取 Claude 訂閱",
+  "Too many failed sign-in attempts; try again later": "登入失敗次數過多，請稍後再試"
 }
