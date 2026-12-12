@@ -2024,5 +2024,8 @@
   "unknown OpenCode SDK event type": "未知的 OpenCode SDK 事件類型",
   "unsupported OpenCode SDK bridge protocol, runtime version or capture-only capabilities": "不支援此 OpenCode SDK 橋接通訊協定、執行環境版本或僅擷取功能",
   "unsupported OpenCode SDK content block": "不支援的 OpenCode SDK 內容區塊",
-  "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "為稽核保留的輸出：使用者已撤回所列意圖的輸出；後續規劃不得依賴這些輸出或包含這些輸出的摘要。"
+  "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "為稽核保留的輸出：使用者已撤回所列意圖的輸出；後續規劃不得依賴這些輸出或包含這些輸出的摘要。",
+  "local_llm_only: Claude Code subscription inference runs in Anthropic's cloud": "local_llm_only：Claude Code 訂閱推論在 Anthropic 雲端執行",
+  "Claude Code CLI was not found (%s). Install Claude Code on the ScopeWeaver server and sign in with your Claude account.": "找不到 Claude Code CLI（%s）。請在 ScopeWeaver 伺服器上安裝 Claude Code 並以 Claude 帳號登入。",
+  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "ScopeWeaver 伺服器上的 Claude Code 尚未登入 Claude 帳號。請在伺服器上執行 claude 並使用 /login 登入。（%s）"
 }
