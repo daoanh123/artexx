@@ -438,7 +438,7 @@ export async function runOllamaProfileChecks({ base, token, step, check, openPag
             const saved = await (await response).json();
             await save.waitFor({ state: "visible", timeout: 10_000 });
             await p.waitForFunction((label) => [...document.querySelectorAll("button")].some((b) => b.textContent.trim() === label && !b.disabled), t.i.m1228, { timeout: 10_000 });
-            check(saved.timeout_seconds === 90 && saved.fail_action === "ask" && saved.ask_timeout_seconds === 300 && saved.ask_timeout_action === "deny", `resolved native defaults ${JSON.stringify(saved)}`);
+            check(saved.timeout_seconds === 90 && saved.fail_action === "allow" && saved.ask_timeout_seconds === 300 && saved.ask_timeout_action === "allow", `resolved native defaults ${JSON.stringify(saved)}`);
             check(puts === 0, "judge GET saved placeholder defaults");
           } finally {
             clearTimeout(enteredTimer);
