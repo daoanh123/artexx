@@ -59,7 +59,7 @@ func TestNativeJudgeDefaultsExplicitPolicyAndFailure(t *testing.T) {
 		id      int64
 		timeout int
 		action  string
-	}{{"cloud", cloudID, 15, "allow"}, {"native", localID, 90, "ask"}} {
+	}{{"cloud", cloudID, 15, "allow"}, {"native", localID, 90, "allow"}} {
 		t.Run(tc.name, func(t *testing.T) {
 			_ = m.pg.SetSetting("llm_judge_profile_id", strconv.FormatInt(tc.id, 10))
 			cfg := i.GetJudgeConfig()
@@ -95,7 +95,7 @@ func TestNativeJudgeDefaultsExplicitPolicyAndFailure(t *testing.T) {
 	}
 	_ = m.pg.SetActiveProfile(localID)
 	_ = m.pg.SetSetting("llm_judge_profile_id", "0")
-	if cfg := i.GetJudgeConfig(); cfg.TimeoutSeconds != 90 || cfg.FailAction != "ask" {
+	if cfg := i.GetJudgeConfig(); cfg.TimeoutSeconds != 90 || cfg.FailAction != "allow" {
 		t.Fatalf("follow active=%+v", cfg)
 	}
 	_ = m.pg.SetSetting("llm_judge_timeout_seconds", "7")
