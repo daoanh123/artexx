@@ -90,11 +90,15 @@ func (g *Guard) applyIntercept(ctx context.Context, ev hook.Event) hook.Result {
 	}
 	ctx = intercept.WithCall(ctx, ev.ToolName, ev.Input)
 	dec, matched := g.interceptor.Match(ev.ToolName, ev.Input, locale.FromContext(ctx))
-	if !matched {
-		// No rule matched. Ask the LLM fallback judge (if enabled); when it is off
-		// or unwired, keep current behavior and allow.
+	if !matched || dec.DefaultAllow {
+		// No rule matched, or only a built-in rule left at its default allow did.
+		// Ask the LLM fallback judge (if enabled); when it is off or unwired, allow
+		// (recording the built-in allow so the history still shows which rule hit).
 		d, judged := g.interceptor.Judge(ctx, ev.ToolName, ev.Input)
 		if !judged {
+			if matched {
+				g.interceptor.Log(ctx, intercept.ConvIDFromContext(ctx), dec, ev.ToolName, ev.Input, "allowed")
+			}
 			return hook.Result{}
 		}
 		dec = d
