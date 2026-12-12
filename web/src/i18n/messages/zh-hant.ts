@@ -26,6 +26,9 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "匯出失敗：{status}",
   reportFailedStatus: "報告失敗：{status}",
   mockDownloadContent: "（演示）{path} 的示例下載內容。",
+  findingExportLayout: "報告格式",
+  findingExportLayoutDefault: "ScopeWeaver（預設）",
+  findingExportLayoutHelp: "平台格式依各平台的提交表單以英文產生。已儲存報告中缺少的部分會標記為 TODO。",
 };
 
 import type { en as commonSource } from "./common.ts";
@@ -206,9 +209,12 @@ export const english: Record<keyof typeof englishSource, string> = {
 import type { en as interfaceSource } from "./interface.ts";
 
 const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
-  fuzzyDomainHelp: "網域（部分比對）按完整標籤比對。封鎖：.gov 比對 x.gov 和 x.gov.uk，不比對 a.government.com。允許：juice-shop.internal 比對自身和 a.juice-shop.internal，不比對 juice-shop.internal2 或 juice-shop.internal.attacker.com。",
-  assetRulesBoundaryNote: "資產允許／封鎖規則僅限制記錄（insert_assets、add_intent 和代理範圍寫入），不阻止網路呼叫。任務規則僅在任務內生效；聊天僅使用全域封鎖規則。",
-  scopeBoundaryNote: "公司／任務範圍是宣告的測試範圍：用於提示詞指引、資產記錄和覆蓋度篩選，並非網路邊界。阻止範圍外的工具呼叫（WebFetch、Bash 等）需要設定攔截規則；除內建的破壞性命令規則外，預設沒有其他規則。",
+  fuzzyDomainHelp:
+    "網域（部分比對）按完整標籤比對。封鎖：.gov 比對 x.gov 和 x.gov.uk，不比對 a.government.com。允許：juice-shop.internal 比對自身和 a.juice-shop.internal，不比對 juice-shop.internal2 或 juice-shop.internal.attacker.com。",
+  assetRulesBoundaryNote:
+    "資產允許／封鎖規則僅限制記錄（insert_assets、add_intent 和代理範圍寫入），不阻止網路呼叫。任務規則僅在任務內生效；聊天僅使用全域封鎖規則。",
+  scopeBoundaryNote:
+    "公司／任務範圍是宣告的測試範圍：用於提示詞指引、資產記錄和覆蓋度篩選，並非網路邊界。阻止範圍外的工具呼叫（WebFetch、Bash 等）需要設定攔截規則；除內建的破壞性命令規則外，預設沒有其他規則。",
   chatContext: "上下文",
   chatContextEstimated: "估算",
   chatContextMeasured: "實測",
@@ -1474,7 +1480,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1165: "規則已刪除",
   m1166: "資產攔截",
   m1167: "全域資產封鎖清單：篩選符合網域、IP、URL 和子網路的資產記錄",
-  m1168: "支援網域、IP、URL 的精確／部分比對及 CIDR 子網路。內建資產封鎖規則涵蓋政府（.gov / .gov.cn）及教育（.edu / .edu.cn）網域。",
+  m1168:
+    "支援網域、IP、URL 的精確／部分比對及 CIDR 子網路。內建資產封鎖規則涵蓋政府（.gov / .gov.cn）及教育（.edu / .edu.cn）網域。",
   m1169: "新建規則",
   m1170: "暫無資產攔截規則",
   m1171: "新建第一條規則",
@@ -3270,7 +3277,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2885: "此域名及其所有子域名",
   m2886: "會把該意圖置為「已刪除」並記錄刪除原因，意圖節點、執行記錄、 已登記的事實和漏洞",
   m2887: "。規劃者會收到「該意圖由使用者刪除 + 原因」並據此重新規劃。",
-  m2888: "保留資料，可追溯"
+  m2888: "保留資料，可追溯",
 };
 
 export { interfaceMessages as interface };
@@ -3281,7 +3288,8 @@ export const providers: Record<keyof typeof providersSource, string> = {
   chooseTemplate: "選擇模板…",
   general: "Z.ai GLM-5.3 · 通用 API（推薦）",
   coding: "Z.ai GLM-5.3 · Coding Plan（參考）",
-  introduction: "模板僅填入新設定，不會儲存或啟用。雲端模板保留已輸入的金鑰；Ollama 和 SDK 模板會清除金鑰。Ollama 自動查詢已安裝的模型；SDK 需按下「載入模型」才會查詢。SDK 也會清除代理與工作階段標頭設定。其他設定仍可編輯。",
+  introduction:
+    "模板僅填入新設定，不會儲存或啟用。雲端模板保留已輸入的金鑰；Ollama 和 SDK 模板會清除金鑰。Ollama 自動查詢已安裝的模型；SDK 需按下「載入模型」才會查詢。SDK 也會清除代理與工作階段標頭設定。其他設定仍可編輯。",
   generalHelp:
     "使用通用 API 端點並按 API 計費，與 Coding Plan 訂閱額度相互獨立。請確認 Z.ai 帳號的模型權限和計費方式。",
   codingHelp:
@@ -3314,13 +3322,18 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "Cheaper Inference OpenAI 相容閘道器（https://api.cheaperinference.com/v1）。省略推理強度（模型預設），輸出上限 16,384 token（以 max_completion_tokens 傳送），上下文視窗 0（預設 200K）。「載入模型」會列出此金鑰可用的其他模型 ID。選擇此模板，或將 Base URL 改為閘道器或從閘道器改為其他位址時，會清除為其他端點輸入的金鑰；請明確輸入你的 Cheaper Inference API 金鑰。",
   opencodeSdk: "OpenCode SDK · 橋接服務",
   sdkGroup: "SDK 橋接服務",
-  sdkHelp: "橋接執行階段：native CLI／用戶端 2.3.0（預設，保留原始工具引數）或 legacy SDK 1.19.4（安全的結構化 JSON，不保留原始位元組）。兩者均不支援 Windows。主機工具執行與核准仍由 ScopeWeaver 管理。",
-  sdkSecurity: "回環橋接服務仍可能呼叫雲端提供者，因此無法用於僅限本機 LLM 模式。免費模型 ID 僅表示目前可用，不代表訂閱使用權或無限使用額度。",
+  sdkHelp:
+    "橋接執行階段：native CLI／用戶端 2.3.0（預設，保留原始工具引數）或 legacy SDK 1.19.4（安全的結構化 JSON，不保留原始位元組）。兩者均不支援 Windows。主機工具執行與核准仍由 ScopeWeaver 管理。",
+  sdkSecurity:
+    "回環橋接服務仍可能呼叫雲端提供者，因此無法用於僅限本機 LLM 模式。免費模型 ID 僅表示目前可用，不代表訂閱使用權或無限使用額度。",
   sdkToken: "橋接權杖",
   sdkTokenPlaceholder: "必填橋接權杖",
-  sdkTokenHelp: "請輸入橋接服務設定的獨立 SCOPEWEAVER_OPENCODE_TOKEN，而非雲端 API 金鑰。留白僅保留同一 SDK 端點已儲存的權杖。修改 URL 會清除已輸入的權杖；變更端點或格式不會保留已儲存的權杖。不會匯入已儲存的提供者憑證。",
-  sdkModelHelp: "使用 providerID/modelID 格式。按下「載入模型」才會讀取橋接目錄，不執行推論。選擇模板不會載入模型、儲存或啟用設定。",
-  sdkOptionsHelp: "輸出受原生模型宣告的上限約束。請使用所選模型支援的推理選項；不支援的設定可能在提供者端失敗。此輸出欄位選擇器不適用。",
+  sdkTokenHelp:
+    "請輸入橋接服務設定的獨立 SCOPEWEAVER_OPENCODE_TOKEN，而非雲端 API 金鑰。留白僅保留同一 SDK 端點已儲存的權杖。修改 URL 會清除已輸入的權杖；變更端點或格式不會保留已儲存的權杖。不會匯入已儲存的提供者憑證。",
+  sdkModelHelp:
+    "使用 providerID/modelID 格式。按下「載入模型」才會讀取橋接目錄，不執行推論。選擇模板不會載入模型、儲存或啟用設定。",
+  sdkOptionsHelp:
+    "輸出受原生模型宣告的上限約束。請使用所選模型支援的推理選項；不支援的設定可能在提供者端失敗。此輸出欄位選擇器不適用。",
   sdkSessionHelp: "此橋接服務不支援自訂工作階段標頭。ScopeWeaver 會為每次請求提供對話歷程。",
   sdkEndpoint: "橋接 URL",
   sdkProxyHelp: "不支援橋接代理。請使用回環 URL，並在橋接服務上設定下游提供者連線。",

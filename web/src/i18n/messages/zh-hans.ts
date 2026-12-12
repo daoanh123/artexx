@@ -26,6 +26,9 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "导出失败：{status}",
   reportFailedStatus: "报告失败：{status}",
   mockDownloadContent: "（演示）{path} 的示例下载内容。",
+  findingExportLayout: "报告格式",
+  findingExportLayoutDefault: "ScopeWeaver（默认）",
+  findingExportLayoutHelp: "平台格式按各平台的提交表单以英文生成。已保存报告中缺少的部分会标记为 TODO。",
 };
 
 import type { en as commonSource } from "./common.ts";
@@ -206,9 +209,12 @@ export const english: Record<keyof typeof englishSource, string> = {
 import type { en as interfaceSource } from "./interface.ts";
 
 const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
-  fuzzyDomainHelp: "域名（部分匹配）按完整标签匹配。阻止：.gov 匹配 x.gov 和 x.gov.uk，不匹配 a.government.com。允许：juice-shop.internal 匹配自身和 a.juice-shop.internal，不匹配 juice-shop.internal2 或 juice-shop.internal.attacker.com。",
-  assetRulesBoundaryNote: "资产允许/阻止规则仅限制记录（insert_assets、add_intent 和代理范围写入），不阻止网络调用。任务规则仅在任务内生效；聊天仅使用全局阻止规则。",
-  scopeBoundaryNote: "公司/任务范围是声明的测试范围：用于提示词指导、资产记录和覆盖度筛选，并非网络边界。阻止范围外的工具调用（WebFetch、Bash 等）需要配置拦截规则；除内置的破坏性命令规则外，默认没有其他规则。",
+  fuzzyDomainHelp:
+    "域名（部分匹配）按完整标签匹配。阻止：.gov 匹配 x.gov 和 x.gov.uk，不匹配 a.government.com。允许：juice-shop.internal 匹配自身和 a.juice-shop.internal，不匹配 juice-shop.internal2 或 juice-shop.internal.attacker.com。",
+  assetRulesBoundaryNote:
+    "资产允许/阻止规则仅限制记录（insert_assets、add_intent 和代理范围写入），不阻止网络调用。任务规则仅在任务内生效；聊天仅使用全局阻止规则。",
+  scopeBoundaryNote:
+    "公司/任务范围是声明的测试范围：用于提示词指导、资产记录和覆盖度筛选，并非网络边界。阻止范围外的工具调用（WebFetch、Bash 等）需要配置拦截规则；除内置的破坏性命令规则外，默认没有其他规则。",
   chatContext: "上下文",
   chatContextEstimated: "估算",
   chatContextMeasured: "实测",
@@ -1474,7 +1480,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1165: "规则已删除",
   m1166: "资产拦截",
   m1167: "全局资产阻止列表：筛选匹配域名、IP、URL 和子网的资产记录",
-  m1168: "支持域名、IP、URL 的精确/部分匹配和 CIDR 子网。内置资产阻止规则覆盖政府（.gov / .gov.cn）和教育（.edu / .edu.cn）域名。",
+  m1168:
+    "支持域名、IP、URL 的精确/部分匹配和 CIDR 子网。内置资产阻止规则覆盖政府（.gov / .gov.cn）和教育（.edu / .edu.cn）域名。",
   m1169: "新建规则",
   m1170: "暂无资产拦截规则",
   m1171: "新建第一条规则",
@@ -3270,7 +3277,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2885: "此域名及其所有子域名",
   m2886: "会把该意图置为「已删除」并记录删除原因，意图节点、执行记录、 已登记的事实和漏洞",
   m2887: "。规划者会收到「该意图由用户删除 + 原因」并据此重新规划。",
-  m2888: "保留数据，可追溯"
+  m2888: "保留数据，可追溯",
 };
 
 export { interfaceMessages as interface };
@@ -3281,7 +3288,8 @@ export const providers: Record<keyof typeof providersSource, string> = {
   chooseTemplate: "选择模板…",
   general: "Z.ai GLM-5.3 · 通用 API（推荐）",
   coding: "Z.ai GLM-5.3 · Coding Plan（参考）",
-  introduction: "模板只填充新配置，不会保存或激活。云端模板保留已输入的密钥；Ollama 和 SDK 模板会清除密钥。Ollama 自动查询已安装模型；SDK 需要点击“加载模型”才查询。SDK 还会清除代理和会话请求头设置。其他设置仍可编辑。",
+  introduction:
+    "模板只填充新配置，不会保存或激活。云端模板保留已输入的密钥；Ollama 和 SDK 模板会清除密钥。Ollama 自动查询已安装模型；SDK 需要点击“加载模型”才查询。SDK 还会清除代理和会话请求头设置。其他设置仍可编辑。",
   generalHelp:
     "使用通用 API 端点并按 API 计费，与 Coding Plan 订阅额度相互独立。请确认 Z.ai 账号的模型权限和计费方式。",
   codingHelp:
@@ -3314,13 +3322,18 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "Cheaper Inference OpenAI 兼容网关（https://api.cheaperinference.com/v1）。省略推理强度（模型默认），输出上限 16,384 token（以 max_completion_tokens 发送），上下文窗口 0（默认 200K）。“加载模型”会列出该密钥可用的其他模型 ID。选择此模板，或将 Base URL 改为网关或从网关改为其他地址时，会清除为其他端点输入的密钥；请明确输入你的 Cheaper Inference API 密钥。",
   opencodeSdk: "OpenCode SDK · 桥接服务",
   sdkGroup: "SDK 桥接服务",
-  sdkHelp: "桥接运行时：native CLI/客户端 2.3.0（默认，保留原始工具参数）或 legacy SDK 1.19.4（安全的结构化 JSON，不保留原始字节）。两者均不支持 Windows。主机工具执行和审批仍由 ScopeWeaver 管理。",
-  sdkSecurity: "回环桥接服务仍可能调用云端提供商，因此不能用于仅限本地 LLM 模式。免费模型 ID 只表示当前可用性，不代表订阅使用权或无限使用额度。",
+  sdkHelp:
+    "桥接运行时：native CLI/客户端 2.3.0（默认，保留原始工具参数）或 legacy SDK 1.19.4（安全的结构化 JSON，不保留原始字节）。两者均不支持 Windows。主机工具执行和审批仍由 ScopeWeaver 管理。",
+  sdkSecurity:
+    "回环桥接服务仍可能调用云端提供商，因此不能用于仅限本地 LLM 模式。免费模型 ID 只表示当前可用性，不代表订阅使用权或无限使用额度。",
   sdkToken: "桥接令牌",
   sdkTokenPlaceholder: "必填桥接令牌",
-  sdkTokenHelp: "请输入桥接服务配置的独立 SCOPEWEAVER_OPENCODE_TOKEN，而非云端 API 密钥。留空仅保留同一 SDK 端点已保存的令牌。修改 URL 会清除已输入的令牌；更换端点或格式不会保留已保存的令牌。不会导入已保存的提供商凭据。",
-  sdkModelHelp: "使用 providerID/modelID 格式。点击“加载模型”才会读取桥接目录，不执行推理。选择模板不会加载模型、保存或激活配置。",
-  sdkOptionsHelp: "输出受原生模型声明的上限约束。请使用所选模型支持的推理选项；不支持的设置可能在提供商端失败。此输出字段选择器不适用。",
+  sdkTokenHelp:
+    "请输入桥接服务配置的独立 SCOPEWEAVER_OPENCODE_TOKEN，而非云端 API 密钥。留空仅保留同一 SDK 端点已保存的令牌。修改 URL 会清除已输入的令牌；更换端点或格式不会保留已保存的令牌。不会导入已保存的提供商凭据。",
+  sdkModelHelp:
+    "使用 providerID/modelID 格式。点击“加载模型”才会读取桥接目录，不执行推理。选择模板不会加载模型、保存或激活配置。",
+  sdkOptionsHelp:
+    "输出受原生模型声明的上限约束。请使用所选模型支持的推理选项；不支持的设置可能在提供商端失败。此输出字段选择器不适用。",
   sdkSessionHelp: "此桥接服务不支持自定义会话请求头。ScopeWeaver 会为每次请求提供对话历史。",
   sdkEndpoint: "桥接 URL",
   sdkProxyHelp: "不支持桥接代理。请使用回环 URL，并在桥接服务上配置下游提供商连接。",

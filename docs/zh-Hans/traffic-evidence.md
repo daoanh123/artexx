@@ -102,6 +102,8 @@ evidence/<finding_id>/<binding_id>/
 
 Markdown 以相对路径链接消息。送出下载前，服务器复制附件、验证哈希、压缩并同步封存档，再读取每个 ZIP 项目检查 CRC。内容缺漏或损坏会使整次下载失败。完整附件保留原始二进位字节。
 
+`md-single` 和 `md-zip` 还接受 `style=hackerone|bugcrowd|intigriti|yeswehack|immunefi|github|gitlab|jira`（导出对话框中的 **报告格式**）。此时每个发现按该平台的提交格式以英文生成：表单字段（资产、弱点/推测的 CWE、严重程度）以表格列出，随后是平台的各部分，例如 HackerOne 的 Summary、Steps To Reproduce、Supporting Material/References 和 Impact。已保存详细报告中对应的部分（影响、修复、复现步骤、参考资料）会移入平台对应位置；没有来源的位置标记为 `_TODO_`。已保存内容不会被改写。
+
 封存 v3 依发现绑定搜集快照与本文，不依赖原始流量或网域。封存验证完成后才清理热数据；共用证据保留。恢复先验证并安装本文，再以交易恢复元数据与绑定，支持失败重试。v1／v2 仍可恢复，缺少的新字段明确设为 0。
 
 <a id="verification-and-boundaries"></a>

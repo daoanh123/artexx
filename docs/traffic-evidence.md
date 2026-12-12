@@ -82,6 +82,8 @@ evidence/<finding_id>/<binding_id>/
 
 Markdown links to messages with relative paths. Before sending a download, the server copies attachments, verifies hashes, compresses and syncs the archive, and reads every ZIP entry to check CRCs. Missing or corrupt content fails the whole download. Full attachments preserve original binary bytes.
 
+`md-single` and `md-zip` also accept `style=hackerone|bugcrowd|intigriti|yeswehack|immunefi|github|gitlab|jira` (the export dialog's **Report layout**). Each finding is then laid out in that platform's submission format, in English: form fields (asset, weakness/CWE guess, severity) as a table, followed by the platform's sections, such as HackerOne's Summary, Steps To Reproduce, Supporting Material/References and Impact. Matching sections of the stored detailed report (impact, remediation, reproduction steps, references) are lifted into the platform slots; slots with no source are marked `_TODO_`. Stored content is never rewritten.
+
 Archive v3 collects snapshots and bodies by finding bindings, independently of original traffic or domains. Hot data is cleaned only after archive verification; shared evidence remains. Restore verifies and installs bodies before transactionally restoring metadata and bindings, and supports retry after failure. v1/v2 remain restorable, with absent new fields explicitly set to 0.
 
 ## Verification and boundaries
