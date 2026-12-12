@@ -116,6 +116,39 @@ SCOPEWEAVER_LLM_MODEL=glm-5.3-flash
 
 `SCOPEWEAVER_LLM_PROVIDER=opencode-go` resolves to the OpenAI Chat Completions wire format; an unset base URL and model default to the values in the table above.
 
+## Claude Code (Claude subscription)
+
+Format **Claude Code · subscription** (`claude-code`) runs every model step through the Claude Code
+CLI installed on the machine that runs the ScopeWeaver server, so a Claude Pro, Max, Team or
+Enterprise subscription can be used instead of an API key.
+
+Setup:
+
+1. Install Claude Code on the server host (see Anthropic's Claude Code documentation).
+2. As the same OS user that runs ScopeWeaver, run `claude` and sign in with `/login`
+   (or `claude auth login`). Sign-in completes in Anthropic's own flow; ScopeWeaver never sees,
+   stores or forwards Claude credentials, and the profile has no API key, base URL or proxy.
+3. In **LLM → New**, choose format **Claude Code · subscription**, pick a model alias
+   (`opus`, `sonnet`, `haiku`) or a full model id, then **Test connection**.
+
+Set `SCOPEWEAVER_CLAUDE_CODE_BIN` when `claude` is not on the server's `PATH`. The provider removes
+`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_BASE_URL` from the CLI's environment so
+the signed-in subscription, not an API key, is used. The Docker image does not include Claude Code;
+use the binary install, or add Claude Code to your own image and persist its login directory.
+
+How it works: each call runs `claude -p --output-format json` in an empty temporary directory with
+Claude Code's built-in tools, MCP servers, slash commands/skills and session persistence turned off.
+ScopeWeaver keeps its own conversation, tools, approvals and scope checks. Host tools are described in
+the system prompt and the model requests them with `<tool_call>` blocks, which become ordinary tool
+calls. Reasoning effort maps to `--effort`; thinking, output-field and proxy settings do not apply.
+Streaming profiles receive the finished step at once rather than token by token.
+
+Billing and terms: programmatic Claude Code use (`claude -p`) on a subscription counts against the
+plan's Agent SDK usage allowance, not interactive chat limits. Use only your own account. Anthropic
+does not allow routing other people's requests through a personal subscription; see
+[Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance).
+Local-only LLM mode rejects this format because inference runs in Anthropic's cloud.
+
 ## Cheaper Inference (OpenAI-compatible gateway)
 
 Open **LLM → New → Configuration template** and choose **Cheaper Inference · gpt-5.4-mini**.

@@ -24,6 +24,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/claudecode"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/locale"
 	"github.com/cskwork/scopeweaver/opencodesdk"
@@ -1851,6 +1852,11 @@ func (s *Server) pgSaveProfile(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	p.APIKey = body.APIKey
+	if p.Format == claudecode.Format {
+		// The signed-in Claude Code CLI owns authentication: never store a key,
+		// endpoint, or proxy for it.
+		p.APIKey, p.BaseURL, p.Proxy, p.SessionHeaderKey = "", "", "", ""
+	}
 	p.Streaming = body.Streaming == nil || *body.Streaming
 	// Negative output limits are meaningless; normalize to zero, omitting the request field. Field-name selection
 	// applies only to Chat Completions; Anthropic and OpenAI Responses fix their field names, so storing it misleads readers.
@@ -2066,6 +2072,10 @@ func (s *Server) pgListModels(w http.ResponseWriter, r *http.Request) {
 	}
 	if req.Provider == "ollama" {
 		s.listOllamaModels(w, r, cfg)
+		return
+	}
+	if cfg.Provider() == claudecode.Format {
+		writeJSON(w, 200, map[string]any{"ok": true, "models": claudecode.Models})
 		return
 	}
 	if !cfg.Ready() {
