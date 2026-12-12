@@ -1871,6 +1871,7 @@
   "seed interactive_shell defaults: %w": "播種 interactive_shell 預設值：%w",
   "seed intercept rules v2: %w": "播種攔截規則 v2：%w",
   "seed intercept rules v3: %w": "播種攔截規則 v3：%w",
+  "migrate intercept rules to allow: %w": "將攔截規則遷移為允許：%w",
   "seed intercept rules: %w": "播種攔截規則：%w",
   "seed skill visibility: %w": "播種技能可見性：%w",
   "server is shutting down": "伺服器正在關閉",

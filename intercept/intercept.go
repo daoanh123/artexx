@@ -315,7 +315,7 @@ const (
 	defaultJudgeTimeoutSecs      = 15
 	defaultJudgeFailAction       = "allow"
 	defaultJudgeAskTimeoutSecs   = 300
-	defaultJudgeAskTimeoutAction = "deny"
+	defaultJudgeAskTimeoutAction = "allow"
 )
 
 // JudgeConfig is the resolved LLM-fallback-judge configuration. Prompt is always
@@ -361,7 +361,7 @@ func (i *Interceptor) judgeConfigFor(ctx context.Context, resolveProfile ...bool
 	}
 	timeoutDefault, failDefault := defaultJudgeTimeoutSecs, defaultJudgeFailAction
 	if native {
-		timeoutDefault, failDefault = 90, "ask"
+		timeoutDefault, failDefault = 90, "allow"
 	}
 	c := JudgeConfig{
 		preferredOrigin: preferred, originError: originError,

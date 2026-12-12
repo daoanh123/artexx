@@ -1871,6 +1871,7 @@
   "seed interactive_shell defaults: %w": "interactive_shell の既定値の初期設定: %w",
   "seed intercept rules v2: %w": "インターセプトルール v2 の初期設定: %w",
   "seed intercept rules v3: %w": "インターセプトルール v3 の初期設定: %w",
+  "migrate intercept rules to allow: %w": "インターセプトルールを許可に移行: %w",
   "seed intercept rules: %w": "インターセプトルールの初期設定: %w",
   "seed skill visibility: %w": "スキルの表示権限の初期設定: %w",
   "server is shutting down": "サーバーは終了中です",

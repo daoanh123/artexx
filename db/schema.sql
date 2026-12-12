@@ -1055,7 +1055,7 @@ CREATE TABLE IF NOT EXISTS intercept_rules (
     message         TEXT NOT NULL DEFAULT '',
     timeout_enabled BOOLEAN NOT NULL DEFAULT true,
     timeout_seconds INTEGER NOT NULL DEFAULT 60,
-    timeout_action  TEXT    NOT NULL DEFAULT 'deny',
+    timeout_action  TEXT    NOT NULL DEFAULT 'allow',
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
