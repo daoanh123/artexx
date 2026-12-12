@@ -1973,5 +1973,8 @@
   "unknown OpenCode SDK event type": "未知的 OpenCode SDK 事件类型",
   "unsupported OpenCode SDK bridge protocol, runtime version or capture-only capabilities": "不支持此 OpenCode SDK 桥接协议、运行时版本或仅捕获功能",
   "unsupported OpenCode SDK content block": "不支持此 OpenCode SDK 内容块",
-  "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "为审计保留的输出：用户已撤回所列意图的输出；后续规划不得依赖这些输出或包含这些输出的摘要。"
+  "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "为审计保留的输出：用户已撤回所列意图的输出；后续规划不得依赖这些输出或包含这些输出的摘要。",
+  "seed Claude credentials rule: %w": "初始化 Claude 凭据规则失败：%w",
+  "[Built-in] Claude Code sign-in files": "[内置] Claude Code 登录文件",
+  "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "已阻止读取 Claude Code 登录文件或令牌，防止目标窃取 Claude 订阅"
 }

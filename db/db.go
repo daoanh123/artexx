@@ -280,6 +280,9 @@ ON CONFLICT (name) DO NOTHING`,
 	if err := d.migrateBuiltinInterceptRulesToAllow(); err != nil {
 		return locale.Errorf("migrate intercept rules to allow: %w", err)
 	}
+	if err := d.seedClaudeCredentialsRule(); err != nil {
+		return locale.Errorf("seed Claude credentials rule: %w", err)
+	}
 	if err := d.seedDefaultAssetInterceptRules(); err != nil {
 		return locale.Errorf("seed asset intercept rules: %w", err)
 	}
@@ -632,4 +635,31 @@ WHERE name LIKE '[Built-in]%' AND (action <> 'allow' OR timeout_action <> 'allow
 		return err
 	}
 	return d.SetSetting("intercept_builtin_rules_allow_v1", "done")
+}
+
+// claudeCredentialsPattern matches tool input that touches Claude Code's sign-in
+// state: the ~/.claude directory (credentials file included), ~/.claude.json,
+// or the variables that point at them.
+const claudeCredentialsPattern = `(?i)\.claude(?:[/\\"'\s|;&)]|\.json\b|$)|\.credentials\.json|CLAUDE_CONFIG_DIR|CLAUDE_CODE_OAUTH_TOKEN`
+
+// seedClaudeCredentialsRule adds a deny rule that keeps model-authored commands
+// away from the Claude subscription sign-in used by the claude-code provider.
+// It is seeded after the one-time allow migration so that migration never flips
+// it; users can still switch it off or change its action like any rule.
+func (d *DB) seedClaudeCredentialsRule() error {
+	if v, _, _ := d.GetSetting("intercept_claude_credentials_rule_v1"); v == "done" {
+		return nil
+	}
+	const name = "[Built-in] Claude Code sign-in files"
+	if _, err := d.Exec(`
+INSERT INTO intercept_rules(name, enabled, priority, match_target, match_type, pattern, action, message, timeout_enabled, timeout_seconds, timeout_action)
+SELECT $1, true, 110, 'tool_input', 'regex', $2, 'deny', $3, false, 60, 'deny'
+WHERE NOT EXISTS (SELECT 1 FROM intercept_rules WHERE name = $1)`,
+		name,
+		claudeCredentialsPattern,
+		"Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription",
+	); err != nil {
+		return err
+	}
+	return d.SetSetting("intercept_claude_credentials_rule_v1", "done")
 }

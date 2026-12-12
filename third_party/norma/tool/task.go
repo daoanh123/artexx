@@ -138,11 +138,29 @@ type SpawnSpec struct {
 // os/exec dedups by key — case-insensitive on Windows, keeping the LAST
 // occurrence — so the appended entries override inherited ones on every OS.
 func withEnv(extra []string) []string {
-	if len(extra) == 0 {
+	filter := EnvFilter
+	if len(extra) == 0 && filter == nil {
 		return nil
 	}
-	return append(os.Environ(), extra...)
+	base := os.Environ()
+	if filter != nil {
+		kept := make([]string, 0, len(base))
+		for _, kv := range base {
+			key, _, _ := strings.Cut(kv, "=")
+			if !filter(key) {
+				kept = append(kept, kv)
+			}
+		}
+		base = kept
+	}
+	return append(base, extra...)
 }
+
+// EnvFilter, when set, drops inherited environment variables whose key it
+// returns true for before a Bash command, background task or PTY shell starts.
+// Hosts use it to keep their own credentials (database DSN, LLM keys, OAuth
+// tokens) out of commands the model writes. Set it once at startup.
+var EnvFilter func(key string) bool
 
 // Manager owns the background tasks of one Session.
 type Manager struct {
