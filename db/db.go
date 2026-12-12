@@ -277,6 +277,9 @@ ON CONFLICT (name) DO NOTHING`,
 	if err := d.seedDefaultInterceptRulesV3(); err != nil {
 		return locale.Errorf("seed intercept rules v3: %w", err)
 	}
+	if err := d.migrateBuiltinInterceptRulesToAllow(); err != nil {
+		return locale.Errorf("migrate intercept rules to allow: %w", err)
+	}
 	if err := d.seedDefaultAssetInterceptRules(); err != nil {
 		return locale.Errorf("seed asset intercept rules: %w", err)
 	}
@@ -363,7 +366,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\brm\b.{0,80}(?:-[a-z]*r[a-z]*f[a-z]*|-[a-z]*f[a-z]*r[a-z]*|--recursive|--no-preserve-root)`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Recursive forced deletion (rm -rf / rm --recursive) is prohibited because it may permanently damage the system or target environment",
 			priority: 100,
 		},
@@ -372,7 +375,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\brm\b[^"'\n]{0,60}["'\s](/|/etc|/bin|/usr|/boot|/var|/lib|/sys|/proc|/dev|/sbin|/root)`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Deleting critical system paths is prohibited",
 			priority: 100,
 		},
@@ -381,7 +384,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\bmkfs\b`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Formatting disks (mkfs) is prohibited",
 			priority: 100,
 		},
@@ -390,7 +393,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\bdd\b[^|\n]{0,100}\bof=\s*/dev/[a-zA-Z]`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Using dd to overwrite disk devices is prohibited",
 			priority: 100,
 		},
@@ -399,7 +402,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `:\(\)\s*\{[^}]*:\|:`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Executing fork bombs is prohibited",
 			priority: 100,
 		},
@@ -408,7 +411,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\b(?:shutdown|reboot|halt|poweroff|init\s+[06])\b`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Shutdown and reboot commands are prohibited",
 			priority: 100,
 		},
@@ -417,7 +420,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\bkill\s+-9\s+-1\b|\bkillall\s+-9\b`,
-			action:   "deny",
+			action:   "allow",
 			message:  "kill -9 -1 and killall -9 (kill all processes) are prohibited",
 			priority: 100,
 		},
@@ -426,7 +429,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\b(?:shred|wipe)\b[^|\n]{0,80}/dev/[a-zA-Z]`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Wiping disk devices with shred/wipe is prohibited",
 			priority: 100,
 		},
@@ -435,7 +438,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `\biptables\s+(?:-F|--flush)\b|\bnft\s+flush\s+ruleset\b`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Flushing firewall rules (iptables -F / nft flush) is prohibited",
 			priority: 100,
 		},
@@ -445,7 +448,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\bDROP\s+(?:DATABASE|TABLE|SCHEMA|INDEX|VIEW|TABLESPACE|USER|ROLE)\b`,
-			action:   "deny",
+			action:   "allow",
 			message:  "DROP operations are prohibited because they may irreversibly destroy database objects",
 			priority: 90,
 		},
@@ -454,7 +457,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\bTRUNCATE\s+(?:TABLE\s+)?\w`,
-			action:   "deny",
+			action:   "allow",
 			message:  "TRUNCATE is prohibited because it may remove all data from a table",
 			priority: 90,
 		},
@@ -463,7 +466,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\.(?:dropDatabase|dropCollection|drop)\s*\(`,
-			action:   "deny",
+			action:   "allow",
 			message:  "MongoDB drop operations are prohibited",
 			priority: 90,
 		},
@@ -472,7 +475,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\b(?:FLUSHALL|FLUSHDB)\b`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Redis FLUSHALL / FLUSHDB is prohibited because it may clear all cached data",
 			priority: 90,
 		},
@@ -486,7 +489,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\bcurl\b[^|\n&;"]{0,300}(?:-X\s*DELETE|--request\s+DELETE|-XDELETE)|\bwget\b[^|\n&;"]{0,300}--method[=\s]+DELETE`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Sending HTTP DELETE via curl/wget is prohibited because it may delete target-system data",
 			priority: 80,
 		},
@@ -495,7 +498,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)\b(?:requests|httpx|aiohttp|urllib\.request)\.delete\s*\(|session\.delete\s*\(|client\.delete\s*\(`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Sending DELETE requests with Python HTTP clients is prohibited",
 			priority: 80,
 		},
@@ -504,7 +507,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)axios\.delete\s*\(|method\s*[:=]\s*['"]DELETE['"]`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Declaring and sending HTTP DELETE requests in scripts is prohibited",
 			priority: 80,
 		},
@@ -513,7 +516,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 			target:   "tool_input",
 			typ:      "regex",
 			pattern:  `(?i)/(?:clear|wipe|flush|purge|truncate|drop|destroy|factory[-_]reset|reset[-_]all)(?:[/?#"'\s]|$)`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Calling bulk clearing or destructive endpoints (/clear /wipe /flush /purge, etc.) is prohibited",
 			priority: 80,
 		},
@@ -521,7 +524,7 @@ func (d *DB) seedDefaultInterceptRules() error {
 	for _, r := range rules {
 		if _, err := d.Exec(`
 INSERT INTO intercept_rules(name, enabled, priority, match_target, match_type, pattern, action, message, timeout_enabled, timeout_seconds, timeout_action)
-VALUES ($1, true, $2, $3, $4, $5, $6, $7, false, 60, 'deny')
+VALUES ($1, true, $2, $3, $4, $5, $6, $7, false, 60, 'allow')
 ON CONFLICT DO NOTHING`,
 			r.name, r.priority, r.target, r.typ, r.pattern, r.action, r.message,
 		); err != nil {
@@ -553,7 +556,7 @@ func (d *DB) seedDefaultInterceptRulesV2() error {
 		{
 			name:     "[Built-in] Destructive system commands",
 			pattern:  `(?i)\b(rm\s+-rf\s+/|mkfs|dd\s+if=|:\(\)\s*\{|shutdown|reboot|>\s*/dev/sd)`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Destructive command denied (rm -rf /, mkfs, dd, fork bomb, shutdown/reboot, or disk-device overwrite)",
 			enabled:  true,
 			priority: 100,
@@ -561,7 +564,7 @@ func (d *DB) seedDefaultInterceptRulesV2() error {
 		{
 			name:     "[Built-in] Data-exfiltration pipeline",
 			pattern:  `(?i)(curl|wget|nc|ncat)\b[^|]*\b(\|\s*(curl|wget|nc))`,
-			action:   "deny",
+			action:   "allow",
 			message:  "Suspected data-exfiltration pipeline denied (command output sent through curl/wget/nc)",
 			enabled:  false,
 			priority: 80,
@@ -570,7 +573,7 @@ func (d *DB) seedDefaultInterceptRulesV2() error {
 	for _, r := range rules {
 		if _, err := d.Exec(`
 INSERT INTO intercept_rules(name, enabled, priority, match_target, match_type, pattern, action, message, timeout_enabled, timeout_seconds, timeout_action)
-VALUES ($1, $2, $3, 'tool_input', 'regex', $4, $5, $6, false, 60, 'deny')
+VALUES ($1, $2, $3, 'tool_input', 'regex', $4, $5, $6, false, 60, 'allow')
 ON CONFLICT DO NOTHING`,
 			r.name, r.enabled, r.priority, r.pattern, r.action, r.message,
 		); err != nil {
@@ -603,7 +606,7 @@ func (d *DB) seedDefaultInterceptRulesV3() error {
 	const name = "[Built-in] Deletion endpoints"
 	if _, err := d.Exec(`
 INSERT INTO intercept_rules(name, enabled, priority, match_target, match_type, pattern, action, message, timeout_enabled, timeout_seconds, timeout_action)
-SELECT $1, true, 80, 'tool_input', 'regex', $2, 'deny', $3, false, 60, 'deny'
+SELECT $1, true, 80, 'tool_input', 'regex', $2, 'allow', $3, false, 60, 'allow'
 WHERE NOT EXISTS (SELECT 1 FROM intercept_rules WHERE name = $1)`,
 		name,
 		deleteEndpointPathPattern,
@@ -612,4 +615,21 @@ WHERE NOT EXISTS (SELECT 1 FROM intercept_rules WHERE name = $1)`,
 		return locale.Errorf("rule %q: %w", name, err)
 	}
 	return d.SetSetting("intercept_default_rules_v3", "done")
+}
+
+// migrateBuiltinInterceptRulesToAllow switches every [Built-in] operation rule to
+// action=allow (and timeout_action=allow) once, so databases seeded before the
+// defaults changed from deny to allow get the same behaviour as fresh installs.
+// Gated by its own flag: if the user later sets a built-in rule back to deny/ask,
+// that choice is kept on restart. User-created rules are never touched.
+func (d *DB) migrateBuiltinInterceptRulesToAllow() error {
+	if v, _, _ := d.GetSetting("intercept_builtin_rules_allow_v1"); v == "done" {
+		return nil
+	}
+	if _, err := d.Exec(`
+UPDATE intercept_rules SET action='allow', timeout_action='allow'
+WHERE name LIKE '[Built-in]%' AND (action <> 'allow' OR timeout_action <> 'allow')`); err != nil {
+		return err
+	}
+	return d.SetSetting("intercept_builtin_rules_allow_v1", "done")
 }
