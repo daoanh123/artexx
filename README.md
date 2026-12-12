@@ -117,6 +117,10 @@ Local-only LLM mode rejects this bridge because its downstream provider may be c
 [SDK setup, limits and downgrade preparation](docs/llm-providers.md#opencode-sdk-bridge);
 older binaries cannot start with SDK profiles present.
 
+Optional **Claude Code** profiles use your own Claude subscription instead of an API key: sign in to the
+Claude Code CLI on the server (`claude`, then `/login`) and choose format **Claude Code · subscription**.
+ScopeWeaver never handles Claude credentials. See [Claude Code (Claude subscription)](docs/llm-providers.md#claude-code-claude-subscription).
+
 Optional **native Ollama** profiles run without an API key. Three templates cover Ollama on the same
 machine, on the host from Docker, and the opt-in `docker compose --profile local-llm` service. Selecting one reads installed models and prefills one, preferring declared tool support;
 it does not download or run a model. They send a 32K context (`num_ctx` 32,768), one request at a time and a 30-minute keep-alive. An opt-in

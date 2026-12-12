@@ -22,6 +22,7 @@ import (
 
 	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/claudecode"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/llmnet"
 	"github.com/cskwork/scopeweaver/llmpool"
@@ -1371,6 +1372,10 @@ func (s *Server) getLLM(w http.ResponseWriter, r *http.Request) {
 
 // profileCredentialCompatible applies the endpoint scope of a stored credential.
 func profileCredentialCompatible(cfg agent.Config, storedFormat, storedURL string) bool {
+	// Claude Code profiles hold no credential and never borrow one.
+	if cfg.Provider() == claudecode.Format || storedFormat == claudecode.Format {
+		return false
+	}
 	if cfg.Provider() == opencodesdk.Format || storedFormat == opencodesdk.Format {
 		return cfg.Provider() == opencodesdk.Format && storedFormat == opencodesdk.Format && opencodesdk.SameEndpoint(cfg.BaseURL, storedURL)
 	}
