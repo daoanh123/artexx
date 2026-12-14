@@ -267,7 +267,7 @@ Hoặc thủ công với Docker: `docker compose up -d --build scopeweaver`.
 | Xem log Docker | `docker compose logs -f scopeweaver` |
 | Đổi cổng | `./start.sh -addr 127.0.0.1:9000 -proxy :9001` |
 | Máy khác không mở được UI | Mặc định chỉ nghe `127.0.0.1`. Docker: đặt `SCOPEWEAVER_BIND=0.0.0.0` trong `.env`. Binary: `./start.sh -addr :8787`. |
-| Đăng nhập bị khóa | Sai mật khẩu 5 lần sẽ bị khóa 15 phút. Đợi hết thời gian hoặc dùng `./reset-password.sh`. |
+| Đăng nhập bị khóa | Sai mật khẩu 5 lần (theo IP) sẽ bị khóa 15 phút. Đợi hết thời gian hoặc khởi động lại server; quên mật khẩu thì dùng `./reset-password.sh`. |
 | Lỗi quyền ghi `./data` khi chạy Docker | Đặt `SCOPEWEAVER_UID`/`SCOPEWEAVER_GID` trong `.env` theo `id -u` / `id -g`, hoặc `chown -R 10001 data skills`. |
 | Săn 0-day không dịch ngược APK/JAR | Cài `jadx` (và `apktool` cho tài nguyên Android, `ilspycmd` cho .NET) vào `PATH` của server. |
 
