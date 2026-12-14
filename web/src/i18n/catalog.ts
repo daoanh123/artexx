@@ -12,6 +12,7 @@ import * as interfaceMessages from "./messages/interface.ts";
 import * as ja from "./messages/ja.ts";
 import * as providers from "./messages/providers.ts";
 import * as settings from "./messages/settings.ts";
+import * as zeroday from "./messages/zeroday.ts";
 import * as zhHans from "./messages/zh-hans.ts";
 import * as zhHant from "./messages/zh-hant.ts";
 
@@ -22,6 +23,7 @@ const namespaces = {
   interface: interfaceMessages,
   app,
   common,
+  zeroday,
 };
 
 type Namespaces = typeof namespaces;

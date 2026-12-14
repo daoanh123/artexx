@@ -16,10 +16,13 @@ check 0 dev feat/chat cskwork/scopeweaver
 check 0 dev fix/chat contributor/scopeweaver
 check 0 main dev cskwork/scopeweaver
 check 1 main dev contributor/scopeweaver
-check 1 main fix/chat cskwork/scopeweaver
+check 0 main fix/chat cskwork/scopeweaver
+check 0 main claude/report-export cskwork/scopeweaver
+check 1 main feat/chat contributor/scopeweaver
+check 1 main '' cskwork/scopeweaver
 check 1 dev main cskwork/scopeweaver
 check 1 dev feat/ cskwork/scopeweaver
 check 1 dev docs/chat cskwork/scopeweaver
 check 1 release dev cskwork/scopeweaver
 check 1 '' '' ''
-printf 'PASS: 10 contribution branch-policy cases\n'
+printf 'PASS: 13 contribution branch-policy cases\n'

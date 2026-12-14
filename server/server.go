@@ -772,6 +772,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/tasks/{id}/intent-assets", s.taskIntentAssets)
 
 	// Workspace file manager rooted at workDir.
+	mux.HandleFunc("GET /api/zeroday/hunts", s.zeroDayList)
+	mux.HandleFunc("POST /api/zeroday/hunts", s.zeroDayCreate)
+	mux.HandleFunc("GET /api/zeroday/hunts/{id}", s.zeroDayGet)
 	mux.HandleFunc("GET /api/workspace/list", s.wsList)
 	mux.HandleFunc("GET /api/workspace/read", s.wsRead)
 	mux.HandleFunc("POST /api/workspace/write", s.wsWrite)
@@ -2244,12 +2247,20 @@ func (s *Server) getFinding(w http.ResponseWriter, r *http.Request) {
 //
 //	| csv | json
 //
+// style = default or a platform id (hackerone, bugcrowd, intigriti, yeswehack,
+// immunefi, github, gitlab, jira) that lays md-single/md-zip findings out in
+// that platform's submission format.
 // ids = comma-separated finding IDs, required for selected scope.
 // Filtered scope uses the list endpoint's severity/status/vulnclass/task_id/q/sort parameters.
 func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	scope := q.Get("scope")
 	format := q.Get("format")
+	style, ok := report.ParsePlatformStyle(q.Get("style"))
+	if !ok {
+		writeErr(w, 400, "bad style: "+q.Get("style")+" (want one of: default, "+strings.Join(report.PlatformStyleIDs(), ", ")+")")
+		return
+	}
 
 	var ids []int64
 	var filter db.FindingFilter
@@ -2305,11 +2316,16 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 
 	switch format {
 	case "md-single":
+		if style != report.StyleDefault {
+			setDownload("text/markdown; charset=utf-8", "findings-"+string(style)+"-"+stamp+".md")
+			_, _ = w.Write([]byte(report.PlatformFindingsMarkdown(style, fs, now)))
+			break
+		}
 		setDownload("text/markdown; charset=utf-8", "findings-"+stamp+".md")
 		_, _ = w.Write([]byte(report.FindingsMarkdown(fs, now, locale.FromRequest(r))))
 	case "md-zip":
 		path := filepath.Join(stage, "findings.zip")
-		if err := buildFindingsEvidenceZip(path, fs, stage, now, locale.FromRequest(r)); err != nil {
+		if err := buildFindingsEvidenceZip(path, fs, stage, now, style, locale.FromRequest(r)); err != nil {
 			writeError(w, 500, err)
 			return
 		}

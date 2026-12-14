@@ -26,6 +26,10 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "エクスポートに失敗しました: {status}",
   reportFailedStatus: "レポートに失敗しました: {status}",
   mockDownloadContent: "（デモ）{path} のサンプルダウンロード内容。",
+  findingExportLayout: "レポート形式",
+  findingExportLayoutDefault: "ScopeWeaver（既定）",
+  findingExportLayoutHelp:
+    "プラットフォーム形式は各プラットフォームの提出フォームに英語で従います。保存済みレポートにないセクションは TODO と表示されます。",
 };
 
 import type { en as commonSource } from "./common.ts";
@@ -3574,4 +3578,51 @@ export const settings: Record<keyof typeof settingsSource, string> = {
   updateLocalOnly:
     "LLM のローカル限定接続が有効なため、更新確認とダウンロードは無効です。これは意図した動作で、接続の問題ではありません。現在のバージョンの表示とロールバックは引き続き利用できます。更新を確認するにはローカル限定モードを無効にしてください。",
   judgeLoadFailed: "保存済みの承認設定を読み込めませんでした。既定値で上書きしないよう、保存を無効にしています。",
+};
+
+import type { en as zerodaySource } from "./zeroday.ts";
+export const zeroday: Record<keyof typeof zerodaySource, string> = {
+  navTitle: "0-day ハント",
+  title: "0-day ハント",
+  subtitle:
+    "GitHub から、またはアップロードしたビルドを逆コンパイルしてアプリのコードを取得します。エージェントがソースをレビューし、ローカルで起動したコピーに対する PoC で各バグを実証し、選択した形式でレポートの下書きを作成します。",
+  newHunt: "新しいハント",
+  sourceLabel: "ソース",
+  sourceGithub: "GitHub リポジトリ",
+  sourceUpload: "アプリまたはアーカイブをアップロード",
+  repoUrl: "リポジトリ URL",
+  ref: "ブランチまたはタグ（任意）",
+  file: "アプリケーションファイル",
+  fileHelp:
+    "APK/AAB、JAR/WAR/DEX、IPA、.NET EXE/DLL、ELF/Mach-O、またはソースの zip/tar。サーバーにインストール済みの逆コンパイラー（jadx、apktool、ilspycmd）は自動で実行され、それ以外はエージェントが処理します。",
+  name: "名前（任意）",
+  platform: "レポート形式",
+  notes: "重点（任意）",
+  notesPlaceholder: "例: ファイルアップロード API、認証、ネイティブパーサー",
+  localOnly:
+    "PoC はローカルで起動したコピーに対してのみ実行します。何も送信しません。レポートはご自身で確認して送る下書きです。",
+  start: "ハントを開始",
+  starting: "開始中…",
+  started: "ハントを開始しました。ソースを準備しています…",
+  hunts: "ハント一覧",
+  empty: "ハントはまだありません。",
+  refresh: "更新",
+  colTarget: "対象",
+  colStatus: "状態",
+  colTask: "タスク",
+  colActions: "操作",
+  colCreated: "作成日時",
+  statusPreparing: "準備中",
+  statusRunning: "実行中",
+  statusFailed: "失敗",
+  openTask: "タスクを開く",
+  downloadReport: "レポートをダウンロード",
+  reportFailed: "レポートのダウンロードに失敗しました: {error}",
+  steps: "準備ログ",
+  stepTodo: "エージェントに任せる項目",
+  dir: "ファイル: {path}",
+  fileRequired: "アップロードするファイルを選択してください",
+  repoRequired: "GitHub リポジトリを入力してください",
+  noFindingsHint:
+    "レポートにはこのタスクの検出結果が入ります。エージェントがローカル PoC でバグを確認するまでは空です。",
 };

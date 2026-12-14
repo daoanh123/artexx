@@ -1,7 +1,5 @@
-
 import { localizedFetch as fetch } from "@/i18n/request";
-import { localizedUrl } from "@/i18n/runtime";
-import { translate as swt } from "@/i18n/runtime";
+import { localizedUrl, translate as swt } from "@/i18n/runtime";
 // Real backend client. /api/* is proxied to the Go backend (next.config rewrites).
 // Returns the domain types in lib/types.ts. Shapes match the backend handlers;
 // a few fields the backend serializes differently (e.g. created_at as a unix int)
@@ -110,6 +108,7 @@ import type {
   UsageStats,
   WorkspaceFile,
   WorkspaceListing,
+  ZeroDayHunt,
 } from "@/lib/types";
 
 function getToken(): string | null {
@@ -117,7 +116,15 @@ function getToken(): string | null {
   return localStorage.getItem("scopeweaver_token") ?? localStorage.getItem("artex_token");
 }
 
-export class HTTPError extends Error { constructor(message:string,readonly status:number){super(message);this.name="HTTPError";} }
+export class HTTPError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = "HTTPError";
+  }
+}
 
 export async function http<T>(path: string, init?: RequestInit): Promise<T> {
   if (MOCK) return mockHandle<T>(init?.method ?? "GET", path, init?.body ?? null);
@@ -151,7 +158,7 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       // Keep the status-based fallback for empty or non-JSON error responses.
     }
-    throw new HTTPError(message,r.status);
+    throw new HTTPError(message, r.status);
   }
   if (r.status === 204) return undefined as T;
   return r.json();
@@ -585,11 +592,15 @@ export const api = {
   // filtered scope passes FindingQuery filters; all scope ignores filters.
   exportFindings: async (opts: {
     format: "md-single" | "md-zip" | "csv" | "json";
+    // style lays Markdown exports out in a bug bounty / issue platform's format
+    // (hackerone, bugcrowd, intigriti, yeswehack, immunefi, github, gitlab, jira).
+    style?: string;
     scope: "filtered" | "all" | "selected";
     filters?: Omit<FindingQuery, "page" | "pageSize">;
     ids?: string[];
   }) => {
     const p = new URLSearchParams({ format: opts.format, scope: opts.scope });
+    if (opts.style && opts.style !== "default" && opts.format.startsWith("md-")) p.set("style", opts.style);
     if (opts.scope === "selected") {
       p.set("ids", (opts.ids ?? []).join(","));
     } else if (opts.scope === "filtered" && opts.filters) {
@@ -613,6 +624,40 @@ export const api = {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  },
+  // ---- 0-day hunt ----
+  zeroDayHunts: () =>
+    get<{ hunts: ZeroDayHunt[] | null; platforms: string[] }>("/zeroday/hunts").then((r) => arr(r.hunts)),
+  // startZeroDayHunt posts multipart so an uploaded build travels with the form.
+  startZeroDayHunt: async (input: {
+    source: "github" | "upload";
+    repoUrl?: string;
+    ref?: string;
+    file?: File;
+    name?: string;
+    platform: string;
+    notes?: string;
+  }): Promise<ZeroDayHunt> => {
+    const fd = new FormData();
+    fd.append("source", input.source);
+    if (input.repoUrl) fd.append("repo_url", input.repoUrl);
+    if (input.ref) fd.append("ref", input.ref);
+    if (input.file) fd.append("file", input.file);
+    if (input.name) fd.append("name", input.name);
+    fd.append("platform", input.platform);
+    if (input.notes) fd.append("notes", input.notes);
+    const token = getToken();
+    const r = await fetch("/api/zeroday/hunts", {
+      method: "POST",
+      body: fd,
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok)
+      throw new Error(
+        body?.error || swt("app.requestFailed", { method: "POST", path: "/zeroday/hunts", status: r.status }),
+      );
+    return body as ZeroDayHunt;
   },
   getFinding: (id: string, contextTaskId?: string) =>
     get<Finding>(
@@ -850,8 +895,7 @@ export const api = {
   // Channels are multi-instance resources: multiple bots per type with independent filters,
   // so manage them separately rather than flattening them into settings.
   notifyMeta: () => get<NotificationMeta>(`/notify/meta`),
-  notifyChannels: () =>
-    get<{ channels: NotificationChannel[] }>(`/notify/channels`).then((r) => arr(r.channels)),
+  notifyChannels: () => get<{ channels: NotificationChannel[] }>(`/notify/channels`).then((r) => arr(r.channels)),
   notifyCreateChannel: (payload: {
     name: string;
     kind: string;

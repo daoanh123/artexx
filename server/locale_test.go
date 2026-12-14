@@ -89,8 +89,8 @@ func TestAllProductionPackagesHaveRawShippedTranslations(t *testing.T) {
 		}
 		production = append(production, key)
 	}
-	if len(production) != 2055 {
-		t.Fatalf("production key count %d, want 2055 (2045 previous + 1 running cascade conflict + 1 withdrawn-output notice + 3 Claude Code provider errors + 1 built-in intercept allow migration + 3 Claude credentials rule + 1 sign-in lockout)", len(production))
+	if len(production) != 2062 {
+		t.Fatalf("production key count %d, want 2062 (2045 previous + 1 running cascade conflict + 1 withdrawn-output notice + 3 Claude Code provider errors + 1 built-in intercept allow migration + 7 0-day hunt API messages + 3 Claude credentials rule + 1 sign-in lockout)", len(production))
 	}
 	if err := locale.ValidateTextTranslations(production); err != nil {
 		t.Fatal(err)

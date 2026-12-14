@@ -3595,6 +3595,10 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "Error al exportar: {status}",
   reportFailedStatus: "Error de informe: {status}",
   mockDownloadContent: "(demostración) Contenido de descarga de ejemplo para {path}.",
+  findingExportLayout: "Formato del informe",
+  findingExportLayoutDefault: "ScopeWeaver (predeterminado)",
+  findingExportLayoutHelp:
+    "Los formatos de plataforma siguen el formulario de envío de cada plataforma, en inglés. Las secciones que faltan en el informe guardado se marcan como TODO.",
 };
 
 import type { en as commonSource } from "./common.ts";
@@ -3658,4 +3662,51 @@ export const common: Record<keyof typeof commonSource, string> = {
   no: "No",
   none: "Ninguna",
   unknown: "Desconocido",
+};
+
+import type { en as zerodaySource } from "./zeroday.ts";
+export const zeroday: Record<keyof typeof zerodaySource, string> = {
+  navTitle: "Búsqueda de 0-day",
+  title: "Búsqueda de 0-day",
+  subtitle:
+    "Obtenga el código de una aplicación desde GitHub o descompilando una compilación subida. Los agentes revisan el código, demuestran cada fallo con una PoC contra una copia ejecutada en local y redactan un informe en el formato que elija.",
+  newHunt: "Nueva búsqueda",
+  sourceLabel: "Origen",
+  sourceGithub: "Repositorio de GitHub",
+  sourceUpload: "Subir aplicación o archivo comprimido",
+  repoUrl: "URL del repositorio",
+  ref: "Rama o etiqueta (opcional)",
+  file: "Archivo de la aplicación",
+  fileHelp:
+    "APK/AAB, JAR/WAR/DEX, IPA, EXE/DLL de .NET, ELF/Mach-O, o un zip/tar del código. Los descompiladores instalados en el servidor (jadx, apktool, ilspycmd) se ejecutan automáticamente; el resto queda para los agentes.",
+  name: "Nombre (opcional)",
+  platform: "Formato del informe",
+  notes: "Enfoque (opcional)",
+  notesPlaceholder: "Por ejemplo: la API de subida de archivos, la autenticación, el analizador nativo",
+  localOnly:
+    "Las PoC solo se ejecutan contra una copia iniciada en local. No se envía nada: los informes son borradores para que usted los revise y envíe.",
+  start: "Iniciar búsqueda",
+  starting: "Iniciando…",
+  started: "Búsqueda iniciada. Preparando el código…",
+  hunts: "Búsquedas",
+  empty: "Aún no hay búsquedas.",
+  refresh: "Actualizar",
+  colTarget: "Objetivo",
+  colStatus: "Estado",
+  colTask: "Tarea",
+  colActions: "Acciones",
+  colCreated: "Creada",
+  statusPreparing: "Preparando",
+  statusRunning: "En curso",
+  statusFailed: "Fallida",
+  openTask: "Abrir tarea",
+  downloadReport: "Descargar informe",
+  reportFailed: "Error al descargar el informe: {error}",
+  steps: "Registro de preparación",
+  stepTodo: "pendiente para los agentes",
+  dir: "Archivos: {path}",
+  fileRequired: "Elija un archivo para subir",
+  repoRequired: "Introduzca un repositorio de GitHub",
+  noFindingsHint:
+    "El informe recoge los hallazgos de esta tarea; está vacío hasta que los agentes confirman un fallo con una PoC local.",
 };
