@@ -108,6 +108,7 @@ import type {
   UsageStats,
   WorkspaceFile,
   WorkspaceListing,
+  ZeroDayHunt,
 } from "@/lib/types";
 
 function getToken(): string | null {
@@ -623,6 +624,40 @@ export const api = {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  },
+  // ---- 0-day hunt ----
+  zeroDayHunts: () =>
+    get<{ hunts: ZeroDayHunt[] | null; platforms: string[] }>("/zeroday/hunts").then((r) => arr(r.hunts)),
+  // startZeroDayHunt posts multipart so an uploaded build travels with the form.
+  startZeroDayHunt: async (input: {
+    source: "github" | "upload";
+    repoUrl?: string;
+    ref?: string;
+    file?: File;
+    name?: string;
+    platform: string;
+    notes?: string;
+  }): Promise<ZeroDayHunt> => {
+    const fd = new FormData();
+    fd.append("source", input.source);
+    if (input.repoUrl) fd.append("repo_url", input.repoUrl);
+    if (input.ref) fd.append("ref", input.ref);
+    if (input.file) fd.append("file", input.file);
+    if (input.name) fd.append("name", input.name);
+    fd.append("platform", input.platform);
+    if (input.notes) fd.append("notes", input.notes);
+    const token = getToken();
+    const r = await fetch("/api/zeroday/hunts", {
+      method: "POST",
+      body: fd,
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok)
+      throw new Error(
+        body?.error || swt("app.requestFailed", { method: "POST", path: "/zeroday/hunts", status: r.status }),
+      );
+    return body as ZeroDayHunt;
   },
   getFinding: (id: string, contextTaskId?: string) =>
     get<Finding>(

@@ -772,6 +772,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/tasks/{id}/intent-assets", s.taskIntentAssets)
 
 	// Workspace file manager rooted at workDir.
+	mux.HandleFunc("GET /api/zeroday/hunts", s.zeroDayList)
+	mux.HandleFunc("POST /api/zeroday/hunts", s.zeroDayCreate)
+	mux.HandleFunc("GET /api/zeroday/hunts/{id}", s.zeroDayGet)
 	mux.HandleFunc("GET /api/workspace/list", s.wsList)
 	mux.HandleFunc("GET /api/workspace/read", s.wsRead)
 	mux.HandleFunc("POST /api/workspace/write", s.wsWrite)
