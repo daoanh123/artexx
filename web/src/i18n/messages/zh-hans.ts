@@ -26,6 +26,9 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "导出失败：{status}",
   reportFailedStatus: "报告失败：{status}",
   mockDownloadContent: "（演示）{path} 的示例下载内容。",
+  findingExportLayout: "报告格式",
+  findingExportLayoutDefault: "ScopeWeaver（默认）",
+  findingExportLayoutHelp: "平台格式按各平台的提交表单以英文生成。已保存报告中缺少的部分会标记为 TODO。",
 };
 
 import type { en as commonSource } from "./common.ts";

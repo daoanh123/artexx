@@ -26,6 +26,10 @@ export const app: Record<keyof typeof appSource, string> = {
   exportFailedStatus: "エクスポートに失敗しました: {status}",
   reportFailedStatus: "レポートに失敗しました: {status}",
   mockDownloadContent: "（デモ）{path} のサンプルダウンロード内容。",
+  findingExportLayout: "レポート形式",
+  findingExportLayoutDefault: "ScopeWeaver（既定）",
+  findingExportLayoutHelp:
+    "プラットフォーム形式は各プラットフォームの提出フォームに英語で従います。保存済みレポートにないセクションは TODO と表示されます。",
 };
 
 import type { en as commonSource } from "./common.ts";
