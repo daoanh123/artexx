@@ -295,6 +295,18 @@ type Decision struct {
 	TimeoutEnabled   bool
 	TimeoutSeconds   int
 	TimeoutAction    string // "deny" | "allow"
+	// DefaultAllow marks a [Built-in] rule whose action is allow. Such a rule is
+	// the shipped "do not block by default" choice, not an explicit whitelist:
+	// it neither hides lower-priority user rules nor skips the LLM fallback judge.
+	DefaultAllow bool
+}
+
+// BuiltinRulePrefix names the rules ScopeWeaver seeds itself.
+const BuiltinRulePrefix = "[Built-in]"
+
+// isDefaultAllow reports whether r is a shipped rule left at action=allow.
+func isDefaultAllow(r compiledRule) bool {
+	return r.Action == "allow" && strings.HasPrefix(r.Name, BuiltinRulePrefix)
 }
 
 // --- LLM fallback judge ---
@@ -553,25 +565,49 @@ func (i *Interceptor) Match(toolName string, input []byte, langs ...locale.Lang)
 	if err != nil || len(rules) == 0 {
 		return Decision{}, false
 	}
-	for _, r := range rules {
-		if ruleMatches(r, toolName, input) {
-			msg := r.Message
-			if msg == "" {
-				msg = defaultMessage(r.Action, r.Name, langs...)
-			}
-			configJSON, _ := json.Marshal(r.InterceptRule)
-			return Decision{
-				RuleName: r.Name, ConfigDigest: digestInput(configJSON),
-				Action:         r.Action,
-				Message:        msg,
-				RuleID:         r.ID,
-				TimeoutEnabled: r.TimeoutEnabled,
-				TimeoutSeconds: r.TimeoutSeconds,
-				TimeoutAction:  r.TimeoutAction,
-			}, true
+	// A built-in rule left at allow is only remembered: evaluation continues so a
+	// lower-priority user rule (deny/ask/allow) still applies. When nothing else
+	// matches, the built-in allow is returned with DefaultAllow set and the caller
+	// still consults the LLM fallback judge before allowing.
+	var fallback *compiledRule
+	for idx := range rules {
+		r := rules[idx]
+		if !ruleMatches(r, toolName, input) {
+			continue
 		}
+		if isDefaultAllow(r) {
+			if fallback == nil {
+				fallback = &rules[idx]
+			}
+			continue
+		}
+		return decisionFor(r, langs...), true
+	}
+	if fallback != nil {
+		d := decisionFor(*fallback, langs...)
+		d.DefaultAllow = true
+		return d, true
 	}
 	return Decision{}, false
+}
+
+func decisionFor(r compiledRule, langs ...locale.Lang) Decision {
+	msg := r.Message
+	if msg == "" || isDefaultAllow(r) {
+		// Seeded messages explain why the pattern is dangerous ("… is prohibited");
+		// a built-in rule left at allow must not log that as its reason.
+		msg = defaultMessage(r.Action, r.Name, langs...)
+	}
+	configJSON, _ := json.Marshal(r.InterceptRule)
+	return Decision{
+		RuleName: r.Name, ConfigDigest: digestInput(configJSON),
+		Action:         r.Action,
+		Message:        msg,
+		RuleID:         r.ID,
+		TimeoutEnabled: r.TimeoutEnabled,
+		TimeoutSeconds: r.TimeoutSeconds,
+		TimeoutAction:  r.TimeoutAction,
+	}
 }
 
 func ruleMatches(r compiledRule, toolName string, input []byte) bool {

@@ -2035,5 +2035,9 @@
   "Invalid report platform: %s": "Plataforma de informe no válida: %s",
   "0-day hunt not found": "No se encontró la búsqueda de 0-day",
   "The server is shutting down": "El servidor se está apagando",
-  "Invalid LLM profile list: %s": "Lista de perfiles LLM no válida: %s"
+  "Invalid LLM profile list: %s": "Lista de perfiles LLM no válida: %s",
+  "seed Claude credentials rule: %w": "inicializar la regla de credenciales de Claude: %w",
+  "[Built-in] Claude Code sign-in files": "[Integrado] Archivos de inicio de sesión de Claude Code",
+  "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "Se bloquea la lectura de archivos o tokens de inicio de sesión de Claude Code para que un objetivo no pueda robar la suscripción de Claude",
+  "Too many failed sign-in attempts; try again later": "Demasiados intentos fallidos de inicio de sesión; inténtelo más tarde"
 }
