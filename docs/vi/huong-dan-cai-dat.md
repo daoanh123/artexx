@@ -19,11 +19,12 @@ trên Linux, macOS và Windows.
 | PostgreSQL 16 | Có | Cách Docker tự tạo sẵn. Mỗi database chỉ chạy **một** server Artexx. |
 | Một nguồn LLM | Có (để chạy quét) | API key Anthropic/OpenAI, Ollama chạy local, hoặc gói Claude (Claude Code). Có thể cấu hình sau trong giao diện. |
 | Docker + Docker Compose | Nếu cài bằng Docker | `install.sh` có thể tự cài Docker trên Linux. |
-| Go ≥ 1.26 | Nếu build từ mã nguồn | https://go.dev/dl/ |
+| Go ≥ 1.26.12 | Nếu build từ mã nguồn | https://go.dev/dl/ |
 | Node.js 22 + npm | Nếu build từ mã nguồn | Dùng để build giao diện web nhúng vào binary. |
 | `jadx`, `apktool`, `ilspycmd` | Không | Chỉ cần cho chức năng **Săn 0-day** khi tải lên APK/JAR/.NET để dịch ngược. |
 
-Cổng mặc định: `8787` (giao diện + API) và `8788` (proxy bắt traffic).
+Cổng mặc định: `8787` (giao diện + API) và `8788` (proxy bắt traffic). Mặc định server chỉ nghe ở
+`127.0.0.1`, tức là chỉ truy cập được từ chính máy đó (xem mục 3 và 4 để mở cho máy khác).
 
 ---
 
@@ -83,15 +84,30 @@ docker compose --profile local-llm up -d
 Khi đó base URL của Ollama trong giao diện là `http://ollama:11434`. Nếu Ollama chạy trên máy chủ
 (ngoài Docker) thì dùng `http://host.docker.internal:11434`.
 
-> **Lưu ý bảo mật:** compose mặc định mở cổng `8787` trên mọi địa chỉ. Nếu máy có IP công khai, hãy
-> chặn bằng firewall, đổi thành `"127.0.0.1:8787:8787"` trong `docker-compose.yml`, hoặc đặt sau
-> reverse proxy có HTTPS (xem mục 7).
+**Truy cập từ máy khác:** compose mặc định chỉ mở cổng ở `127.0.0.1:8787`. Muốn vào từ máy khác trong
+mạng, thêm vào `.env` rồi chạy lại `docker compose up -d`:
+
+```ini
+SCOPEWEAVER_BIND=0.0.0.0
+```
+
+Nếu máy có IP công khai, nên giữ mặc định và đặt sau reverse proxy có HTTPS (xem mục 7).
+
+**Quyền file:** container chạy bằng user không phải root (uid mặc định `10001`). Để file trong `./data`
+và `./skills` thuộc về user của bạn, đặt trong `.env`:
+
+```ini
+SCOPEWEAVER_UID=1000     # kết quả của: id -u
+SCOPEWEAVER_GID=1000     # kết quả của: id -g
+```
+
+Không được đặt `SCOPEWEAVER_UID=0` (container sẽ từ chối chạy bằng root).
 
 ---
 
 ## 4. Cách 3: build từ mã nguồn (Linux/macOS)
 
-Cần Go ≥ 1.26 và Node.js 22.
+Cần Go ≥ 1.26.12 và Node.js 22.
 
 ```bash
 git clone https://github.com/daoanh123/artexx.git
@@ -138,6 +154,9 @@ docker run -d --name scopeweaver-pg -p 127.0.0.1:5432:5432 \
 > Luôn khởi động bằng `./start.sh` (Windows: `start.bat`), không chạy trực tiếp `./scopeweaver`.
 > `start.sh` là trình giám sát: tự khởi động lại khi lỗi và cần thiết cho cập nhật trong ứng dụng.
 > Chạy nền: `nohup ./start.sh > scopeweaver.log 2>&1 &`
+
+Binary mặc định chỉ nghe ở `127.0.0.1:8787`. Muốn truy cập từ máy khác: `./start.sh -addr :8787`
+(nên kèm firewall hoặc reverse proxy HTTPS).
 
 Muốn đóng gói cho nhiều nền tảng (Linux/macOS/Windows), dùng `./build.sh --release`, file zip nằm trong `dist/`.
 
@@ -246,7 +265,10 @@ Hoặc thủ công với Docker: `docker compose up -d --build scopeweaver`.
 | Cài đặt cũ bỗng hiện trang `/setup` | Đang trỏ nhầm database. Kiểm tra dòng log `[config] Configuration file:` và `dbname`, **không** reset gì. |
 | Sai thư mục skills | Xem dòng log `[config] Skill directory:`; biến `SCOPEWEAVER_SKILL_DIR` ghi đè config. |
 | Xem log Docker | `docker compose logs -f scopeweaver` |
-| Đổi cổng | `./start.sh -addr :9000 -proxy :9001` |
+| Đổi cổng | `./start.sh -addr 127.0.0.1:9000 -proxy :9001` |
+| Máy khác không mở được UI | Mặc định chỉ nghe `127.0.0.1`. Docker: đặt `SCOPEWEAVER_BIND=0.0.0.0` trong `.env`. Binary: `./start.sh -addr :8787`. |
+| Đăng nhập bị khóa | Sai mật khẩu 5 lần sẽ bị khóa 15 phút. Đợi hết thời gian hoặc dùng `./reset-password.sh`. |
+| Lỗi quyền ghi `./data` khi chạy Docker | Đặt `SCOPEWEAVER_UID`/`SCOPEWEAVER_GID` trong `.env` theo `id -u` / `id -g`, hoặc `chown -R 10001 data skills`. |
 | Săn 0-day không dịch ngược APK/JAR | Cài `jadx` (và `apktool` cho tài nguyên Android, `ilspycmd` cho .NET) vào `PATH` của server. |
 
 Tài liệu đầy đủ (tiếng Anh): [README.md](../../README.md).
