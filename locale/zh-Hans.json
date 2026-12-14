@@ -1593,6 +1593,7 @@
   "seed intercept rules: %w": "播种拦截规则：%w",
   "seed intercept rules v2: %w": "播种拦截规则 v2：%w",
   "seed intercept rules v3: %w": "播种拦截规则 v3：%w",
+  "migrate intercept rules to allow: %w": "将拦截规则迁移为允许：%w",
   "seed asset intercept rules: %w": "播种资产拦截规则：%w",
   "asset rule %q: %w": "资产规则 %q：%w",
   "skill %s → agent %s: %w": "技能 %s → 智能体 %s：%w",

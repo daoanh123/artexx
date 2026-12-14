@@ -22,6 +22,7 @@ import (
 
 	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/claudecode"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/llmnet"
 	"github.com/cskwork/scopeweaver/llmpool"
@@ -771,6 +772,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/tasks/{id}/intent-assets", s.taskIntentAssets)
 
 	// Workspace file manager rooted at workDir.
+	mux.HandleFunc("GET /api/zeroday/hunts", s.zeroDayList)
+	mux.HandleFunc("POST /api/zeroday/hunts", s.zeroDayCreate)
+	mux.HandleFunc("GET /api/zeroday/hunts/{id}", s.zeroDayGet)
 	mux.HandleFunc("GET /api/workspace/list", s.wsList)
 	mux.HandleFunc("GET /api/workspace/read", s.wsRead)
 	mux.HandleFunc("POST /api/workspace/write", s.wsWrite)
@@ -1371,6 +1375,10 @@ func (s *Server) getLLM(w http.ResponseWriter, r *http.Request) {
 
 // profileCredentialCompatible applies the endpoint scope of a stored credential.
 func profileCredentialCompatible(cfg agent.Config, storedFormat, storedURL string) bool {
+	// Claude Code profiles hold no credential and never borrow one.
+	if cfg.Provider() == claudecode.Format || storedFormat == claudecode.Format {
+		return false
+	}
 	if cfg.Provider() == opencodesdk.Format || storedFormat == opencodesdk.Format {
 		return cfg.Provider() == opencodesdk.Format && storedFormat == opencodesdk.Format && opencodesdk.SameEndpoint(cfg.BaseURL, storedURL)
 	}

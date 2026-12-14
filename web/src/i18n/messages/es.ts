@@ -51,6 +51,17 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "Usa el formato providerID/modelID. Cargar modelos consulta explícitamente el catálogo del puente sin realizar inferencia; elegir esta plantilla no carga modelos ni guarda o activa el perfil.",
   sdkOptionsHelp:
     "La salida se limita al máximo declarado por el modelo nativo. Usa opciones de razonamiento compatibles con el modelo elegido; los ajustes no compatibles pueden fallar en el proveedor. Este selector del campo de salida no se aplica.",
+  claudeCode: "Claude Code · suscripción",
+  claudeCodeHelp:
+    "Ejecuta cada paso del modelo con la CLI de Claude Code instalada en el servidor de ScopeWeaver, usando la suscripción de Claude (Pro, Max, Team o Enterprise) con la que se inició sesión allí. No se necesita ni se guarda ninguna clave de API. ScopeWeaver conserva sus propias herramientas, aprobaciones y comprobaciones de alcance; las herramientas integradas, los servidores MCP y las skills de Claude Code se desactivan en estas llamadas.",
+  claudeCodeSignIn:
+    "Configuración: instala Claude Code en el servidor, ejecuta claude con el mismo usuario del sistema que ejecuta ScopeWeaver e inicia sesión con /login. ScopeWeaver nunca ve tus credenciales de Claude. Define SCOPEWEAVER_CLAUDE_CODE_BIN si claude no está en el PATH.",
+  claudeCodeBilling:
+    "El uso programático (claude -p) se descuenta de la asignación de uso del Agent SDK de tu plan, no de tus límites de chat interactivo. Usa solo tu propia cuenta; no se permite compartir una suscripción con otros usuarios.",
+  claudeCodeTerms: "Términos de autenticación y uso de Anthropic",
+  claudeCodeModelHelp: "Usa un alias de Claude Code (opus, sonnet, haiku) o un ID de modelo completo.",
+  claudeCodeOptionsHelp:
+    "Claude Code decide el límite de salida. El esfuerzo de razonamiento se pasa como --effort; el interruptor de thinking y este selector del campo de salida no se aplican.",
   sdkSessionHelp:
     "Este puente no admite cabeceras de sesión personalizadas. ScopeWeaver proporciona el historial de conversación en cada solicitud.",
   sdkEndpoint: "URL del puente",
@@ -3651,4 +3662,51 @@ export const common: Record<keyof typeof commonSource, string> = {
   no: "No",
   none: "Ninguna",
   unknown: "Desconocido",
+};
+
+import type { en as zerodaySource } from "./zeroday.ts";
+export const zeroday: Record<keyof typeof zerodaySource, string> = {
+  navTitle: "Búsqueda de 0-day",
+  title: "Búsqueda de 0-day",
+  subtitle:
+    "Obtenga el código de una aplicación desde GitHub o descompilando una compilación subida. Los agentes revisan el código, demuestran cada fallo con una PoC contra una copia ejecutada en local y redactan un informe en el formato que elija.",
+  newHunt: "Nueva búsqueda",
+  sourceLabel: "Origen",
+  sourceGithub: "Repositorio de GitHub",
+  sourceUpload: "Subir aplicación o archivo comprimido",
+  repoUrl: "URL del repositorio",
+  ref: "Rama o etiqueta (opcional)",
+  file: "Archivo de la aplicación",
+  fileHelp:
+    "APK/AAB, JAR/WAR/DEX, IPA, EXE/DLL de .NET, ELF/Mach-O, o un zip/tar del código. Los descompiladores instalados en el servidor (jadx, apktool, ilspycmd) se ejecutan automáticamente; el resto queda para los agentes.",
+  name: "Nombre (opcional)",
+  platform: "Formato del informe",
+  notes: "Enfoque (opcional)",
+  notesPlaceholder: "Por ejemplo: la API de subida de archivos, la autenticación, el analizador nativo",
+  localOnly:
+    "Las PoC solo se ejecutan contra una copia iniciada en local. No se envía nada: los informes son borradores para que usted los revise y envíe.",
+  start: "Iniciar búsqueda",
+  starting: "Iniciando…",
+  started: "Búsqueda iniciada. Preparando el código…",
+  hunts: "Búsquedas",
+  empty: "Aún no hay búsquedas.",
+  refresh: "Actualizar",
+  colTarget: "Objetivo",
+  colStatus: "Estado",
+  colTask: "Tarea",
+  colActions: "Acciones",
+  colCreated: "Creada",
+  statusPreparing: "Preparando",
+  statusRunning: "En curso",
+  statusFailed: "Fallida",
+  openTask: "Abrir tarea",
+  downloadReport: "Descargar informe",
+  reportFailed: "Error al descargar el informe: {error}",
+  steps: "Registro de preparación",
+  stepTodo: "pendiente para los agentes",
+  dir: "Archivos: {path}",
+  fileRequired: "Elija un archivo para subir",
+  repoRequired: "Introduzca un repositorio de GitHub",
+  noFindingsHint:
+    "El informe recoge los hallazgos de esta tarea; está vacío hasta que los agentes confirman un fallo con una PoC local.",
 };

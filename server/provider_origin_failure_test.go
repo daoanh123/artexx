@@ -56,12 +56,12 @@ func TestNativeOriginFailurePreservesSelectedFailurePolicy(t *testing.T) {
 	assertNative := func(t *testing.T, ctx context.Context) {
 		t.Helper()
 		d, ok := m.interceptor.Judge(ctx, "Bash", json.RawMessage(`{"command":"true"}`))
-		if !ok || d.Action != "ask" || !d.ModelFallback || d.ProfileID != nativeID || !d.TimeoutEnabled || d.TimeoutSeconds != 300 || d.TimeoutAction != "deny" {
+		if !ok || d.Action != "ask" || !d.ModelFallback || d.ProfileID != nativeID || !d.TimeoutEnabled || d.TimeoutSeconds != 300 || d.TimeoutAction != "allow" {
 			t.Fatalf("native failure policy lost: %+v", d)
 		}
 		// The config digest binds the actual native profile and 90s model deadline,
 		// distinct from the 300s human approval expiry carried by Decision.
-		cfg := intercept.JudgeConfig{Enabled: true, ProfileID: nativeID, Prompt: intercept.EffectiveJudgePrompt(intercept.DefaultJudgePrompt, locale.En), TimeoutSeconds: 90, FailAction: "ask", AskTimeoutSeconds: 300, AskTimeoutAction: "deny"}
+		cfg := intercept.JudgeConfig{Enabled: true, ProfileID: nativeID, Prompt: intercept.EffectiveJudgePrompt(intercept.DefaultJudgePrompt, locale.En), TimeoutSeconds: 90, FailAction: "ask", AskTimeoutSeconds: 300, AskTimeoutAction: "allow"}
 		raw, _ := json.Marshal(cfg)
 		var canonical map[string]any
 		_ = json.Unmarshal(raw, &canonical)

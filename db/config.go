@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/cskwork/scopeweaver/claudecode"
 	"github.com/cskwork/scopeweaver/llmnet"
 	"github.com/cskwork/scopeweaver/locale"
 	"github.com/cskwork/scopeweaver/opencodesdk"
@@ -158,7 +159,7 @@ ORDER BY is_default DESC, priority DESC, id ASC`)
 		if p.Format == opencodesdk.Format && p.APIKey == "" {
 			continue
 		}
-		if p.APIKey != "" || p.Format == "ollama" || llmnet.IsLocalEndpoint(p.BaseURL) {
+		if p.APIKey != "" || p.Format == "ollama" || p.Format == claudecode.Format || llmnet.IsLocalEndpoint(p.BaseURL) {
 			out = append(out, &p)
 		}
 	}

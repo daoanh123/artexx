@@ -3334,6 +3334,17 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "使用 providerID/modelID 格式。点击“加载模型”才会读取桥接目录，不执行推理。选择模板不会加载模型、保存或激活配置。",
   sdkOptionsHelp:
     "输出受原生模型声明的上限约束。请使用所选模型支持的推理选项；不支持的设置可能在提供商端失败。此输出字段选择器不适用。",
+  claudeCode: "Claude Code · 订阅",
+  claudeCodeHelp:
+    "通过 ScopeWeaver 服务器上安装的 Claude Code CLI 运行每个模型步骤，并使用在该处登录的 Claude 订阅（Pro、Max、Team 或 Enterprise）。无需也不会保存 API 密钥。ScopeWeaver 保留自己的工具、审批和范围检查；这些调用会关闭 Claude Code 的内置工具、MCP 服务器和技能。",
+  claudeCodeSignIn:
+    "设置：在服务器上安装 Claude Code，以运行 ScopeWeaver 的同一系统用户运行 claude，并使用 /login 登录。ScopeWeaver 永远不会看到你的 Claude 凭据。如果 claude 不在 PATH 中，请设置 SCOPEWEAVER_CLAUDE_CODE_BIN。",
+  claudeCodeBilling:
+    "程序化使用（claude -p）计入套餐的 Agent SDK 用量额度，而不是交互式聊天限额。请仅使用你自己的账号；不允许与其他用户共享订阅。",
+  claudeCodeTerms: "Anthropic 身份验证与使用条款",
+  claudeCodeModelHelp: "使用 Claude Code 别名（opus、sonnet、haiku）或完整模型 ID。",
+  claudeCodeOptionsHelp:
+    "输出上限由 Claude Code 决定。推理强度通过 --effort 传递；thinking 开关和此输出字段选择器不适用。",
   sdkSessionHelp: "此桥接服务不支持自定义会话请求头。ScopeWeaver 会为每次请求提供对话历史。",
   sdkEndpoint: "桥接 URL",
   sdkProxyHelp: "不支持桥接代理。请使用回环 URL，并在桥接服务上配置下游提供商连接。",
@@ -3457,4 +3468,49 @@ export const settings: Record<keyof typeof settingsSource, string> = {
   updateLocalOnly:
     "已开启仅本地 LLM 网络，因此无法检查或下载更新。这是有意为之，并非连接问题。当前版本和回滚仍然可用；如需检查更新，请关闭仅本地模式。",
   judgeLoadFailed: "无法加载已保存的审批设置，为避免用默认值覆盖，已禁用保存。",
+};
+
+import type { en as zerodaySource } from "./zeroday.ts";
+export const zeroday: Record<keyof typeof zerodaySource, string> = {
+  navTitle: "0-day 狩猎",
+  title: "0-day 狩猎",
+  subtitle:
+    "从 GitHub 获取应用代码，或反编译上传的构建产物。智能体审查源码，在本地运行的副本上用 PoC 证明每个漏洞，并按你选择的格式起草报告。",
+  newHunt: "新建狩猎",
+  sourceLabel: "来源",
+  sourceGithub: "GitHub 仓库",
+  sourceUpload: "上传应用或压缩包",
+  repoUrl: "仓库 URL",
+  ref: "分支或标签（可选）",
+  file: "应用文件",
+  fileHelp:
+    "APK/AAB、JAR/WAR/DEX、IPA、.NET EXE/DLL、ELF/Mach-O，或源码的 zip/tar。服务器上已安装的反编译器（jadx、apktool、ilspycmd）会自动运行，其余交给智能体处理。",
+  name: "名称（可选）",
+  platform: "报告格式",
+  notes: "重点（可选）",
+  notesPlaceholder: "例如：文件上传 API、认证、原生解析器",
+  localOnly: "PoC 只针对本地启动的副本运行。不会提交任何内容：报告是供你审阅和发送的草稿。",
+  start: "开始狩猎",
+  starting: "正在开始…",
+  started: "狩猎已开始，正在准备源码…",
+  hunts: "狩猎列表",
+  empty: "暂无狩猎。",
+  refresh: "刷新",
+  colTarget: "目标",
+  colStatus: "状态",
+  colTask: "任务",
+  colActions: "操作",
+  colCreated: "创建时间",
+  statusPreparing: "准备中",
+  statusRunning: "运行中",
+  statusFailed: "失败",
+  openTask: "打开任务",
+  downloadReport: "下载报告",
+  reportFailed: "报告下载失败：{error}",
+  steps: "准备日志",
+  stepTodo: "留给智能体处理",
+  dir: "文件：{path}",
+  fileRequired: "请选择要上传的文件",
+  repoRequired: "请输入 GitHub 仓库",
+  noFindingsHint: "报告列出此任务的发现；在智能体用本地 PoC 确认漏洞之前为空。",
 };

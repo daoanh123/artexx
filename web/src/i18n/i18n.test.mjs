@@ -97,8 +97,10 @@ test("every shipped catalog is complete and preserves placeholders and rich tags
   // 3271 existing six-language keys + 12 OpenCode SDK bridge labels and guidance
   // + 3 unfinished-worker soft-delete fragments (#62)
   // + 2 Cheaper Inference template keys (providers.cheaperInference, providers.cheaperInferenceHelp)
-  // + 3 findings export platform-layout labels (app.findingExportLayout*).
-  assert.equal(Object.keys(catalogs.en).length, 3291);
+  // + 7 Claude Code subscription provider labels (providers.claudeCode*)
+  // + 3 findings export platform-layout labels (app.findingExportLayout*)
+  // + 39 0-day hunt page labels (zeroday.*).
+  assert.equal(Object.keys(catalogs.en).length, 3337);
   assert.deepEqual(catalogLocales.sort(), [...LOCALES].sort());
   assert.deepEqual(Object.keys(catalogs).sort(), [...LOCALES].sort());
   for (const locale of LOCALES) checkCatalog(catalogs.en, catalogs[locale], locale);

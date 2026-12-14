@@ -3334,6 +3334,17 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "使用 providerID/modelID 格式。按下「載入模型」才會讀取橋接目錄，不執行推論。選擇模板不會載入模型、儲存或啟用設定。",
   sdkOptionsHelp:
     "輸出受原生模型宣告的上限約束。請使用所選模型支援的推理選項；不支援的設定可能在提供者端失敗。此輸出欄位選擇器不適用。",
+  claudeCode: "Claude Code · 訂閱",
+  claudeCodeHelp:
+    "透過 ScopeWeaver 伺服器上安裝的 Claude Code CLI 執行每個模型步驟，並使用在該處登入的 Claude 訂閱（Pro、Max、Team 或 Enterprise）。不需要也不會儲存 API 金鑰。ScopeWeaver 保留自己的工具、核准和範圍檢查；這些呼叫會關閉 Claude Code 的內建工具、MCP 伺服器和技能。",
+  claudeCodeSignIn:
+    "設定：在伺服器上安裝 Claude Code，以執行 ScopeWeaver 的同一系統使用者執行 claude，並使用 /login 登入。ScopeWeaver 永遠不會看到你的 Claude 憑證。如果 claude 不在 PATH 中，請設定 SCOPEWEAVER_CLAUDE_CODE_BIN。",
+  claudeCodeBilling:
+    "程式化使用（claude -p）會計入方案的 Agent SDK 用量額度，而不是互動式聊天限額。請僅使用你自己的帳號；不允許與其他使用者共用訂閱。",
+  claudeCodeTerms: "Anthropic 身分驗證與使用條款",
+  claudeCodeModelHelp: "使用 Claude Code 別名（opus、sonnet、haiku）或完整模型 ID。",
+  claudeCodeOptionsHelp:
+    "輸出上限由 Claude Code 決定。推理強度透過 --effort 傳遞；thinking 切換和此輸出欄位選擇器不適用。",
   sdkSessionHelp: "此橋接服務不支援自訂工作階段標頭。ScopeWeaver 會為每次請求提供對話歷程。",
   sdkEndpoint: "橋接 URL",
   sdkProxyHelp: "不支援橋接代理。請使用回環 URL，並在橋接服務上設定下游提供者連線。",
@@ -3457,4 +3468,49 @@ export const settings: Record<keyof typeof settingsSource, string> = {
   updateLocalOnly:
     "已開啟僅本地 LLM 網路，因此無法檢查或下載更新。這是有意為之，並非連線問題。目前版本和復原仍然可用；如需檢查更新，請關閉僅本地模式。",
   judgeLoadFailed: "無法載入已儲存的核准設定，為避免用預設值覆蓋，已停用儲存。",
+};
+
+import type { en as zerodaySource } from "./zeroday.ts";
+export const zeroday: Record<keyof typeof zerodaySource, string> = {
+  navTitle: "0-day 狩獵",
+  title: "0-day 狩獵",
+  subtitle:
+    "從 GitHub 取得應用程式程式碼，或反編譯上傳的建置產物。代理會審查原始碼，在本機執行的副本上以 PoC 證明每個漏洞，並依你選擇的格式草擬報告。",
+  newHunt: "新增狩獵",
+  sourceLabel: "來源",
+  sourceGithub: "GitHub 儲存庫",
+  sourceUpload: "上傳應用程式或壓縮檔",
+  repoUrl: "儲存庫 URL",
+  ref: "分支或標籤（選填）",
+  file: "應用程式檔案",
+  fileHelp:
+    "APK/AAB、JAR/WAR/DEX、IPA、.NET EXE/DLL、ELF/Mach-O，或原始碼的 zip/tar。伺服器上已安裝的反編譯器（jadx、apktool、ilspycmd）會自動執行，其餘交給代理處理。",
+  name: "名稱（選填）",
+  platform: "報告格式",
+  notes: "重點（選填）",
+  notesPlaceholder: "例如：檔案上傳 API、驗證、原生解析器",
+  localOnly: "PoC 只針對本機啟動的副本執行。不會提交任何內容：報告是供你審閱和寄出的草稿。",
+  start: "開始狩獵",
+  starting: "正在開始…",
+  started: "狩獵已開始，正在準備原始碼…",
+  hunts: "狩獵清單",
+  empty: "尚無狩獵。",
+  refresh: "重新整理",
+  colTarget: "目標",
+  colStatus: "狀態",
+  colTask: "任務",
+  colActions: "操作",
+  colCreated: "建立時間",
+  statusPreparing: "準備中",
+  statusRunning: "執行中",
+  statusFailed: "失敗",
+  openTask: "開啟任務",
+  downloadReport: "下載報告",
+  reportFailed: "報告下載失敗：{error}",
+  steps: "準備紀錄",
+  stepTodo: "留給代理處理",
+  dir: "檔案：{path}",
+  fileRequired: "請選擇要上傳的檔案",
+  repoRequired: "請輸入 GitHub 儲存庫",
+  noFindingsHint: "報告列出此任務的發現；在代理以本機 PoC 確認漏洞之前為空。",
 };

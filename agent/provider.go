@@ -22,6 +22,7 @@ import (
 	"time"
 
 	runtimeconfig "github.com/cskwork/scopeweaver/config"
+	"github.com/cskwork/scopeweaver/claudecode"
 	"github.com/cskwork/scopeweaver/llmnet"
 	"github.com/cskwork/scopeweaver/llmrec"
 	"github.com/cskwork/scopeweaver/ollama"
@@ -163,7 +164,7 @@ func compactionConfig(windowTokens int) *compaction.Config {
 
 // FromEnv resolves the LLM provider config:
 //
-//	SCOPEWEAVER_LLM_PROVIDER = anthropic|openai|opencode-go (default: inferred from keys)
+//	SCOPEWEAVER_LLM_PROVIDER = anthropic|openai|opencode-go|claude-code (default: inferred from keys)
 //	SCOPEWEAVER_LLM_MODEL    = model id        (default: per provider)
 //	SCOPEWEAVER_LLM_BASE_URL = endpoint        (optional)
 //	SCOPEWEAVER_LLM_PROXY    = proxy URL        (optional; http/https/socks5)
@@ -186,7 +187,7 @@ func FromEnv() (Config, bool) {
 	c := ConfigFrom(prov, file.Model, file.BaseURL, file.APIKey, file.Proxy)
 	// Native Ollama never falls back to a cloud credential.
 	_, explicitKey := runtimeconfig.LLMEnv("API_KEY")
-	if c.APIKey == "" && !explicitKey {
+	if c.APIKey == "" && !explicitKey && c.Provider() != claudecode.Format {
 		if prov == opencodesdk.Format {
 			c.APIKey = os.Getenv("SCOPEWEAVER_OPENCODE_TOKEN")
 		} else if prov == "opencode-go" {
@@ -236,6 +237,14 @@ func ConfigFrom(provider, model, baseURL, apiKey, proxy string) Config {
 		Stream:  true, // Streaming defaults on; callers override from the profile.
 	}
 	switch strings.TrimSpace(provider) {
+	case claudecode.Format:
+		// The signed-in Claude Code CLI owns authentication; ScopeWeaver keeps
+		// no key, endpoint, or proxy for this provider.
+		c.Format = llm.Format(claudecode.Format)
+		c.BaseURL, c.APIKey, c.Proxy = "", "", ""
+		if c.Model == "" {
+			c.Model = claudecode.DefaultModel
+		}
 	case opencodesdk.Format:
 		c.Format = llm.Format(opencodesdk.Format)
 		if c.BaseURL == "" {
@@ -306,6 +315,8 @@ func isFalsy(s string) bool {
 // Provider returns the short provider name ("anthropic"/"openai").
 func (c Config) Provider() string {
 	switch c.Format {
+	case llm.Format(claudecode.Format):
+		return claudecode.Format
 	case llm.Format(opencodesdk.Format):
 		return opencodesdk.Format
 	case llm.Format("ollama"):
@@ -322,6 +333,17 @@ func (c Config) Provider() string {
 // limiter lives on the single provider instance — so planner + all workers +
 // main agent (which share this provider) are bounded by one shared rate limit.
 func (c Config) NewProvider() (llm.Provider, error) {
+	if c.Provider() == claudecode.Format {
+		policy := func() bool {
+			if c.PolicyResolver != nil {
+				strict, _ := c.PolicyResolver()
+				return strict
+			}
+			return c.LocalLLMOnly
+		}
+		p := claudecode.New(c.Model, claudecode.Options{LocalOnly: policy, ReasoningEffort: c.ReasoningEffort})
+		return llm.RateLimited(p, llm.RateLimit{PerSecond: c.RatePerSecond, PerMinute: c.RatePerMinute}), nil
+	}
 	client, err := c.HTTPClient()
 	if err != nil {
 		return nil, err
@@ -550,6 +572,9 @@ func requestBodySnapshot(req *http.Request) string {
 
 // Ready allows keyless native Ollama and explicit local compatible servers.
 func (c Config) Ready() bool {
+	if c.Provider() == claudecode.Format {
+		return true // credentials live in the signed-in Claude Code CLI
+	}
 	if c.Provider() == opencodesdk.Format {
 		return strings.TrimSpace(c.APIKey) != ""
 	}

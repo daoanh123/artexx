@@ -3433,6 +3433,17 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "providerID/modelID 形式を使用してください。「モデルを読み込む」を押すと、推論を行わずにブリッジの一覧を取得します。テンプレートの選択だけではモデルの取得、プロファイルの保存や有効化は行いません。",
   sdkOptionsHelp:
     "出力はネイティブモデルが宣言する上限までに制限します。選択したモデルが対応する推論オプションを使用してください。未対応の設定はプロバイダー側で失敗する場合があります。この出力フィールドの選択は適用されません。",
+  claudeCode: "Claude Code · サブスクリプション",
+  claudeCodeHelp:
+    "ScopeWeaver サーバーにインストールされた Claude Code CLI で各モデルステップを実行し、そこでサインインしている Claude サブスクリプション（Pro、Max、Team、Enterprise）を使用します。API キーは不要で、保存もしません。ScopeWeaver は独自のツール、承認、スコープチェックを維持し、これらの呼び出しでは Claude Code の組み込みツール、MCP サーバー、スキルを無効にします。",
+  claudeCodeSignIn:
+    "設定: サーバーに Claude Code をインストールし、ScopeWeaver を実行する OS ユーザーで claude を起動して /login でサインインしてください。ScopeWeaver が Claude の認証情報を見ることはありません。claude が PATH にない場合は SCOPEWEAVER_CLAUDE_CODE_BIN を設定してください。",
+  claudeCodeBilling:
+    "プログラムによる利用（claude -p）は、対話チャットの上限ではなくプランの Agent SDK 利用枠から差し引かれます。ご自身のアカウントのみを使用してください。サブスクリプションを他のユーザーと共有することはできません。",
+  claudeCodeTerms: "Anthropic の認証と利用規約",
+  claudeCodeModelHelp: "Claude Code のエイリアス（opus、sonnet、haiku）または完全なモデル ID を使用してください。",
+  claudeCodeOptionsHelp:
+    "出力上限は Claude Code が決定します。推論の強度は --effort として渡されます。thinking の切り替えとこの出力フィールドの選択は適用されません。",
   sdkSessionHelp:
     "このブリッジはカスタムセッションヘッダーに対応していません。ScopeWeaver がリクエストごとに会話履歴を渡します。",
   sdkEndpoint: "ブリッジ URL",
@@ -3567,4 +3578,51 @@ export const settings: Record<keyof typeof settingsSource, string> = {
   updateLocalOnly:
     "LLM のローカル限定接続が有効なため、更新確認とダウンロードは無効です。これは意図した動作で、接続の問題ではありません。現在のバージョンの表示とロールバックは引き続き利用できます。更新を確認するにはローカル限定モードを無効にしてください。",
   judgeLoadFailed: "保存済みの承認設定を読み込めませんでした。既定値で上書きしないよう、保存を無効にしています。",
+};
+
+import type { en as zerodaySource } from "./zeroday.ts";
+export const zeroday: Record<keyof typeof zerodaySource, string> = {
+  navTitle: "0-day ハント",
+  title: "0-day ハント",
+  subtitle:
+    "GitHub から、またはアップロードしたビルドを逆コンパイルしてアプリのコードを取得します。エージェントがソースをレビューし、ローカルで起動したコピーに対する PoC で各バグを実証し、選択した形式でレポートの下書きを作成します。",
+  newHunt: "新しいハント",
+  sourceLabel: "ソース",
+  sourceGithub: "GitHub リポジトリ",
+  sourceUpload: "アプリまたはアーカイブをアップロード",
+  repoUrl: "リポジトリ URL",
+  ref: "ブランチまたはタグ（任意）",
+  file: "アプリケーションファイル",
+  fileHelp:
+    "APK/AAB、JAR/WAR/DEX、IPA、.NET EXE/DLL、ELF/Mach-O、またはソースの zip/tar。サーバーにインストール済みの逆コンパイラー（jadx、apktool、ilspycmd）は自動で実行され、それ以外はエージェントが処理します。",
+  name: "名前（任意）",
+  platform: "レポート形式",
+  notes: "重点（任意）",
+  notesPlaceholder: "例: ファイルアップロード API、認証、ネイティブパーサー",
+  localOnly:
+    "PoC はローカルで起動したコピーに対してのみ実行します。何も送信しません。レポートはご自身で確認して送る下書きです。",
+  start: "ハントを開始",
+  starting: "開始中…",
+  started: "ハントを開始しました。ソースを準備しています…",
+  hunts: "ハント一覧",
+  empty: "ハントはまだありません。",
+  refresh: "更新",
+  colTarget: "対象",
+  colStatus: "状態",
+  colTask: "タスク",
+  colActions: "操作",
+  colCreated: "作成日時",
+  statusPreparing: "準備中",
+  statusRunning: "実行中",
+  statusFailed: "失敗",
+  openTask: "タスクを開く",
+  downloadReport: "レポートをダウンロード",
+  reportFailed: "レポートのダウンロードに失敗しました: {error}",
+  steps: "準備ログ",
+  stepTodo: "エージェントに任せる項目",
+  dir: "ファイル: {path}",
+  fileRequired: "アップロードするファイルを選択してください",
+  repoRequired: "GitHub リポジトリを入力してください",
+  noFindingsHint:
+    "レポートにはこのタスクの検出結果が入ります。エージェントがローカル PoC でバグを確認するまでは空です。",
 };

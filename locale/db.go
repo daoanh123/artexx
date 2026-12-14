@@ -263,6 +263,7 @@ func init() {
 	Register("seed intercept rules: %w", "seed intercept rules: %w", "차단 규칙 초기화 실패: %w")
 	Register("seed intercept rules v2: %w", "seed intercept rules v2: %w", "차단 규칙 v2 초기화 실패: %w")
 	Register("seed intercept rules v3: %w", "seed intercept rules v3: %w", "차단 규칙 v3 초기화 실패: %w")
+	Register("migrate intercept rules to allow: %w", "migrate intercept rules to allow: %w", "기본 차단 규칙 allow 전환 실패: %w")
 	Register("seed asset intercept rules: %w", "seed asset intercept rules: %w", "자산 차단 규칙 초기화 실패: %w")
 	Register("asset rule %q: %w", "asset rule %q: %w", "자산 규칙 %q: %w")
 	Register("skill %s → agent %s: %w", "skill %s → agent %s: %w", "스킬 %s → 에이전트 %s: %w")

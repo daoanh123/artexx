@@ -3,10 +3,14 @@ export const en = {
   chooseTemplate: "Choose a template…",
   general: "Z.ai GLM-5.3 · General API (recommended)",
   coding: "Z.ai GLM-5.3 · Coding Plan (reference)",
-  introduction: "Templates fill a new profile without saving or activating it. Cloud templates keep an entered key; Ollama and SDK templates clear it. Ollama reads installed models automatically; SDK model discovery requires Load models. SDK also clears proxy and session header settings. Other preferences remain editable.",
-  generalHelp: "Uses the General API endpoint and API billing, separate from Coding Plan subscription quota. Confirm model access and billing for your Z.ai account.",
-  codingHelp: "Reference only: Coding Plan uses a separate endpoint and subscription quota. Z.ai restricts it to officially supported tools; ScopeWeaver is not listed. Obtain Z.ai authorization before using this endpoint with ScopeWeaver.",
-  modelHelp: "GLM-5.3 is text-only with a 1M-token context. Reasoning must stay enabled; supported effort levels are low, high, and max. This template selects low effort, an output limit of 16,384 tokens and context window 0 (200K default). In ScopeWeaver's measurement of one small task, low used under half the tokens of max with the same finding. Raise effort for harder tasks, and review these settings if you change the model.",
+  introduction:
+    "Templates fill a new profile without saving or activating it. Cloud templates keep an entered key; Ollama and SDK templates clear it. Ollama reads installed models automatically; SDK model discovery requires Load models. SDK also clears proxy and session header settings. Other preferences remain editable.",
+  generalHelp:
+    "Uses the General API endpoint and API billing, separate from Coding Plan subscription quota. Confirm model access and billing for your Z.ai account.",
+  codingHelp:
+    "Reference only: Coding Plan uses a separate endpoint and subscription quota. Z.ai restricts it to officially supported tools; ScopeWeaver is not listed. Obtain Z.ai authorization before using this endpoint with ScopeWeaver.",
+  modelHelp:
+    "GLM-5.3 is text-only with a 1M-token context. Reasoning must stay enabled; supported effort levels are low, high, and max. This template selects low effort, an output limit of 16,384 tokens and context window 0 (200K default). In ScopeWeaver's measurement of one small task, low used under half the tokens of max with the same finding. Raise effort for harder tasks, and review these settings if you change the model.",
   deepseek: "DeepSeek · deepseek-flash (economy)",
   claude: "Anthropic Claude · Haiku 5.5 (economy)",
   openai: "OpenAI · GPT-6 Luna, Responses API (economy)",
@@ -15,26 +19,52 @@ export const en = {
   openrouter: "OpenRouter · DeepSeek Flash (economy)",
   opencodeGo: "OpenCode Go · glm-5.3-flash",
   cheaperInference: "Cheaper Inference · gpt-5.4-mini",
-  deepseekHelp: "Opt-in economy defaults: reasoning effort low, output limit 16,384 tokens sent as max_tokens, context window 0 (200K default). Thinking stays at the DeepSeek default. Savings are not measured; raise effort or the limit if results are cut off or too shallow.",
-  claudeHelp: "Opt-in economy defaults: thinking disabled, effort low, output limit 16,384 tokens, context window 0 (200K default). Thinking is off to save output tokens; choose Adaptive or Do not send for harder tasks (Sonnet and Opus 5.5 need one of these). Savings are not measured.",
-  openaiHelp: "Opt-in economy defaults on the Responses API: reasoning effort low, output limit 16,384 tokens sent as max_output_tokens, context window 0 (200K default). Savings are not measured; raise effort if results are too shallow.",
-  qwenHelp: "Opt-in economy defaults on the international compatible endpoint: reasoning effort low, output limit 16,384 tokens sent as max_completion_tokens, context window 0 (200K default). Use your region's endpoint if it differs. Savings are not measured.",
-  kimiHelp: "Opt-in economy defaults: reasoning effort low, output limit 16,384 tokens sent as max_completion_tokens, context window 0 (200K default). Savings are not measured; raise effort if results are too shallow.",
-  openrouterHelp: "DeepSeek V4.1 Flash through OpenRouter. Low effort, output limit 16,384 tokens sent as max_tokens, context window 0 (200K default). OpenRouter caches repeated prefixes automatically. Savings are not measured.",
-  opencodeGoHelp: "The OpenCode Go subscription gateway (https://opencode.ai/zen/go/v1, OpenAI-compatible). Reasoning effort max, output limit 16,384 tokens sent as max_tokens, context window 0 (200K default). The gateway rejects requests without the x-opencode-session header, so this template fills the Session header field for you. Uses your OpenCode subscription key (OPENCODE_API_KEY in opencode); the key is tied to opencode's own subscription terms — confirm that using it from ScopeWeaver is permitted before saving.",
-  cheaperInferenceHelp: "Cheaper Inference, an OpenAI-compatible gateway (https://api.cheaperinference.com/v1). Reasoning effort omitted (model default), output limit 16,384 tokens sent as max_completion_tokens, context window 0 (200K default). Load models lists the other model ids available to your key. Choosing this template, or changing the Base URL to or from the gateway, clears a key entered for another endpoint; enter your Cheaper Inference API key explicitly.",
+  deepseekHelp:
+    "Opt-in economy defaults: reasoning effort low, output limit 16,384 tokens sent as max_tokens, context window 0 (200K default). Thinking stays at the DeepSeek default. Savings are not measured; raise effort or the limit if results are cut off or too shallow.",
+  claudeHelp:
+    "Opt-in economy defaults: thinking disabled, effort low, output limit 16,384 tokens, context window 0 (200K default). Thinking is off to save output tokens; choose Adaptive or Do not send for harder tasks (Sonnet and Opus 5.5 need one of these). Savings are not measured.",
+  openaiHelp:
+    "Opt-in economy defaults on the Responses API: reasoning effort low, output limit 16,384 tokens sent as max_output_tokens, context window 0 (200K default). Savings are not measured; raise effort if results are too shallow.",
+  qwenHelp:
+    "Opt-in economy defaults on the international compatible endpoint: reasoning effort low, output limit 16,384 tokens sent as max_completion_tokens, context window 0 (200K default). Use your region's endpoint if it differs. Savings are not measured.",
+  kimiHelp:
+    "Opt-in economy defaults: reasoning effort low, output limit 16,384 tokens sent as max_completion_tokens, context window 0 (200K default). Savings are not measured; raise effort if results are too shallow.",
+  openrouterHelp:
+    "DeepSeek V4.1 Flash through OpenRouter. Low effort, output limit 16,384 tokens sent as max_tokens, context window 0 (200K default). OpenRouter caches repeated prefixes automatically. Savings are not measured.",
+  opencodeGoHelp:
+    "The OpenCode Go subscription gateway (https://opencode.ai/zen/go/v1, OpenAI-compatible). Reasoning effort max, output limit 16,384 tokens sent as max_tokens, context window 0 (200K default). The gateway rejects requests without the x-opencode-session header, so this template fills the Session header field for you. Uses your OpenCode subscription key (OPENCODE_API_KEY in opencode); the key is tied to opencode's own subscription terms — confirm that using it from ScopeWeaver is permitted before saving.",
+  cheaperInferenceHelp:
+    "Cheaper Inference, an OpenAI-compatible gateway (https://api.cheaperinference.com/v1). Reasoning effort omitted (model default), output limit 16,384 tokens sent as max_completion_tokens, context window 0 (200K default). Load models lists the other model ids available to your key. Choosing this template, or changing the Base URL to or from the gateway, clears a key entered for another endpoint; enter your Cheaper Inference API key explicitly.",
   opencodeSdk: "OpenCode SDK · bridge",
   sdkGroup: "SDK bridge",
-  sdkHelp: "Bridge runtimes: native CLI/client 2.3.0 (default; preserves raw tool arguments) or legacy SDK 1.19.4 (safe structural JSON; original bytes are not preserved). Both are unsupported on Windows. ScopeWeaver retains host tool execution and approvals.",
-  sdkSecurity: "A loopback bridge can still call cloud providers. This format cannot be used with local-only LLM mode. Free model IDs reflect current availability, not subscription entitlement or unlimited use.",
+  sdkHelp:
+    "Bridge runtimes: native CLI/client 2.3.0 (default; preserves raw tool arguments) or legacy SDK 1.19.4 (safe structural JSON; original bytes are not preserved). Both are unsupported on Windows. ScopeWeaver retains host tool execution and approvals.",
+  sdkSecurity:
+    "A loopback bridge can still call cloud providers. This format cannot be used with local-only LLM mode. Free model IDs reflect current availability, not subscription entitlement or unlimited use.",
   sdkToken: "Bridge token",
   sdkTokenPlaceholder: "Required bridge token",
-  sdkTokenHelp: "Enter the separate SCOPEWEAVER_OPENCODE_TOKEN configured on the bridge, not a cloud API key. A blank field keeps a saved token only for the same SDK endpoint. Changing its URL clears an entered token; changing its endpoint or format does not retain the saved token. Saved provider credentials are never imported.",
-  sdkModelHelp: "Use providerID/modelID. Load models explicitly reads the bridge catalog without inference; choosing this template does not load models, save or activate the profile.",
-  sdkOptionsHelp: "Output is capped at the native model's declared limit. Use reasoning options supported by the selected model; unsupported settings can fail at the provider. This output-field selector does not apply.",
-  sdkSessionHelp: "Custom session headers are not supported by this bridge. ScopeWeaver supplies the conversation history for each request.",
+  sdkTokenHelp:
+    "Enter the separate SCOPEWEAVER_OPENCODE_TOKEN configured on the bridge, not a cloud API key. A blank field keeps a saved token only for the same SDK endpoint. Changing its URL clears an entered token; changing its endpoint or format does not retain the saved token. Saved provider credentials are never imported.",
+  sdkModelHelp:
+    "Use providerID/modelID. Load models explicitly reads the bridge catalog without inference; choosing this template does not load models, save or activate the profile.",
+  sdkOptionsHelp:
+    "Output is capped at the native model's declared limit. Use reasoning options supported by the selected model; unsupported settings can fail at the provider. This output-field selector does not apply.",
+  claudeCode: "Claude Code · subscription",
+  claudeCodeHelp:
+    "Runs each model step through the Claude Code CLI installed on the ScopeWeaver server, using the Claude subscription (Pro, Max, Team, or Enterprise) that is signed in there. No API key is needed or stored. ScopeWeaver keeps its own tools, approvals, and scope checks; Claude Code's built-in tools, MCP servers, and skills are turned off for these calls.",
+  claudeCodeSignIn:
+    "Setup: install Claude Code on the server, run claude as the same OS user that runs ScopeWeaver, and sign in with /login. ScopeWeaver never sees your Claude credentials. Set SCOPEWEAVER_CLAUDE_CODE_BIN if claude is not on PATH.",
+  claudeCodeBilling:
+    "Programmatic use (claude -p) counts against your plan's Agent SDK usage allowance, not your interactive chat limits. Use only your own account; sharing a subscription with other users is not allowed.",
+  claudeCodeTerms: "Anthropic authentication and usage terms",
+  claudeCodeModelHelp: "Use a Claude Code alias (opus, sonnet, haiku) or a full model id.",
+  claudeCodeOptionsHelp:
+    "Claude Code chooses the output limit itself. Reasoning effort is passed as --effort; the thinking toggle and this output-field selector do not apply.",
+  sdkSessionHelp:
+    "Custom session headers are not supported by this bridge. ScopeWeaver supplies the conversation history for each request.",
   sdkEndpoint: "Bridge URL",
-  sdkProxyHelp: "Bridge proxies are not supported. Use a loopback URL and configure any downstream provider connection on the bridge.",
+  sdkProxyHelp:
+    "Bridge proxies are not supported. Use a loopback URL and configure any downstream provider connection on the bridge.",
   officialModel: "GLM-5.3 model guide",
   officialPolicy: "Coding Plan usage policy",
   groupCloud: "Cloud providers",
@@ -44,21 +74,31 @@ export const en = {
   ollamaDockerHost: "Ollama · host from Docker (host.docker.internal)",
   ollamaCompose: "Ollama · bundled Compose service (ollama)",
   ollamaHostHelp: "For ScopeWeaver running directly on the machine where Ollama listens on its default address.",
-  ollamaDockerHostHelp: "For ScopeWeaver in Docker reaching Ollama installed on the host. Inside a container, 127.0.0.1 is the container itself. The bundled Compose file maps host.docker.internal to the host gateway. On Linux, the host Ollama must also listen beyond loopback (OLLAMA_HOST=0.0.0.0:11434), which exposes it to your network; restrict port 11434 with a firewall.",
-  ollamaComposeHelp: "For the optional Ollama container started with docker compose --profile local-llm. That service sets OLLAMA_NO_CLOUD=1. On macOS, containers cannot use the Apple GPU, so it runs on CPU only and large models are slow; run Ollama natively and use the host template instead.",
-  ollamaDefaultsHelp: "Template values: native Ollama API, no API key, context window 32 K (num_ctx 32,768), one request at a time, keep-alive 30m, output limit 4,096 tokens and thinking left to the model. Selects an installed model from this server, preferring declared tool support. If discovery fails or the list is empty, the model stays blank: check the server and use Load models, or type a model tag. No model is downloaded or run automatically.",
-  ollamaCloudWarning: "Ollama can forward requests to Ollama cloud models. ScopeWeaver cannot disable that on your server: set OLLAMA_NO_CLOUD=1 on every Ollama server used for work that must not leave your network.",
+  ollamaDockerHostHelp:
+    "For ScopeWeaver in Docker reaching Ollama installed on the host. Inside a container, 127.0.0.1 is the container itself. The bundled Compose file maps host.docker.internal to the host gateway. On Linux, the host Ollama must also listen beyond loopback (OLLAMA_HOST=0.0.0.0:11434), which exposes it to your network; restrict port 11434 with a firewall.",
+  ollamaComposeHelp:
+    "For the optional Ollama container started with docker compose --profile local-llm. That service sets OLLAMA_NO_CLOUD=1. On macOS, containers cannot use the Apple GPU, so it runs on CPU only and large models are slow; run Ollama natively and use the host template instead.",
+  ollamaDefaultsHelp:
+    "Template values: native Ollama API, no API key, context window 32 K (num_ctx 32,768), one request at a time, keep-alive 30m, output limit 4,096 tokens and thinking left to the model. Selects an installed model from this server, preferring declared tool support. If discovery fails or the list is empty, the model stays blank: check the server and use Load models, or type a model tag. No model is downloaded or run automatically.",
+  ollamaCloudWarning:
+    "Ollama can forward requests to Ollama cloud models. ScopeWeaver cannot disable that on your server: set OLLAMA_NO_CLOUD=1 on every Ollama server used for work that must not leave your network.",
   officialOllama: "Ollama API documentation",
   keyOptional: "Optional for Ollama",
-  ollamaKeyHelp: "Leave blank for a local Ollama. Enter a token only when a reverse proxy in front of Ollama requires one; it is sent as a Bearer header. When editing a native Ollama profile, a blank field keeps the saved token; switching a cloud profile to Ollama with a blank field deletes the old cloud key.",
+  ollamaKeyHelp:
+    "Leave blank for a local Ollama. Enter a token only when a reverse proxy in front of Ollama requires one; it is sent as a Bearer header. When editing a native Ollama profile, a blank field keeps the saved token; switching a cloud profile to Ollama with a blank field deletes the old cloud key.",
   keyless: "No key needed",
   keepAlive: "Keep-alive",
-  keepAliveHelp: "How long Ollama keeps the model loaded after each request, for example 30m, 2h or -1 (stay loaded). Blank uses 30m.",
+  keepAliveHelp:
+    "How long Ollama keeps the model loaded after each request, for example 30m, 2h or -1 (stay loaded). Blank uses 30m.",
   maxConcurrent: "Max concurrent requests",
-  maxConcurrentHelp: "Caps this profile's in-flight requests. 0 means: Anthropic and OpenAI formats inherit the global setting in System settings; native Ollama always uses 1 per endpoint and ignores the global setting. Raise it only when the Ollama server sets OLLAMA_NUM_PARALLEL above 1 and has memory for that many contexts.",
-  contextOllama: "Ollama: the value is binary K and is sent as options.num_ctx (32 = 32,768 tokens). 0 uses 32. Larger windows need more GPU memory.",
-  maxTokensFieldOllama: "Ollama sends the output limit as options.num_predict; 0 uses 4,096. This selection does not apply.",
-  noTools: "Warning: This model does not declare native tool-calling support. ScopeWeaver agents require tool calling to update the asset and exploration graphs.",
+  maxConcurrentHelp:
+    "Caps this profile's in-flight requests. 0 means: Anthropic and OpenAI formats inherit the global setting in System settings; native Ollama always uses 1 per endpoint and ignores the global setting. Raise it only when the Ollama server sets OLLAMA_NUM_PARALLEL above 1 and has memory for that many contexts.",
+  contextOllama:
+    "Ollama: the value is binary K and is sent as options.num_ctx (32 = 32,768 tokens). 0 uses 32. Larger windows need more GPU memory.",
+  maxTokensFieldOllama:
+    "Ollama sends the output limit as options.num_predict; 0 uses 4,096. This selection does not apply.",
+  noTools:
+    "Warning: This model does not declare native tool-calling support. ScopeWeaver agents require tool calling to update the asset and exploration graphs.",
   noToolsBadge: "no tools",
   capabilitiesUnknown: "Capabilities unavailable: {error}",
   diagnostics: "Ollama diagnostics",
@@ -76,10 +116,14 @@ export const en = {
   diagGpu: "GPU memory share",
   diagGpuValue: "{percent} in GPU memory ({vram} of {total})",
   diagGpuUnknown: "Not reported by /api/ps",
-  diagGpuNote: "Share of the /api/ps memory estimate for this loaded model. It is not an exact weight split or a measure of GPU capacity.",
-  diagWarnOffload: "The GPU holds 80% or less of the reported model memory. CPU work may make generation slower. Try a smaller model or context window.",
-  diagWarnOtherModels: "Other models are also loaded on this Ollama server: {models}. They share memory, so models can be offloaded to the CPU or unloaded and reloaded.",
-  diagWarnJudge: "The approval judge is set to a different model or context window on this Ollama server, so each judgement can force a model reload.",
+  diagGpuNote:
+    "Share of the /api/ps memory estimate for this loaded model. It is not an exact weight split or a measure of GPU capacity.",
+  diagWarnOffload:
+    "The GPU holds 80% or less of the reported model memory. CPU work may make generation slower. Try a smaller model or context window.",
+  diagWarnOtherModels:
+    "Other models are also loaded on this Ollama server: {models}. They share memory, so models can be offloaded to the CPU or unloaded and reloaded.",
+  diagWarnJudge:
+    "The approval judge is set to a different model or context window on this Ollama server, so each judgement can force a model reload.",
   missingModel: "The model is not available on this Ollama server. Run this on the server, then test again:",
 };
 export const ko: Record<keyof typeof en, string> = {
@@ -87,10 +131,14 @@ export const ko: Record<keyof typeof en, string> = {
   chooseTemplate: "템플릿 선택…",
   general: "Z.ai GLM-5.3 · 일반 API(권장)",
   coding: "Z.ai GLM-5.3 · Coding Plan(참고용)",
-  introduction: "템플릿은 새 프로필의 입력란을 채우며 저장하거나 활성화하지 않습니다. 클라우드 템플릿은 입력한 키를 유지하고, Ollama와 SDK 템플릿은 지웁니다. Ollama는 설치된 모델을 자동 조회하지만 SDK는 모델 불러오기를 눌러야 조회합니다. SDK는 프록시와 세션 헤더 설정도 지웁니다. 그 밖의 설정은 계속 수정할 수 있습니다.",
-  generalHelp: "일반 API 엔드포인트와 API 요금을 사용하며 Coding Plan 구독 할당량과 별개입니다. Z.ai 계정의 모델 접근 권한과 과금 조건을 확인하세요.",
-  codingHelp: "참고용: Coding Plan은 별도 엔드포인트와 구독 할당량을 사용합니다. Z.ai가 공식 지원 도구로 사용을 제한하며 ScopeWeaver는 목록에 없습니다. ScopeWeaver에서 이 엔드포인트를 사용하려면 먼저 Z.ai의 허가를 받으세요.",
-  modelHelp: "GLM-5.3은 텍스트 전용이며 문맥 한도는 100만 토큰입니다. 추론은 항상 켜야 하며 지원 강도는 low, high, max입니다. 템플릿은 강도 low, 출력 한도 16,384 토큰, 문맥 창 0(기본 200K)을 선택합니다. ScopeWeaver가 작은 작업 하나로 측정했을 때 low는 같은 결과를 내면서 max의 절반 미만 토큰을 썼습니다. 어려운 작업에는 강도를 올리고, 모델을 바꾸면 이 설정도 확인하세요.",
+  introduction:
+    "템플릿은 새 프로필의 입력란을 채우며 저장하거나 활성화하지 않습니다. 클라우드 템플릿은 입력한 키를 유지하고, Ollama와 SDK 템플릿은 지웁니다. Ollama는 설치된 모델을 자동 조회하지만 SDK는 모델 불러오기를 눌러야 조회합니다. SDK는 프록시와 세션 헤더 설정도 지웁니다. 그 밖의 설정은 계속 수정할 수 있습니다.",
+  generalHelp:
+    "일반 API 엔드포인트와 API 요금을 사용하며 Coding Plan 구독 할당량과 별개입니다. Z.ai 계정의 모델 접근 권한과 과금 조건을 확인하세요.",
+  codingHelp:
+    "참고용: Coding Plan은 별도 엔드포인트와 구독 할당량을 사용합니다. Z.ai가 공식 지원 도구로 사용을 제한하며 ScopeWeaver는 목록에 없습니다. ScopeWeaver에서 이 엔드포인트를 사용하려면 먼저 Z.ai의 허가를 받으세요.",
+  modelHelp:
+    "GLM-5.3은 텍스트 전용이며 문맥 한도는 100만 토큰입니다. 추론은 항상 켜야 하며 지원 강도는 low, high, max입니다. 템플릿은 강도 low, 출력 한도 16,384 토큰, 문맥 창 0(기본 200K)을 선택합니다. ScopeWeaver가 작은 작업 하나로 측정했을 때 low는 같은 결과를 내면서 max의 절반 미만 토큰을 썼습니다. 어려운 작업에는 강도를 올리고, 모델을 바꾸면 이 설정도 확인하세요.",
   deepseek: "DeepSeek · deepseek-flash(절약형)",
   claude: "Anthropic Claude · Haiku 5.5(절약형)",
   openai: "OpenAI · GPT-6 Luna, Responses API(절약형)",
@@ -99,26 +147,52 @@ export const ko: Record<keyof typeof en, string> = {
   openrouter: "OpenRouter · DeepSeek Flash(절약형)",
   opencodeGo: "OpenCode Go · glm-5.3-flash",
   cheaperInference: "Cheaper Inference · gpt-5.4-mini",
-  deepseekHelp: "선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_tokens로 전송), 문맥 창 0(기본 200K). 추론 여부는 DeepSeek 기본값을 따릅니다. 절감 효과는 측정하지 않았습니다. 결과가 잘리거나 얕으면 강도나 한도를 올리세요.",
-  claudeHelp: "선택형 절약 기본값: 추론 끔, 강도 low, 출력 한도 16,384 토큰, 문맥 창 0(기본 200K). 출력 토큰을 줄이려고 추론을 끕니다. 어려운 작업에는 적응형 또는 보내지 않음을 고르세요(Sonnet·Opus 5.5는 둘 중 하나 필요). 절감 효과는 측정하지 않았습니다.",
-  openaiHelp: "Responses API용 선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_output_tokens로 전송), 문맥 창 0(기본 200K). 절감 효과는 측정하지 않았습니다. 결과가 얕으면 강도를 올리세요.",
-  qwenHelp: "국제 호환 엔드포인트용 선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_completion_tokens로 전송), 문맥 창 0(기본 200K). 지역 엔드포인트가 다르면 바꾸세요. 절감 효과는 측정하지 않았습니다.",
-  kimiHelp: "선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_completion_tokens로 전송), 문맥 창 0(기본 200K). 절감 효과는 측정하지 않았습니다. 결과가 얕으면 강도를 올리세요.",
-  openrouterHelp: "OpenRouter를 통한 DeepSeek V4.1 Flash입니다. 강도 low, 출력 한도 16,384 토큰(max_tokens로 전송), 문맥 창 0(기본 200K). OpenRouter는 반복되는 앞부분을 자동으로 캐시합니다. 절감 효과는 측정하지 않았습니다.",
-  opencodeGoHelp: "OpenCode Go 구독 게이트웨이(https://opencode.ai/zen/go/v1, OpenAI 호환)입니다. 추론 강도 max, 출력 한도 16,384 토큰(max_tokens로 전송), 문맥 창 0(기본 200K). 게이트웨이는 x-opencode-session 헤더가 없는 요청을 거부하므로 이 템플릿이 세션 헤더 필드를 채워 줍니다. opencode의 구독 키(OPENCODE_API_KEY)를 사용합니다. 키는 opencode 구독 약관에 묶여 있으므로 ScopeWeaver에서 사용해도 되는지 먼저 확인하세요.",
-  cheaperInferenceHelp: "Cheaper Inference OpenAI 호환 게이트웨이(https://api.cheaperinference.com/v1)입니다. 추론 강도 생략(모델 기본값), 출력 한도 16,384 토큰(max_completion_tokens로 전송), 문맥 창 0(기본 200K). 모델 불러오기는 키로 사용할 수 있는 다른 모델 ID를 보여 줍니다. 이 템플릿을 고르거나 기본 URL을 게이트웨이로 또는 게이트웨이에서 바꾸면 다른 엔드포인트용으로 입력한 키가 지워지므로 Cheaper Inference API 키를 직접 입력하세요.",
+  deepseekHelp:
+    "선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_tokens로 전송), 문맥 창 0(기본 200K). 추론 여부는 DeepSeek 기본값을 따릅니다. 절감 효과는 측정하지 않았습니다. 결과가 잘리거나 얕으면 강도나 한도를 올리세요.",
+  claudeHelp:
+    "선택형 절약 기본값: 추론 끔, 강도 low, 출력 한도 16,384 토큰, 문맥 창 0(기본 200K). 출력 토큰을 줄이려고 추론을 끕니다. 어려운 작업에는 적응형 또는 보내지 않음을 고르세요(Sonnet·Opus 5.5는 둘 중 하나 필요). 절감 효과는 측정하지 않았습니다.",
+  openaiHelp:
+    "Responses API용 선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_output_tokens로 전송), 문맥 창 0(기본 200K). 절감 효과는 측정하지 않았습니다. 결과가 얕으면 강도를 올리세요.",
+  qwenHelp:
+    "국제 호환 엔드포인트용 선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_completion_tokens로 전송), 문맥 창 0(기본 200K). 지역 엔드포인트가 다르면 바꾸세요. 절감 효과는 측정하지 않았습니다.",
+  kimiHelp:
+    "선택형 절약 기본값: 추론 강도 low, 출력 한도 16,384 토큰(max_completion_tokens로 전송), 문맥 창 0(기본 200K). 절감 효과는 측정하지 않았습니다. 결과가 얕으면 강도를 올리세요.",
+  openrouterHelp:
+    "OpenRouter를 통한 DeepSeek V4.1 Flash입니다. 강도 low, 출력 한도 16,384 토큰(max_tokens로 전송), 문맥 창 0(기본 200K). OpenRouter는 반복되는 앞부분을 자동으로 캐시합니다. 절감 효과는 측정하지 않았습니다.",
+  opencodeGoHelp:
+    "OpenCode Go 구독 게이트웨이(https://opencode.ai/zen/go/v1, OpenAI 호환)입니다. 추론 강도 max, 출력 한도 16,384 토큰(max_tokens로 전송), 문맥 창 0(기본 200K). 게이트웨이는 x-opencode-session 헤더가 없는 요청을 거부하므로 이 템플릿이 세션 헤더 필드를 채워 줍니다. opencode의 구독 키(OPENCODE_API_KEY)를 사용합니다. 키는 opencode 구독 약관에 묶여 있으므로 ScopeWeaver에서 사용해도 되는지 먼저 확인하세요.",
+  cheaperInferenceHelp:
+    "Cheaper Inference OpenAI 호환 게이트웨이(https://api.cheaperinference.com/v1)입니다. 추론 강도 생략(모델 기본값), 출력 한도 16,384 토큰(max_completion_tokens로 전송), 문맥 창 0(기본 200K). 모델 불러오기는 키로 사용할 수 있는 다른 모델 ID를 보여 줍니다. 이 템플릿을 고르거나 기본 URL을 게이트웨이로 또는 게이트웨이에서 바꾸면 다른 엔드포인트용으로 입력한 키가 지워지므로 Cheaper Inference API 키를 직접 입력하세요.",
   opencodeSdk: "OpenCode SDK · 브리지",
   sdkGroup: "SDK 브리지",
-  sdkHelp: "브리지 런타임은 native CLI·클라이언트 2.3.0(기본값, 도구 인자 원본 보존) 또는 legacy SDK 1.19.4(안전한 구조의 JSON, 원본 바이트는 보존하지 않음)입니다. 둘 다 Windows는 지원하지 않습니다. 호스트 도구 실행과 승인은 ScopeWeaver가 관리합니다.",
-  sdkSecurity: "루프백 브리지도 클라우드 제공자를 호출할 수 있어 로컬 전용 LLM 모드에서는 사용할 수 없습니다. 무료 모델 ID는 현재 이용 가능 여부를 나타낼 뿐 구독 사용 권한이나 무제한 이용을 보장하지 않습니다.",
+  sdkHelp:
+    "브리지 런타임은 native CLI·클라이언트 2.3.0(기본값, 도구 인자 원본 보존) 또는 legacy SDK 1.19.4(안전한 구조의 JSON, 원본 바이트는 보존하지 않음)입니다. 둘 다 Windows는 지원하지 않습니다. 호스트 도구 실행과 승인은 ScopeWeaver가 관리합니다.",
+  sdkSecurity:
+    "루프백 브리지도 클라우드 제공자를 호출할 수 있어 로컬 전용 LLM 모드에서는 사용할 수 없습니다. 무료 모델 ID는 현재 이용 가능 여부를 나타낼 뿐 구독 사용 권한이나 무제한 이용을 보장하지 않습니다.",
   sdkToken: "브리지 토큰",
   sdkTokenPlaceholder: "필수 브리지 토큰",
-  sdkTokenHelp: "클라우드 API 키 대신 브리지에 설정한 별도의 SCOPEWEAVER_OPENCODE_TOKEN을 입력하세요. 빈칸은 같은 SDK 엔드포인트의 저장된 토큰만 유지합니다. URL을 수정하면 입력한 토큰을 지우며, 엔드포인트나 형식이 바뀌면 저장된 토큰도 유지하지 않습니다. 저장된 제공자 자격 증명은 가져오지 않습니다.",
-  sdkModelHelp: "providerID/modelID 형식을 사용하세요. 모델 불러오기를 눌러야 추론 없이 브리지 목록을 조회합니다. 템플릿 선택만으로 모델을 조회하거나 프로필을 저장·활성화하지 않습니다.",
-  sdkOptionsHelp: "출력은 네이티브 모델에 선언된 한도 이내로 제한합니다. 선택한 모델이 지원하는 추론 옵션을 사용하세요. 지원하지 않는 설정은 제공자에서 실패할 수 있습니다. 출력 필드 선택은 적용되지 않습니다.",
-  sdkSessionHelp: "이 브리지는 사용자 지정 세션 헤더를 지원하지 않습니다. ScopeWeaver가 요청마다 대화 이력을 전달합니다.",
+  sdkTokenHelp:
+    "클라우드 API 키 대신 브리지에 설정한 별도의 SCOPEWEAVER_OPENCODE_TOKEN을 입력하세요. 빈칸은 같은 SDK 엔드포인트의 저장된 토큰만 유지합니다. URL을 수정하면 입력한 토큰을 지우며, 엔드포인트나 형식이 바뀌면 저장된 토큰도 유지하지 않습니다. 저장된 제공자 자격 증명은 가져오지 않습니다.",
+  sdkModelHelp:
+    "providerID/modelID 형식을 사용하세요. 모델 불러오기를 눌러야 추론 없이 브리지 목록을 조회합니다. 템플릿 선택만으로 모델을 조회하거나 프로필을 저장·활성화하지 않습니다.",
+  sdkOptionsHelp:
+    "출력은 네이티브 모델에 선언된 한도 이내로 제한합니다. 선택한 모델이 지원하는 추론 옵션을 사용하세요. 지원하지 않는 설정은 제공자에서 실패할 수 있습니다. 출력 필드 선택은 적용되지 않습니다.",
+  claudeCode: "Claude Code · 구독",
+  claudeCodeHelp:
+    "ScopeWeaver 서버에 설치된 Claude Code CLI로 모델 단계를 실행하며, 서버에 로그인된 Claude 구독(Pro, Max, Team, Enterprise)을 사용합니다. API 키가 필요하지 않고 저장하지도 않습니다. ScopeWeaver는 자체 도구, 승인, 범위 검사를 유지하며 이 호출에서는 Claude Code의 내장 도구, MCP 서버, 스킬을 끕니다.",
+  claudeCodeSignIn:
+    "설정: 서버에 Claude Code를 설치하고 ScopeWeaver를 실행하는 OS 사용자로 claude를 실행한 뒤 /login으로 로그인하세요. ScopeWeaver는 Claude 자격 증명을 보지 않습니다. claude가 PATH에 없으면 SCOPEWEAVER_CLAUDE_CODE_BIN을 설정하세요.",
+  claudeCodeBilling:
+    "프로그래밍 방식 사용(claude -p)은 대화형 채팅 한도가 아니라 요금제의 Agent SDK 사용 한도에서 차감됩니다. 본인 계정만 사용하세요. 구독을 다른 사용자와 공유할 수 없습니다.",
+  claudeCodeTerms: "Anthropic 인증 및 사용 약관",
+  claudeCodeModelHelp: "Claude Code 별칭(opus, sonnet, haiku) 또는 전체 모델 ID를 사용하세요.",
+  claudeCodeOptionsHelp:
+    "출력 한도는 Claude Code가 정합니다. 추론 강도는 --effort로 전달되며, thinking 전환과 출력 필드 선택은 적용되지 않습니다.",
+  sdkSessionHelp:
+    "이 브리지는 사용자 지정 세션 헤더를 지원하지 않습니다. ScopeWeaver가 요청마다 대화 이력을 전달합니다.",
   sdkEndpoint: "브리지 URL",
-  sdkProxyHelp: "브리지 프록시는 지원하지 않습니다. 루프백 URL을 사용하고, 하위 제공자의 연결 설정은 브리지에서 구성하세요.",
+  sdkProxyHelp:
+    "브리지 프록시는 지원하지 않습니다. 루프백 URL을 사용하고, 하위 제공자의 연결 설정은 브리지에서 구성하세요.",
   officialModel: "GLM-5.3 모델 안내",
   officialPolicy: "Coding Plan 이용 정책",
   groupCloud: "클라우드 제공자",
@@ -128,21 +202,31 @@ export const ko: Record<keyof typeof en, string> = {
   ollamaDockerHost: "Ollama · Docker에서 호스트 접근(host.docker.internal)",
   ollamaCompose: "Ollama · 번들 Compose 서비스(ollama)",
   ollamaHostHelp: "Ollama가 기본 주소에서 실행 중인 같은 컴퓨터에서 ScopeWeaver를 직접 실행할 때 사용합니다.",
-  ollamaDockerHostHelp: "Docker 안의 ScopeWeaver가 호스트에 설치된 Ollama에 접근할 때 사용합니다. 컨테이너 안의 127.0.0.1은 컨테이너 자신입니다. 번들 Compose 파일은 host.docker.internal을 호스트 게이트웨이로 연결합니다. Linux에서는 호스트 Ollama가 루프백 외 주소에서도 수신해야 하므로(OLLAMA_HOST=0.0.0.0:11434) 네트워크에 노출됩니다. 방화벽으로 11434 포트를 제한하세요.",
-  ollamaComposeHelp: "docker compose --profile local-llm으로 시작하는 선택형 Ollama 컨테이너용입니다. 이 서비스는 OLLAMA_NO_CLOUD=1을 설정합니다. macOS의 컨테이너는 Apple GPU를 사용할 수 없어 CPU로만 실행되며 큰 모델은 느립니다. 이 경우 Ollama를 호스트에 직접 설치하고 호스트 템플릿을 사용하세요.",
-  ollamaDefaultsHelp: "템플릿 값: Ollama 기본 API, API 키 없음, 문맥 창 32K(num_ctx 32,768), 한 번에 요청 1개, keep-alive 30m, 출력 한도 4,096 토큰, 추론 여부는 모델이 결정합니다. 서버에 설치된 모델 중 도구 호출 지원을 선언한 모델을 우선 선택합니다. 조회에 실패하거나 목록이 비어 있으면 모델 칸을 비워 둡니다. 서버를 확인한 뒤 모델 불러오기를 누르거나 모델 태그를 직접 입력하세요. 자동으로 모델을 내려받거나 실행하지 않습니다.",
-  ollamaCloudWarning: "Ollama는 요청을 Ollama 클라우드 모델로 전달할 수 있습니다. ScopeWeaver는 사용자의 서버에서 이를 끌 수 없습니다. 네트워크 밖으로 나가면 안 되는 작업에 쓰는 모든 Ollama 서버에 OLLAMA_NO_CLOUD=1을 설정하세요.",
+  ollamaDockerHostHelp:
+    "Docker 안의 ScopeWeaver가 호스트에 설치된 Ollama에 접근할 때 사용합니다. 컨테이너 안의 127.0.0.1은 컨테이너 자신입니다. 번들 Compose 파일은 host.docker.internal을 호스트 게이트웨이로 연결합니다. Linux에서는 호스트 Ollama가 루프백 외 주소에서도 수신해야 하므로(OLLAMA_HOST=0.0.0.0:11434) 네트워크에 노출됩니다. 방화벽으로 11434 포트를 제한하세요.",
+  ollamaComposeHelp:
+    "docker compose --profile local-llm으로 시작하는 선택형 Ollama 컨테이너용입니다. 이 서비스는 OLLAMA_NO_CLOUD=1을 설정합니다. macOS의 컨테이너는 Apple GPU를 사용할 수 없어 CPU로만 실행되며 큰 모델은 느립니다. 이 경우 Ollama를 호스트에 직접 설치하고 호스트 템플릿을 사용하세요.",
+  ollamaDefaultsHelp:
+    "템플릿 값: Ollama 기본 API, API 키 없음, 문맥 창 32K(num_ctx 32,768), 한 번에 요청 1개, keep-alive 30m, 출력 한도 4,096 토큰, 추론 여부는 모델이 결정합니다. 서버에 설치된 모델 중 도구 호출 지원을 선언한 모델을 우선 선택합니다. 조회에 실패하거나 목록이 비어 있으면 모델 칸을 비워 둡니다. 서버를 확인한 뒤 모델 불러오기를 누르거나 모델 태그를 직접 입력하세요. 자동으로 모델을 내려받거나 실행하지 않습니다.",
+  ollamaCloudWarning:
+    "Ollama는 요청을 Ollama 클라우드 모델로 전달할 수 있습니다. ScopeWeaver는 사용자의 서버에서 이를 끌 수 없습니다. 네트워크 밖으로 나가면 안 되는 작업에 쓰는 모든 Ollama 서버에 OLLAMA_NO_CLOUD=1을 설정하세요.",
   officialOllama: "Ollama API 문서",
   keyOptional: "Ollama는 선택 사항",
-  ollamaKeyHelp: "로컬 Ollama는 비워 두세요. Ollama 앞의 리버스 프록시가 요구할 때만 토큰을 입력하세요. Bearer 헤더로 전송합니다. 네이티브 Ollama 프로필을 수정할 때 비워 두면 저장된 토큰을 유지하고, 클라우드 프로필을 Ollama로 바꾸면서 비워 두면 기존 클라우드 키를 삭제합니다.",
+  ollamaKeyHelp:
+    "로컬 Ollama는 비워 두세요. Ollama 앞의 리버스 프록시가 요구할 때만 토큰을 입력하세요. Bearer 헤더로 전송합니다. 네이티브 Ollama 프로필을 수정할 때 비워 두면 저장된 토큰을 유지하고, 클라우드 프로필을 Ollama로 바꾸면서 비워 두면 기존 클라우드 키를 삭제합니다.",
   keyless: "키 불필요",
   keepAlive: "모델 유지 시간",
-  keepAliveHelp: "요청 후 Ollama가 모델을 메모리에 유지하는 시간입니다. 예: 30m, 2h, -1(계속 유지). 비우면 30m을 사용합니다.",
+  keepAliveHelp:
+    "요청 후 Ollama가 모델을 메모리에 유지하는 시간입니다. 예: 30m, 2h, -1(계속 유지). 비우면 30m을 사용합니다.",
   maxConcurrent: "최대 동시 요청 수",
-  maxConcurrentHelp: "이 프로필에서 동시에 진행하는 요청 수를 제한합니다. 0이면 Anthropic·OpenAI 형식은 시스템 설정의 전역 값을 따르고, 네이티브 Ollama는 전역 값과 관계없이 항상 엔드포인트당 1을 사용합니다. Ollama 서버가 OLLAMA_NUM_PARALLEL을 1보다 크게 설정하고 그만큼의 문맥을 담을 메모리가 있을 때만 늘리세요.",
-  contextOllama: "Ollama: 값은 이진 K이며 options.num_ctx로 전송합니다(32 = 32,768 토큰). 0이면 32를 사용합니다. 창이 클수록 GPU 메모리가 더 필요합니다.",
-  maxTokensFieldOllama: "Ollama는 출력 한도를 options.num_predict로 전송하며 0이면 4,096을 사용합니다. 이 선택은 적용되지 않습니다.",
-  noTools: "경고: 이 모델은 기본 도구 호출 지원을 선언하지 않았습니다. ScopeWeaver 에이전트는 자산 그래프와 탐색 그래프를 갱신하려면 도구 호출이 필요합니다.",
+  maxConcurrentHelp:
+    "이 프로필에서 동시에 진행하는 요청 수를 제한합니다. 0이면 Anthropic·OpenAI 형식은 시스템 설정의 전역 값을 따르고, 네이티브 Ollama는 전역 값과 관계없이 항상 엔드포인트당 1을 사용합니다. Ollama 서버가 OLLAMA_NUM_PARALLEL을 1보다 크게 설정하고 그만큼의 문맥을 담을 메모리가 있을 때만 늘리세요.",
+  contextOllama:
+    "Ollama: 값은 이진 K이며 options.num_ctx로 전송합니다(32 = 32,768 토큰). 0이면 32를 사용합니다. 창이 클수록 GPU 메모리가 더 필요합니다.",
+  maxTokensFieldOllama:
+    "Ollama는 출력 한도를 options.num_predict로 전송하며 0이면 4,096을 사용합니다. 이 선택은 적용되지 않습니다.",
+  noTools:
+    "경고: 이 모델은 기본 도구 호출 지원을 선언하지 않았습니다. ScopeWeaver 에이전트는 자산 그래프와 탐색 그래프를 갱신하려면 도구 호출이 필요합니다.",
   noToolsBadge: "도구 미지원",
   capabilitiesUnknown: "기능 정보를 가져올 수 없음: {error}",
   diagnostics: "Ollama 진단",
@@ -160,9 +244,13 @@ export const ko: Record<keyof typeof en, string> = {
   diagGpu: "GPU 메모리 비율",
   diagGpuValue: "GPU 메모리에 {percent}({total} 중 {vram})",
   diagGpuUnknown: "/api/ps가 보고하지 않음",
-  diagGpuNote: "로드된 모델에 대해 /api/ps가 추정한 메모리 중 GPU에 있는 비율입니다. 가중치 분할을 정확히 나타내거나 GPU 용량을 측정한 값이 아닙니다.",
-  diagWarnOffload: "보고된 모델 메모리의 80% 이하가 GPU에 있습니다. CPU 처리로 생성이 느려질 수 있습니다. 더 작은 모델이나 문맥 창을 사용해 보세요.",
-  diagWarnOtherModels: "이 Ollama 서버에 다른 모델도 로드되어 있습니다: {models}. 메모리를 함께 쓰므로 모델이 CPU로 밀려나거나 언로드 후 다시 로드될 수 있습니다.",
-  diagWarnJudge: "승인 판정 모델이 이 Ollama 서버에서 다른 모델이나 문맥 창으로 설정되어 있어 판정할 때마다 모델을 다시 로드할 수 있습니다.",
+  diagGpuNote:
+    "로드된 모델에 대해 /api/ps가 추정한 메모리 중 GPU에 있는 비율입니다. 가중치 분할을 정확히 나타내거나 GPU 용량을 측정한 값이 아닙니다.",
+  diagWarnOffload:
+    "보고된 모델 메모리의 80% 이하가 GPU에 있습니다. CPU 처리로 생성이 느려질 수 있습니다. 더 작은 모델이나 문맥 창을 사용해 보세요.",
+  diagWarnOtherModels:
+    "이 Ollama 서버에 다른 모델도 로드되어 있습니다: {models}. 메모리를 함께 쓰므로 모델이 CPU로 밀려나거나 언로드 후 다시 로드될 수 있습니다.",
+  diagWarnJudge:
+    "승인 판정 모델이 이 Ollama 서버에서 다른 모델이나 문맥 창으로 설정되어 있어 판정할 때마다 모델을 다시 로드할 수 있습니다.",
   missingModel: "이 Ollama 서버에 모델이 없습니다. 서버에서 다음을 실행한 후 다시 테스트하세요.",
 };

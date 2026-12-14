@@ -47,7 +47,7 @@ export function scanText(text, file = path.join(SRC_ROOT, "ordinary.tsx")) {
     ) {
       const value = ts.isRegularExpressionLiteral(node) ? node.text : (node.text ?? node.getText(sf));
       if (HAN.test(value)) {
-        // Only direct string values of the six typed CJK catalog objects
+        // Only direct string values of the typed CJK catalog objects
         // are translation resources. Other code in this file remains scanned.
         const property = node.parent;
         const declaration = property?.parent?.parent;
@@ -61,7 +61,7 @@ export function scanText(text, file = path.join(SRC_ROOT, "ordinary.tsx")) {
           property.initializer === node &&
           declaration &&
           ts.isVariableDeclaration(declaration) &&
-          ["app", "common", "english", "interfaceMessages", "providers", "settings"].includes(
+          ["app", "common", "english", "interfaceMessages", "providers", "settings", "zeroday"].includes(
             declaration.name.getText(sf),
           )
         )

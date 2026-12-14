@@ -365,7 +365,7 @@ CREATE TABLE IF NOT EXISTS settings (
 CREATE TABLE IF NOT EXISTS llm_profiles (
     id               BIGSERIAL PRIMARY KEY,
     name             TEXT NOT NULL UNIQUE,
-    format           TEXT NOT NULL CHECK (format IN ('openai','anthropic','openai-responses','ollama','opencode-sdk')),
+    format           TEXT NOT NULL CHECK (format IN ('openai','anthropic','openai-responses','ollama','opencode-sdk','claude-code')),
     base_url         TEXT,
     proxy            TEXT,
     model            TEXT NOT NULL,
@@ -422,7 +422,7 @@ ALTER TABLE llm_profiles ADD COLUMN IF NOT EXISTS streaming    BOOLEAN NOT NULL 
 -- Idempotent on every startup: drop the old CHECK and recreate with all supported values.
 ALTER TABLE llm_profiles DROP CONSTRAINT IF EXISTS llm_profiles_format_check;
 ALTER TABLE llm_profiles ADD  CONSTRAINT llm_profiles_format_check
-    CHECK (format IN ('openai','anthropic','openai-responses','ollama','opencode-sdk'));
+    CHECK (format IN ('openai','anthropic','openai-responses','ollama','opencode-sdk','claude-code'));
 
 -- Native Ollama options are additive; cloud profiles retain their existing defaults.
 ALTER TABLE llm_profiles ADD COLUMN IF NOT EXISTS keep_alive TEXT NOT NULL DEFAULT '';
@@ -1055,7 +1055,7 @@ CREATE TABLE IF NOT EXISTS intercept_rules (
     message         TEXT NOT NULL DEFAULT '',
     timeout_enabled BOOLEAN NOT NULL DEFAULT true,
     timeout_seconds INTEGER NOT NULL DEFAULT 60,
-    timeout_action  TEXT    NOT NULL DEFAULT 'deny',
+    timeout_action  TEXT    NOT NULL DEFAULT 'allow',
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
