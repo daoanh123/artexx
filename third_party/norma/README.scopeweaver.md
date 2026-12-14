@@ -26,6 +26,8 @@ ScopeWeaver modified these upstream files on 2026-10-25:
   refusal, unchanged raw history, output-error handling and monotonic ceilings.
 - `noaadapter/tiering_test.go`: replace a disproven limitation assertion with a
   positive 40K consolidation regression, preserving the fixture and token bounds.
+- `tool/task.go`: add `EnvFilter` so the host can drop its own credentials from
+  the environment inherited by Bash commands, background tasks and PTY shells.
 
 Added files are `harness/streaming_context_test.go`,
 `noa/smallwindow_defaults_test.go`, `noa/nudge_count_benefit_test.go`, and this

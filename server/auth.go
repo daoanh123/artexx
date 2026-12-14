@@ -233,10 +233,17 @@ func (s *Server) authChangePassword(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 403, locale.Text(responseLanguage(w), "Password is not initialized; set it first"))
 		return
 	}
+	ip := clientIP(r)
+	if logins.Locked(ip) {
+		writeErr(w, http.StatusTooManyRequests, locale.Text(responseLanguage(w), errTooManyLogins))
+		return
+	}
 	if err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.OldPassword)); err != nil {
+		logins.Fail(ip)
 		writeErr(w, 401, locale.Text(responseLanguage(w), "Current password is incorrect"))
 		return
 	}
+	logins.Succeed(ip)
 	newHash, err := bcrypt.GenerateFromPassword([]byte(req.NewPassword), bcrypt.DefaultCost)
 	if err != nil {
 		writeErr(w, 500, locale.Text(responseLanguage(w), "Password hashing failed"))
@@ -263,7 +270,13 @@ func (s *Server) authLogin(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 400, locale.Text(responseLanguage(w), "Invalid request format"))
 		return
 	}
+	ip := clientIP(r)
+	if logins.Locked(ip) {
+		writeErr(w, http.StatusTooManyRequests, locale.Text(responseLanguage(w), errTooManyLogins))
+		return
+	}
 	if req.Username != "ARTEX" {
+		logins.Fail(ip)
 		writeErr(w, 401, locale.Text(responseLanguage(w), "Incorrect username or password"))
 		return
 	}
@@ -277,9 +290,11 @@ func (s *Server) authLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.Password)); err != nil {
+		logins.Fail(ip)
 		writeErr(w, 401, locale.Text(responseLanguage(w), "Incorrect username or password"))
 		return
 	}
+	logins.Succeed(ip)
 	tok, err := signJWT(s.jwtKey)
 	if err != nil {
 		writeErr(w, 500, locale.Text(responseLanguage(w), "Token generation failed"))

@@ -4,6 +4,17 @@ This is the translated upstream ARTEX history from baseline `160fe13`, preservin
 
 ## [Unreleased]
 
+### Security hardening after the December 2026 scan
+
+#### Security
+- Built-in intercept rules left at `allow` are now a default, not a whitelist: a match no longer skips the LLM fallback judge or hides lower-priority user rules. User-created `allow` rules keep their override meaning, and built-in rules can still be switched off.
+- The Claude Code provider escapes transcript protocol tags inside message text and tool results, so target output cannot forge a user turn or tool call.
+- Model-authored commands no longer inherit ScopeWeaver's database DSN, LLM API keys or Claude OAuth variables. A new deny rule, `[Built-in] Claude Code sign-in files`, blocks tool input that touches `~/.claude`, `.credentials.json`, `CLAUDE_CONFIG_DIR` or `CLAUDE_CODE_OAUTH_TOKEN`.
+- The backend listens on `127.0.0.1:8787` by default (pass `-addr :8787` for every interface); docker compose publishes the UI on `127.0.0.1` unless `SCOPEWEAVER_BIND` is set. Five wrong passwords from one IP in 15 minutes lock it out for 15 minutes.
+- Go 1.26.12, golang.org/x/net v0.65.0, golang.org/x/crypto v0.61.0, klauspost/compress v1.20.5 and andybalholm/brotli v1.3.0.
+- Self-update downloads releases from `daoanh123/artexx` instead of upstream `cskwork/scopeweaver`.
+- The Docker image drops root at start (`SCOPEWEAVER_UID`/`SCOPEWEAVER_GID`, default 10001); nmap keeps raw-socket scans through file capabilities.
+
 ### Paused tasks stay paused when the server is rebuilt (#94)
 
 #### Fixed
