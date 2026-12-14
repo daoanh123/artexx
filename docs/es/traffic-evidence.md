@@ -82,6 +82,8 @@ evidence/<finding_id>/<binding_id>/
 
 Markdown enlaza mensajes con rutas relativas. Antes de descargar, el servidor copia adjuntos, verifica hashes, comprime y sincroniza el archivo y lee cada entrada ZIP para comprobar CRC. Contenido ausente o corrupto hace fallar toda la descarga. Los adjuntos completos conservan bytes binarios originales.
 
+`md-single` y `md-zip` también aceptan `style=hackerone|bugcrowd|intigriti|yeswehack|immunefi|github|gitlab|jira` (**Formato del informe** en el diálogo de exportación). Cada hallazgo se presenta entonces con el formato de envío de esa plataforma, en inglés: campos del formulario (activo, debilidad/CWE estimado, gravedad) en una tabla, seguidos de las secciones de la plataforma, como Summary, Steps To Reproduce, Supporting Material/References e Impact de HackerOne. Las secciones coincidentes del informe detallado guardado (impacto, corrección, pasos de reproducción, referencias) se trasladan a los huecos de la plataforma; los huecos sin origen se marcan `_TODO_`. El contenido guardado nunca se reescribe.
+
 Archivo v3 recoge instantáneas y cuerpos por vínculos de hallazgos, independientemente de tráfico o dominios originales. Los datos activos solo se limpian tras verificar; las pruebas compartidas permanecen. Restaurar verifica e instala cuerpos antes de restaurar metadatos y vínculos en transacción y permite reintento tras fallo. v1/v2 siguen restaurables, con campos nuevos ausentes fijados explícitamente a 0.
 
 ## Verificación y límites

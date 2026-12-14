@@ -96,8 +96,11 @@ function checkCatalog(source, translated, locale) {
 test("every shipped catalog is complete and preserves placeholders and rich tags", () => {
   // 3271 existing six-language keys + 12 OpenCode SDK bridge labels and guidance
   // + 3 unfinished-worker soft-delete fragments (#62)
-  // + 2 Cheaper Inference template keys (providers.cheaperInference, providers.cheaperInferenceHelp).
-  assert.equal(Object.keys(catalogs.en).length, 3295);
+  // + 2 Cheaper Inference template keys (providers.cheaperInference, providers.cheaperInferenceHelp)
+  // + 7 Claude Code subscription provider labels (providers.claudeCode*)
+  // + 3 findings export platform-layout labels (app.findingExportLayout*)
+  // + 39 0-day hunt page labels (zeroday.*).
+  assert.equal(Object.keys(catalogs.en).length, 3337);
   assert.deepEqual(catalogLocales.sort(), [...LOCALES].sort());
   assert.deepEqual(Object.keys(catalogs).sort(), [...LOCALES].sort());
   for (const locale of LOCALES) checkCatalog(catalogs.en, catalogs[locale], locale);
@@ -134,7 +137,10 @@ test("SDK bridge guidance preserves runtime, credential and model boundaries in 
     for (const version of ["2.3.0", "1.19.4", "Windows"]) {
       assert.ok(catalog["providers.sdkHelp"].includes(version), `${locale}: runtime boundary ${version}`);
     }
-    assert.ok(catalog["providers.sdkTokenHelp"].includes("SCOPEWEAVER_OPENCODE_TOKEN"), `${locale}: separate bridge credential`);
+    assert.ok(
+      catalog["providers.sdkTokenHelp"].includes("SCOPEWEAVER_OPENCODE_TOKEN"),
+      `${locale}: separate bridge credential`,
+    );
     assert.ok(catalog["providers.sdkModelHelp"].includes("providerID/modelID"), `${locale}: explicit native model ID`);
   }
 });

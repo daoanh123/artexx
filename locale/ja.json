@@ -2028,5 +2028,12 @@
   "Retained for audit: output from the listed intents is withdrawn by the user; do not rely on that output or summaries containing it in further planning.": "監査用に保持された出力です。ユーザーは一覧のインテントの出力を撤回しました。今後の計画では、その出力やそれを含む要約を根拠にしないでください。",
   "local_llm_only: Claude Code subscription inference runs in Anthropic's cloud": "local_llm_only: Claude Code サブスクリプションの推論は Anthropic のクラウドで実行されます",
   "Claude Code CLI was not found (%s). Install Claude Code on the ScopeWeaver server and sign in with your Claude account.": "Claude Code CLI が見つかりません（%s）。ScopeWeaver サーバーに Claude Code をインストールし、Claude アカウントでサインインしてください。",
-  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "ScopeWeaver サーバーの Claude Code が Claude アカウントにサインインしていません。サーバーで claude を実行し、/login でサインインしてください。（%s）"
+  "Claude Code is not signed in to a Claude account on the ScopeWeaver server. Run claude there and sign in with /login. (%s)": "ScopeWeaver サーバーの Claude Code が Claude アカウントにサインインしていません。サーバーで claude を実行し、/login でサインインしてください。（%s）",
+  "Choose a source: a GitHub repository or an uploaded file": "ソースを選択してください: GitHub リポジトリまたはアップロードしたファイル",
+  "Repository must be a GitHub repository such as https://github.com/owner/repo": "リポジトリは https://github.com/owner/repo のような GitHub リポジトリである必要があります",
+  "Invalid branch or tag": "ブランチまたはタグが無効です",
+  "Invalid report platform: %s": "レポートのプラットフォームが無効です: %s",
+  "0-day hunt not found": "0-day ハントが見つかりません",
+  "The server is shutting down": "サーバーはシャットダウン中です",
+  "Invalid LLM profile list: %s": "LLM プロファイルの一覧が無効です: %s"
 }

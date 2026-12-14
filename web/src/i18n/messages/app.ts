@@ -26,6 +26,10 @@ export const en = {
   exportFailedStatus: "Export failed: {status}",
   reportFailedStatus: "Report failed: {status}",
   mockDownloadContent: "(demo) Sample download content for {path}.",
+  findingExportLayout: "Report layout",
+  findingExportLayoutDefault: "ScopeWeaver (default)",
+  findingExportLayoutHelp:
+    "Platform layouts follow each platform's submission form, in English. Sections the stored report lacks are marked TODO.",
 };
 
 export const ko: Record<keyof typeof en, string> = {
@@ -54,4 +58,8 @@ export const ko: Record<keyof typeof en, string> = {
   exportFailedStatus: "내보내기 실패: {status}",
   reportFailedStatus: "보고서 요청 실패: {status}",
   mockDownloadContent: "(데모) {path}의 다운로드 내용 예시입니다.",
+  findingExportLayout: "보고서 형식",
+  findingExportLayoutDefault: "ScopeWeaver(기본)",
+  findingExportLayoutHelp:
+    "플랫폼 형식은 각 플랫폼의 제출 양식을 영어로 따릅니다. 저장된 보고서에 없는 섹션은 TODO로 표시됩니다.",
 };

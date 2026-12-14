@@ -1764,3 +1764,27 @@ export type ChatHistoryChange = {
 };
 export type ChatHistoryResult = { session: ChatSessionRef; history_revision: string; run_id?: string };
 export type ChatAttempt = { run_id: string; status: string; active: boolean; created_at: string };
+
+// 0-day hunt manifest (server/zeroday.go).
+export type ZeroDayHuntStatus = "preparing" | "running" | "failed";
+export interface ZeroDayStep {
+  at: string;
+  kind: string;
+  detail: string;
+  ok: boolean;
+}
+export interface ZeroDayHunt {
+  id: string;
+  name: string;
+  source: { kind: "github" | "upload"; repo_url?: string; ref?: string; file_name?: string; file_size?: number };
+  platform: string;
+  notes?: string;
+  status: ZeroDayHuntStatus;
+  error?: string;
+  artifact_kind?: string;
+  steps: ZeroDayStep[] | null;
+  task_id?: string;
+  dir: string;
+  created_at: string;
+  updated_at: string;
+}
