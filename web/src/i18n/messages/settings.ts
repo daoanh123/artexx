@@ -12,37 +12,60 @@ export const en = {
   judgeUsageDay: "{date} · {calls} calls · {tokens} tokens",
 
   setupUnavailableTitle: "Cannot confirm setup status",
-  setupUnavailableHelp: "The backend or database is temporarily unavailable. Setup is disabled to protect any existing password. Restore the service and retry.",
-  captureDisabled: "When disabled (the default), no traffic is recorded. Agents receive <b>neither proxy settings nor traffic tools</b>, and their prompts contain <b>no proxy instructions</b>. Switching rebuilds Agents immediately to apply the change.",
-  binding: "Off by default. When enabled, the report Agent triggered on vulnerability creation reviews existing HTTP requests and responses, links the relevant traffic, then writes the report. <b>Inspecting packets and making extra tool calls increases token usage.</b>",
-  proxy: "All Agents’ <b>target traffic</b> uses this outbound proxy to hide the source IP or use a jump host. Supports <b>HTTP, HTTPS, and SOCKS5</b>, optionally with <code>user:pass</code> authentication. Leave blank for a direct connection.",
-  proxyCapture: "With <b>traffic capture enabled</b>, this is the recording proxy’s <b>upstream</b>: traffic is recorded before forwarding. With capture disabled, the proxy is injected directly into Agent Bash/WebFetch. It is independent of web search and LLM proxies.",
-  proxySocks: "<b>SOCKS5 note:</b> With capture disabled, each command-line tool must support <code>ALL_PROXY</code>. curl does; some tools may ignore it. For SOCKS5, enabling capture is recommended: the MITM proxy establishes the connection directly, without requiring tool support.",
-  constraints: "When enabled, each task’s <b>operational constraints</b>—the allow/deny entries in Task overview—are included in the Agent’s system prompt to define exploration boundaries, such as testing only the current port or prohibiting brute force.",
-  constraintTargets: "Control injection separately for the <b>planner</b> and <b>worker</b>; both are enabled by default. Changes apply on the next read without rebuilding Agents. When injection is disabled, that Agent no longer sees the constraints.",
-  compression: "<b>noa context compression</b> uses the model to compress long conversation histories (norma v0.4.0). When enabled, <b>planner, worker, main-Agent, and chat</b> contexts use noa instead of built-in compression. Original content is archived in the task working directory for review. Changes affect subsequent runs without rebuilding Agents; disabling immediately restores built-in compression.",
-  webSearch: "This is the web search <b>master switch and source configuration</b>. Enable it first, then enable <b>web_search in each Agent’s settings</b>. Search returns titles, links, and snippets; WebFetch retrieves full content. Web search <b>does not use the recording proxy</b> and is independent of traffic capture.",
-  searchSources: "Available sources are <b>DuckDuckGo (ddgs)</b> without an API key, <b>Brave’s free tier</b> with a Brave API key, <b>Tavily</b> with a Tavily API key, or <b>DeepSeek</b> using the current LLM profile. The master switch must be on before Agents can enable web search.",
-  deepseekRequirements: "This source reuses the <b>currently active LLM profile</b>. It supports <b>only official DeepSeek models</b>, and the profile <b>must use the Anthropic protocol</b>. DeepSeek’s OpenAI endpoint does not support server-side search. Switching LLM profiles may make this source unavailable.",
-  deepseekBehavior: "Unlike other sources, search runs <b>on DeepSeek’s servers</b>. Each search adds a model call and token cost. Search requests <b>bypass the outbound proxy above</b> and <b>are not recorded as traffic</b>. Results contain <b>only titles and links</b>, without snippets; use WebFetch for full content.",
-  python: "Custom <b>script</b> tools use this Python interpreter. It is detected at startup, preferring python3. Enter an absolute path to a virtual environment or specific version, or leave blank for automatic runtime detection.",
-  workers: "Number of Worker Agents running concurrently per task (default: 3). More Workers increase parallel exploration and cost. Changes <b>apply to tasks started afterward</b>; running tasks are unaffected.",
-  sendPreference: "This preference is stored <b>only in this browser</b> and does not sync with your account. Set it again after changing browsers or clearing site data.",
+  setupUnavailableHelp:
+    "The backend or database is temporarily unavailable. Setup is disabled to protect any existing password. Restore the service and retry.",
+  captureDisabled:
+    "When disabled (the default), no traffic is recorded. Agents receive <b>neither proxy settings nor traffic tools</b>, and their prompts contain <b>no proxy instructions</b>. Switching rebuilds Agents immediately to apply the change.",
+  binding:
+    "Off by default. When enabled, the report Agent triggered on vulnerability creation reviews existing HTTP requests and responses, links the relevant traffic, then writes the report. <b>Inspecting packets and making extra tool calls increases token usage.</b>",
+  proxy:
+    "All Agents’ <b>target traffic</b> uses this outbound proxy to hide the source IP or use a jump host. Supports <b>HTTP, HTTPS, and SOCKS5</b>, optionally with <code>user:pass</code> authentication. Leave blank for a direct connection.",
+  proxyCapture:
+    "With <b>traffic capture enabled</b>, this is the recording proxy’s <b>upstream</b>: traffic is recorded before forwarding. With capture disabled, the proxy is injected directly into Agent Bash/WebFetch. It is independent of web search and LLM proxies.",
+  proxySocks:
+    "<b>SOCKS5 note:</b> With capture disabled, each command-line tool must support <code>ALL_PROXY</code>. curl does; some tools may ignore it. For SOCKS5, enabling capture is recommended: the MITM proxy establishes the connection directly, without requiring tool support.",
+  constraints:
+    "When enabled, each task’s <b>operational constraints</b>—the allow/deny entries in Task overview—are included in the Agent’s system prompt to define exploration boundaries, such as testing only the current port or prohibiting brute force.",
+  constraintTargets:
+    "Control injection separately for the <b>planner</b> and <b>worker</b>; both are enabled by default. Changes apply on the next read without rebuilding Agents. When injection is disabled, that Agent no longer sees the constraints.",
+  compression:
+    "<b>noa context compression</b> uses the model to compress long conversation histories (norma v0.4.0). When enabled, <b>planner, worker, main-Agent, and chat</b> contexts use noa instead of built-in compression. Original content is archived in the task working directory for review. Changes affect subsequent runs without rebuilding Agents; disabling immediately restores built-in compression.",
+  webSearch:
+    "This is the web search <b>master switch and source configuration</b>. Enable it first, then enable <b>web_search in each Agent’s settings</b>. Search returns titles, links, and snippets; WebFetch retrieves full content. Web search <b>does not use the recording proxy</b> and is independent of traffic capture.",
+  searchSources:
+    "Available sources are <b>DuckDuckGo (ddgs)</b> without an API key, <b>Brave’s free tier</b> with a Brave API key, <b>Tavily</b> with a Tavily API key, or <b>DeepSeek</b> using the current LLM profile. The master switch must be on before Agents can enable web search.",
+  deepseekRequirements:
+    "This source reuses the <b>currently active LLM profile</b>. It supports <b>only official DeepSeek models</b>, and the profile <b>must use the Anthropic protocol</b>. DeepSeek’s OpenAI endpoint does not support server-side search. Switching LLM profiles may make this source unavailable.",
+  deepseekBehavior:
+    "Unlike other sources, search runs <b>on DeepSeek’s servers</b>. Each search adds a model call and token cost. Search requests <b>bypass the outbound proxy above</b> and <b>are not recorded as traffic</b>. Results contain <b>only titles and links</b>, without snippets; use WebFetch for full content.",
+  python:
+    "Custom <b>script</b> tools use this Python interpreter. It is detected at startup, preferring python3. Enter an absolute path to a virtual environment or specific version, or leave blank for automatic runtime detection.",
+  workers:
+    "Number of Worker Agents running concurrently per task (default: 3). More Workers increase parallel exploration and cost. Changes <b>apply to tasks started afterward</b>; running tasks are unaffected.",
+  sendPreference:
+    "This preference is stored <b>only in this browser</b> and does not sync with your account. Set it again after changing browsers or clearing site data.",
   maxConcurrentTitle: "Max concurrent LLM requests",
-  maxConcurrentDesc: "Caps simultaneous in-flight LLM requests per profile (default: 0 = unlimited). Each profile's provider gets its own semaphore, shared across all agents on that profile. Use this when your backend enforces a hard per-access concurrency limit (e.g. <code>at most 2 concurrent requests per access</code>) — the per-second/per-minute rate limit only smooths rate and still lets bursts overlap. Changes rebuild providers and take effect on the next request.",
-  updateLauncher: "One-click updates rely on the supervisor script to restart the application. Start with <code>start.sh</code> (Windows: <code>start.bat</code>). Running the binary directly does not restart it automatically after exit.",
+  maxConcurrentDesc:
+    "Caps simultaneous in-flight LLM requests per profile (default: 0 = unlimited). Each profile's provider gets its own semaphore, shared across all agents on that profile. Use this when your backend enforces a hard per-access concurrency limit (e.g. <code>at most 2 concurrent requests per access</code>) — the per-second/per-minute rate limit only smooths rate and still lets bursts overlap. Changes rebuild providers and take effect on the next request.",
+  updateLauncher:
+    "One-click updates rely on the supervisor script to restart the application. Start with <code>start.sh</code> (Windows: <code>start.bat</code>). Running the binary directly does not restart it automatically after exit.",
   pagination: "{from}–{to} / {total} records",
   localOnlyTitle: "Local-only LLM network (zero egress)",
-  localOnlyDesc: "Off by default, so cloud providers keep working. When on, every <b>LLM HTTP connection</b> (conversations, model lists, connection tests, warm-up and the approval judge) may reach only <b>loopback</b> addresses and the trusted CIDRs below. <b>LAN, Docker and other private addresses need an explicit CIDR</b>; names such as host.docker.internal or ollama are allowed only through the address they resolve to. Link-local, multicast and unspecified addresses are always refused, even when listed. The resolved IP is checked when each connection opens, and <b>redirects and LLM profile proxies are refused</b>. <b>Agent web search (every backend) and update checks and downloads are also blocked</b>; the current version and rollback stay available. Target traffic, target tools and the global proxy are not affected, so this does not take the whole host offline. Ollama can still forward requests to its cloud models: also set <code>OLLAMA_NO_CLOUD=1</code> on the Ollama server.",
+  localOnlyDesc:
+    "Off by default, so cloud providers keep working. When on, every <b>LLM HTTP connection</b> (conversations, model lists, connection tests, warm-up and the approval judge) may reach only <b>loopback</b> addresses and the trusted CIDRs below. <b>LAN, Docker and other private addresses need an explicit CIDR</b>; names such as host.docker.internal or ollama are allowed only through the address they resolve to. Link-local, multicast and unspecified addresses are always refused, even when listed. The resolved IP is checked when each connection opens, and <b>redirects and LLM profile proxies are refused</b>. <b>Agent web search (every backend) and update checks and downloads are also blocked</b>; the current version and rollback stay available. Target traffic, target tools and the global proxy are not affected, so this does not take the whole host offline. Ollama can still forward requests to its cloud models: also set <code>OLLAMA_NO_CLOUD=1</code> on the Ollama server.",
   localOnlyToggle: "Enforce local-only LLM connections",
-  localOnlyEnv: "SCOPEWEAVER_LOCAL_LLM_ONLY=true in the server environment cannot be switched off here. CIDRs from SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS also apply but cannot be edited here.",
+  localOnlyEnv:
+    "SCOPEWEAVER_LOCAL_LLM_ONLY=true in the server environment cannot be switched off here. CIDRs from SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS also apply but cannot be edited here.",
   allowlistLabel: "Additional trusted CIDRs",
-  allowlistHelp: "One per line or comma-separated. Allow only the inference server, for example 192.168.1.20/32 for a LAN or Docker host address or fd00::20/128 for IPv6. Use the address the ScopeWeaver server actually connects to (for Docker, the host gateway or the Ollama container's IP). Every server in a trusted range is treated as a local LLM server.",
+  allowlistHelp:
+    "One per line or comma-separated. Allow only the inference server, for example 192.168.1.20/32 for a LAN or Docker host address or fd00::20/128 for IPv6. Use the address the phắc diu server actually connects to (for Docker, the host gateway or the Ollama container's IP). Every server in a trusted range is treated as a local LLM server.",
   localOnlyOn: "Local-only LLM networking enabled",
   localOnlyOff: "Local-only LLM networking disabled",
   allowlistSaved: "Trusted CIDRs saved",
-  updateLocalOnly: "Update checks and downloads are off because local-only LLM networking is on. This is deliberate, not a connection problem. The current version and rollback remain available; turn local-only mode off to check for updates.",
-  judgeLoadFailed: "The saved approval settings could not be loaded, so saving is disabled to avoid overwriting them with defaults.",
+  updateLocalOnly:
+    "Update checks and downloads are off because local-only LLM networking is on. This is deliberate, not a connection problem. The current version and rollback remain available; turn local-only mode off to check for updates.",
+  judgeLoadFailed:
+    "The saved approval settings could not be loaded, so saving is disabled to avoid overwriting them with defaults.",
 };
 export const ko: Record<keyof typeof en, string> = {
   judgeUsageTitle: "승인 토큰 사용량",
@@ -57,35 +80,57 @@ export const ko: Record<keyof typeof en, string> = {
   judgeUsageDay: "{date} · 호출 {calls}회 · 토큰 {tokens}개",
 
   setupUnavailableTitle: "초기 설정 상태를 확인할 수 없습니다",
-  setupUnavailableHelp: "백엔드 또는 데이터베이스를 일시적으로 사용할 수 없습니다. 기존 암호를 보호하기 위해 초기 설정을 비활성화했습니다. 서비스를 복구한 후 다시 시도하세요.",
-  captureDisabled: "끄면(기본값) 트래픽을 기록하지 않습니다. 에이전트에 <b>프록시 설정과 트래픽 도구를 제공하지 않으며</b>, 프롬프트에도 <b>프록시 안내를 포함하지 않습니다</b>. 전환하면 에이전트를 즉시 재구성하여 적용합니다.",
-  binding: "기본적으로 꺼져 있습니다. 켜면 취약점 등록 시 보고서 에이전트가 기존 HTTP 요청과 응답을 검토하고 관련 트래픽을 연결한 후 보고서를 작성합니다. <b>패킷 확인과 추가 도구 호출로 토큰 사용량이 늘어납니다.</b>",
-  proxy: "모든 에이전트의 <b>대상 트래픽</b>을 이 프록시로 보내 원본 IP를 숨기거나 중계 호스트를 사용할 수 있습니다. <b>HTTP, HTTPS, SOCKS5</b>와 선택적 <code>user:pass</code> 인증을 지원합니다. 비우면 직접 연결합니다.",
-  proxyCapture: "<b>트래픽 캡처를 켜면</b> 기록 프록시의 <b>상위 프록시</b>로 사용하여 트래픽을 기록한 후 전달합니다. 캡처를 끄면 에이전트의 Bash/WebFetch에 프록시 설정을 직접 제공합니다. 웹 검색 및 LLM 프록시와는 독립적입니다.",
-  proxySocks: "<b>SOCKS5 참고:</b> 캡처를 끄면 각 명령줄 도구가 <code>ALL_PROXY</code>를 지원해야 합니다. curl은 지원하지만 일부 도구는 무시할 수 있습니다. SOCKS5에는 캡처 활성화를 권장합니다. MITM 프록시가 직접 연결하므로 도구의 지원 여부와 관계없이 적용됩니다.",
-  constraints: "켜면 각 작업의 <b>작업 제약 조건</b>을 에이전트 시스템 프롬프트에 포함합니다. 작업 개요에서 관리하는 allow/deny 항목으로, 현재 포트만 테스트하거나 무차별 대입을 금지하는 등 탐색 경계를 정합니다.",
-  constraintTargets: "<b>플래너</b>와 <b>워커</b>에 제공할지 각각 설정할 수 있으며 기본적으로 둘 다 켜져 있습니다. 에이전트를 재구성하지 않고 다음 읽기부터 적용합니다. 끄면 해당 에이전트는 제약 조건을 볼 수 없습니다.",
-  compression: "<b>noa 문맥 압축</b>은 모델이 긴 대화 기록을 직접 압축하는 기능입니다(norma v0.4.0). 켜면 <b>플래너, 워커, 메인 에이전트, 대화</b>에서 기본 압축 대신 noa를 사용합니다. 압축 전 원문은 검토할 수 있도록 작업 디렉터리에 보관합니다. 에이전트를 재구성하지 않고 이후 실행에 적용하며, 끄면 즉시 기본 압축으로 돌아갑니다.",
-  webSearch: "웹 검색의 <b>전체 전환 및 소스 설정</b>입니다. 먼저 이 기능을 켠 후 <b>각 에이전트 설정에서 web_search를 활성화</b>하세요. 검색은 제목, 링크, 요약을 반환하며 본문은 WebFetch가 가져옵니다. 웹 검색은 <b>기록 프록시를 사용하지 않으며</b> 트래픽 캡처와 독립적으로 동작합니다.",
-  searchSources: "검색 소스는 API 키가 필요 없는 <b>DuckDuckGo(ddgs)</b>, Brave API 키가 필요한 <b>Brave 무료 요금제</b>, Tavily API 키가 필요한 <b>Tavily</b>, 현재 LLM 프로필을 사용하는 <b>DeepSeek</b> 중에서 선택합니다. 전체 전환을 켜야 에이전트별 웹 검색을 활성화할 수 있습니다.",
-  deepseekRequirements: "이 소스는 <b>현재 활성 LLM 프로필</b>을 재사용합니다. <b>공식 DeepSeek 모델만 지원</b>하며 프로필은 <b>Anthropic 프로토콜을 사용해야 합니다</b>. DeepSeek의 OpenAI 엔드포인트는 서버 측 검색을 지원하지 않습니다. LLM 프로필을 바꾸면 이 소스를 사용할 수 없게 될 수 있습니다.",
-  deepseekBehavior: "다른 소스와 달리 검색을 <b>DeepSeek 서버에서 실행</b>합니다. 검색마다 모델 호출과 토큰 비용이 추가됩니다. 검색 요청은 <b>위의 외부 연결 프록시를 거치지 않으며</b> <b>트래픽 기록에도 포함되지 않습니다</b>. 결과에는 요약 없이 <b>제목과 링크만 포함</b>되므로 본문이 필요하면 WebFetch를 사용하세요.",
-  python: "사용자 지정 <b>script</b> 도구에서 사용할 Python 인터프리터입니다. 시작 시 python3를 우선하여 자동으로 찾습니다. 가상 환경 또는 특정 버전의 절대 경로를 입력하거나, 실행 시 자동으로 찾으려면 비워 두세요.",
-  workers: "작업마다 동시에 실행할 워커 에이전트 수입니다(기본값: 3). 늘리면 병렬 탐색과 비용이 증가합니다. 변경 사항은 <b>이후 시작하는 작업에 적용</b>하며 실행 중인 작업에는 영향을 주지 않습니다.",
-  sendPreference: "이 환경설정은 <b>현재 브라우저에만 저장</b>되며 계정과 동기화되지 않습니다. 브라우저를 바꾸거나 사이트 데이터를 지우면 다시 설정해야 합니다.",
+  setupUnavailableHelp:
+    "백엔드 또는 데이터베이스를 일시적으로 사용할 수 없습니다. 기존 암호를 보호하기 위해 초기 설정을 비활성화했습니다. 서비스를 복구한 후 다시 시도하세요.",
+  captureDisabled:
+    "끄면(기본값) 트래픽을 기록하지 않습니다. 에이전트에 <b>프록시 설정과 트래픽 도구를 제공하지 않으며</b>, 프롬프트에도 <b>프록시 안내를 포함하지 않습니다</b>. 전환하면 에이전트를 즉시 재구성하여 적용합니다.",
+  binding:
+    "기본적으로 꺼져 있습니다. 켜면 취약점 등록 시 보고서 에이전트가 기존 HTTP 요청과 응답을 검토하고 관련 트래픽을 연결한 후 보고서를 작성합니다. <b>패킷 확인과 추가 도구 호출로 토큰 사용량이 늘어납니다.</b>",
+  proxy:
+    "모든 에이전트의 <b>대상 트래픽</b>을 이 프록시로 보내 원본 IP를 숨기거나 중계 호스트를 사용할 수 있습니다. <b>HTTP, HTTPS, SOCKS5</b>와 선택적 <code>user:pass</code> 인증을 지원합니다. 비우면 직접 연결합니다.",
+  proxyCapture:
+    "<b>트래픽 캡처를 켜면</b> 기록 프록시의 <b>상위 프록시</b>로 사용하여 트래픽을 기록한 후 전달합니다. 캡처를 끄면 에이전트의 Bash/WebFetch에 프록시 설정을 직접 제공합니다. 웹 검색 및 LLM 프록시와는 독립적입니다.",
+  proxySocks:
+    "<b>SOCKS5 참고:</b> 캡처를 끄면 각 명령줄 도구가 <code>ALL_PROXY</code>를 지원해야 합니다. curl은 지원하지만 일부 도구는 무시할 수 있습니다. SOCKS5에는 캡처 활성화를 권장합니다. MITM 프록시가 직접 연결하므로 도구의 지원 여부와 관계없이 적용됩니다.",
+  constraints:
+    "켜면 각 작업의 <b>작업 제약 조건</b>을 에이전트 시스템 프롬프트에 포함합니다. 작업 개요에서 관리하는 allow/deny 항목으로, 현재 포트만 테스트하거나 무차별 대입을 금지하는 등 탐색 경계를 정합니다.",
+  constraintTargets:
+    "<b>플래너</b>와 <b>워커</b>에 제공할지 각각 설정할 수 있으며 기본적으로 둘 다 켜져 있습니다. 에이전트를 재구성하지 않고 다음 읽기부터 적용합니다. 끄면 해당 에이전트는 제약 조건을 볼 수 없습니다.",
+  compression:
+    "<b>noa 문맥 압축</b>은 모델이 긴 대화 기록을 직접 압축하는 기능입니다(norma v0.4.0). 켜면 <b>플래너, 워커, 메인 에이전트, 대화</b>에서 기본 압축 대신 noa를 사용합니다. 압축 전 원문은 검토할 수 있도록 작업 디렉터리에 보관합니다. 에이전트를 재구성하지 않고 이후 실행에 적용하며, 끄면 즉시 기본 압축으로 돌아갑니다.",
+  webSearch:
+    "웹 검색의 <b>전체 전환 및 소스 설정</b>입니다. 먼저 이 기능을 켠 후 <b>각 에이전트 설정에서 web_search를 활성화</b>하세요. 검색은 제목, 링크, 요약을 반환하며 본문은 WebFetch가 가져옵니다. 웹 검색은 <b>기록 프록시를 사용하지 않으며</b> 트래픽 캡처와 독립적으로 동작합니다.",
+  searchSources:
+    "검색 소스는 API 키가 필요 없는 <b>DuckDuckGo(ddgs)</b>, Brave API 키가 필요한 <b>Brave 무료 요금제</b>, Tavily API 키가 필요한 <b>Tavily</b>, 현재 LLM 프로필을 사용하는 <b>DeepSeek</b> 중에서 선택합니다. 전체 전환을 켜야 에이전트별 웹 검색을 활성화할 수 있습니다.",
+  deepseekRequirements:
+    "이 소스는 <b>현재 활성 LLM 프로필</b>을 재사용합니다. <b>공식 DeepSeek 모델만 지원</b>하며 프로필은 <b>Anthropic 프로토콜을 사용해야 합니다</b>. DeepSeek의 OpenAI 엔드포인트는 서버 측 검색을 지원하지 않습니다. LLM 프로필을 바꾸면 이 소스를 사용할 수 없게 될 수 있습니다.",
+  deepseekBehavior:
+    "다른 소스와 달리 검색을 <b>DeepSeek 서버에서 실행</b>합니다. 검색마다 모델 호출과 토큰 비용이 추가됩니다. 검색 요청은 <b>위의 외부 연결 프록시를 거치지 않으며</b> <b>트래픽 기록에도 포함되지 않습니다</b>. 결과에는 요약 없이 <b>제목과 링크만 포함</b>되므로 본문이 필요하면 WebFetch를 사용하세요.",
+  python:
+    "사용자 지정 <b>script</b> 도구에서 사용할 Python 인터프리터입니다. 시작 시 python3를 우선하여 자동으로 찾습니다. 가상 환경 또는 특정 버전의 절대 경로를 입력하거나, 실행 시 자동으로 찾으려면 비워 두세요.",
+  workers:
+    "작업마다 동시에 실행할 워커 에이전트 수입니다(기본값: 3). 늘리면 병렬 탐색과 비용이 증가합니다. 변경 사항은 <b>이후 시작하는 작업에 적용</b>하며 실행 중인 작업에는 영향을 주지 않습니다.",
+  sendPreference:
+    "이 환경설정은 <b>현재 브라우저에만 저장</b>되며 계정과 동기화되지 않습니다. 브라우저를 바꾸거나 사이트 데이터를 지우면 다시 설정해야 합니다.",
   maxConcurrentTitle: "최대 동시 LLM 요청 수",
-  maxConcurrentDesc: "프로필마다 동시에 진행 중인 LLM 요청 수를 제한합니다(기본값: 0 = 무제한). 각 프로필의 프로바이더는 자체 세마포어를 가지며, 해당 프로필의 모든 에이전트가 공유합니다. 백엔드가 접근당 동시 실행 상한(예: <code>at most 2 concurrent requests per access</code>)을 강제할 때 사용하세요. 초/분당 속도 제한은 요청 속도만 부드럽게 할 뿐 버스트가 겹치는 것은 막지 못합니다. 변경 시 프로바이더를 재구성하며 다음 요청부터 적용됩니다.",
-  updateLauncher: "원클릭 업데이트는 관리 스크립트로 애플리케이션을 재시작합니다. <code>start.sh</code>(Windows: <code>start.bat</code>)로 시작하세요. 실행 파일을 직접 실행하면 종료 후 자동으로 다시 시작되지 않습니다.",
+  maxConcurrentDesc:
+    "프로필마다 동시에 진행 중인 LLM 요청 수를 제한합니다(기본값: 0 = 무제한). 각 프로필의 프로바이더는 자체 세마포어를 가지며, 해당 프로필의 모든 에이전트가 공유합니다. 백엔드가 접근당 동시 실행 상한(예: <code>at most 2 concurrent requests per access</code>)을 강제할 때 사용하세요. 초/분당 속도 제한은 요청 속도만 부드럽게 할 뿐 버스트가 겹치는 것은 막지 못합니다. 변경 시 프로바이더를 재구성하며 다음 요청부터 적용됩니다.",
+  updateLauncher:
+    "원클릭 업데이트는 관리 스크립트로 애플리케이션을 재시작합니다. <code>start.sh</code>(Windows: <code>start.bat</code>)로 시작하세요. 실행 파일을 직접 실행하면 종료 후 자동으로 다시 시작되지 않습니다.",
   pagination: "{from}–{to} / 총 {total}건",
   localOnlyTitle: "로컬 전용 LLM 네트워크(외부 전송 차단)",
-  localOnlyDesc: "기본값은 꺼짐이므로 클라우드 제공자는 그대로 동작합니다. 켜면 모든 <b>LLM HTTP 연결</b>(대화, 모델 목록, 연결 테스트, 예열, 승인 판정)은 <b>루프백</b> 주소와 아래의 신뢰 CIDR에만 연결할 수 있습니다. <b>LAN, Docker 등 사설 주소는 CIDR을 직접 추가해야 합니다.</b> host.docker.internal이나 ollama 같은 이름은 실제로 확인된 주소가 허용될 때만 연결됩니다. 링크 로컬, 멀티캐스트, 지정되지 않은 주소는 목록에 있어도 항상 거부합니다. 연결을 열 때 실제로 확인된 IP를 검사하며 <b>리디렉션과 LLM 프로필 프록시는 거부</b>합니다. <b>Agent 웹 검색(모든 백엔드)과 업데이트 확인·다운로드도 차단</b>하며, 현재 버전 확인과 롤백은 계속 사용할 수 있습니다. 대상 트래픽, 대상 도구, 전역 프록시에는 영향이 없으므로 호스트 전체를 오프라인으로 만들지는 않습니다. Ollama는 여전히 요청을 클라우드 모델로 전달할 수 있으므로 Ollama 서버에도 <code>OLLAMA_NO_CLOUD=1</code>을 설정하세요.",
+  localOnlyDesc:
+    "기본값은 꺼짐이므로 클라우드 제공자는 그대로 동작합니다. 켜면 모든 <b>LLM HTTP 연결</b>(대화, 모델 목록, 연결 테스트, 예열, 승인 판정)은 <b>루프백</b> 주소와 아래의 신뢰 CIDR에만 연결할 수 있습니다. <b>LAN, Docker 등 사설 주소는 CIDR을 직접 추가해야 합니다.</b> host.docker.internal이나 ollama 같은 이름은 실제로 확인된 주소가 허용될 때만 연결됩니다. 링크 로컬, 멀티캐스트, 지정되지 않은 주소는 목록에 있어도 항상 거부합니다. 연결을 열 때 실제로 확인된 IP를 검사하며 <b>리디렉션과 LLM 프로필 프록시는 거부</b>합니다. <b>Agent 웹 검색(모든 백엔드)과 업데이트 확인·다운로드도 차단</b>하며, 현재 버전 확인과 롤백은 계속 사용할 수 있습니다. 대상 트래픽, 대상 도구, 전역 프록시에는 영향이 없으므로 호스트 전체를 오프라인으로 만들지는 않습니다. Ollama는 여전히 요청을 클라우드 모델로 전달할 수 있으므로 Ollama 서버에도 <code>OLLAMA_NO_CLOUD=1</code>을 설정하세요.",
   localOnlyToggle: "로컬 전용 LLM 연결 적용",
-  localOnlyEnv: "서버 환경 변수 SCOPEWEAVER_LOCAL_LLM_ONLY=true는 여기서 끌 수 없습니다. SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS의 CIDR도 함께 적용되지만 여기서 편집할 수는 없습니다.",
+  localOnlyEnv:
+    "서버 환경 변수 SCOPEWEAVER_LOCAL_LLM_ONLY=true는 여기서 끌 수 없습니다. SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS의 CIDR도 함께 적용되지만 여기서 편집할 수는 없습니다.",
   allowlistLabel: "추가 신뢰 CIDR",
-  allowlistHelp: "한 줄에 하나씩 또는 쉼표로 구분하여 입력하세요. 추론 서버만 허용하세요. 예: LAN 또는 Docker 호스트 주소는 192.168.1.20/32, IPv6는 fd00::20/128. ScopeWeaver 서버가 실제로 연결하는 주소(Docker에서는 호스트 게이트웨이나 Ollama 컨테이너 IP)를 사용하세요. 신뢰 범위의 모든 서버를 로컬 LLM 서버로 취급합니다.",
+  allowlistHelp:
+    "한 줄에 하나씩 또는 쉼표로 구분하여 입력하세요. 추론 서버만 허용하세요. 예: LAN 또는 Docker 호스트 주소는 192.168.1.20/32, IPv6는 fd00::20/128. phắc diu 서버가 실제로 연결하는 주소(Docker에서는 호스트 게이트웨이나 Ollama 컨테이너 IP)를 사용하세요. 신뢰 범위의 모든 서버를 로컬 LLM 서버로 취급합니다.",
   localOnlyOn: "로컬 전용 LLM 네트워크를 켰습니다",
   localOnlyOff: "로컬 전용 LLM 네트워크를 껐습니다",
   allowlistSaved: "신뢰 CIDR을 저장했습니다",
-  updateLocalOnly: "로컬 전용 LLM 네트워크가 켜져 있어 업데이트 확인과 다운로드를 사용할 수 없습니다. 연결 문제가 아니라 의도된 동작입니다. 현재 버전 확인과 롤백은 계속 사용할 수 있으며, 업데이트를 확인하려면 로컬 전용 모드를 끄세요.",
+  updateLocalOnly:
+    "로컬 전용 LLM 네트워크가 켜져 있어 업데이트 확인과 다운로드를 사용할 수 없습니다. 연결 문제가 아니라 의도된 동작입니다. 현재 버전 확인과 롤백은 계속 사용할 수 있으며, 업데이트를 확인하려면 로컬 전용 모드를 끄세요.",
   judgeLoadFailed: "저장된 승인 설정을 불러오지 못했습니다. 기본값으로 덮어쓰지 않도록 저장을 막았습니다.",
 };
