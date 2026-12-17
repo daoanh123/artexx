@@ -101,8 +101,9 @@ test("every shipped catalog is complete and preserves placeholders and rich tags
   // + 3 findings export platform-layout labels (app.findingExportLayout*)
   // + 39 0-day hunt page labels (zeroday.*)
   // + 10 task skill set labels (taskSkills.*)
-  // + 38 cloud audit page labels (cloudAudit.*).
-  assert.equal(Object.keys(catalogs.en).length, 3385);
+  // + 38 cloud audit page labels (cloudAudit.*)
+  // + 66 JS recon page labels (jsRecon.*).
+  assert.equal(Object.keys(catalogs.en).length, 3451);
   assert.deepEqual(catalogLocales.sort(), [...LOCALES].sort());
   assert.deepEqual(Object.keys(catalogs).sort(), [...LOCALES].sort());
   for (const locale of LOCALES) checkCatalog(catalogs.en, catalogs[locale], locale);

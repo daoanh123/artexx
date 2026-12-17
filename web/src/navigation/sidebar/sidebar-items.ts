@@ -15,6 +15,7 @@ import {
   MessageSquare,
   Network,
   Plug,
+  Radar,
   Radio,
   ScrollText,
   Settings2,
@@ -119,6 +120,14 @@ export const sidebarItems: NavGroup[] = [
         },
         url: "/function/cloud-audit",
         icon: Cloud,
+      },
+      {
+        id: "js-recon",
+        get title() {
+          return swt("jsRecon.navTitle");
+        },
+        url: "/function/js-recon",
+        icon: Radar,
       },
       {
         id: "traffic",
