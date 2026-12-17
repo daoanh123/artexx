@@ -1312,7 +1312,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1003: "保存修改",
   m1004: "分类管理",
   m1005: "任务分类管理",
-  m1006: "分类用于任务筛选与归档；修改不会影响任务执行，删除后任务会移入未分类。",
+  m1006: "分类用于任务筛选与归档；分类技能集会复制到新任务，改名或移动不会影响任务执行，删除后任务会移入未分类。",
   m1007: "新建分类",
   m1008: "分类名称",
   m1009: "例如：外网评估",
@@ -1338,7 +1338,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1029: "填写测试对象与目标，高级参数可按需展开。",
   m1030: "名称（可选）",
   m1031: "给任务起个便于识别的名字，例如：Acme 官网渗透",
-  m1032: "可选，单个分类；用于任务列表筛选和归档，不影响 Agent 执行。",
+  m1032: "可选，单个分类；用于任务列表筛选和归档。若分类设置了技能集，下方的任务技能会按该技能集自动填写。",
   m1033: "测试对象与背景，例如：测试 example.com 这个站点",
   m1034: "已上传 {p0} 个文件，绝对路径已追加到描述末尾（可编辑）",
   m1035: "可多选；上传后把文件的绝对路径追加到描述，供 worker 用 Read/Bash 打开",
@@ -3513,4 +3513,19 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   fileRequired: "请选择要上传的文件",
   repoRequired: "请输入 GitHub 仓库",
   noFindingsHint: "报告列出此任务的发现；在智能体用本地 PoC 确认漏洞之前为空。",
+};
+
+import type { en as taskSkillsSource } from "./taskSkills.ts";
+export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
+  label: "技能",
+  presetLabel: "分类技能集",
+  presetHelp: "此分类下的新任务以这些技能开始。Worker 在自身技能之外还会获得这些技能。已创建的任务保留各自的技能集。",
+  taskHelp:
+    "按分类的技能集自动填写，可修改。此任务的 Worker 在自身技能之外还会获得这些技能。留空则只使用 Agent 默认技能。",
+  search: "搜索技能",
+  empty: "没有匹配的技能",
+  selected: "已选 {count} 个",
+  selectMatching: "选择匹配项（{count}）",
+  clear: "清空",
+  appliedFromCategory: "已应用分类 {name} 的 {count} 个技能",
 };

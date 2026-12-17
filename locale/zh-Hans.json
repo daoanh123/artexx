@@ -1977,5 +1977,7 @@
   "seed Claude credentials rule: %w": "初始化 Claude 凭据规则失败：%w",
   "[Built-in] Claude Code sign-in files": "[内置] Claude Code 登录文件",
   "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "已阻止读取 Claude Code 登录文件或令牌，防止目标窃取 Claude 订阅",
-  "Too many failed sign-in attempts; try again later": "登录失败次数过多，请稍后再试"
+  "Too many failed sign-in attempts; try again later": "登录失败次数过多，请稍后再试",
+  "invalid task skill set": "任务技能集无效",
+  "Invalid skill set: use skill folder names, at most 1000": "技能集无效：请使用技能文件夹名称，最多 1000 个"
 }

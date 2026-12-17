@@ -1463,7 +1463,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1004: "Gestión de categorías",
   m1005: "Gestión de categorías de tareas",
   m1006:
-    "Las categorías organizan el filtrado y archivo de tareas. Los cambios no afectan a la ejecución. Al eliminar una categoría, sus tareas pasan a Sin categoría.",
+    "Las categorías organizan el filtrado y archivo de tareas. El conjunto de habilidades de la categoría se copia a las tareas nuevas; renombrar o reagrupar no afecta a la ejecución. Al eliminar una categoría, sus tareas pasan a Sin categoría.",
   m1007: "Nueva categoría",
   m1008: "Nombre de categoría",
   m1009: "Por ejemplo: evaluación externa",
@@ -1489,7 +1489,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1029: "Introduce el objetivo y los fines de la prueba. Amplía los ajustes avanzados según necesites.",
   m1030: "Nombre (opcional)",
   m1031: "Da a la tarea un nombre reconocible, p. ej., Evaluación del sitio de Acme",
-  m1032: "Una categoría opcional para filtrar y archivar; no afecta a la ejecución del agente.",
+  m1032:
+    "Una categoría opcional para filtrar y archivar. Si la categoría tiene un conjunto de habilidades, las habilidades de la tarea de abajo se rellenan con él.",
   m1033: "Objetivo y contexto de prueba, p. ej., probar el sitio example.com",
   m1034: "Se subieron {p0} archivos. Rutas absolutas añadidas a la descripción (editable)",
   m1035:
@@ -3709,4 +3710,20 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   repoRequired: "Introduzca un repositorio de GitHub",
   noFindingsHint:
     "El informe recoge los hallazgos de esta tarea; está vacío hasta que los agentes confirman un fallo con una PoC local.",
+};
+
+import type { en as taskSkillsSource } from "./taskSkills.ts";
+export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
+  label: "Habilidades",
+  presetLabel: "Conjunto de habilidades de la categoría",
+  presetHelp:
+    "Las tareas nuevas de esta categoría empiezan con estas habilidades. Los workers las reciben además de las suyas. Las tareas ya creadas conservan su propio conjunto.",
+  taskHelp:
+    "Se rellena con el conjunto de habilidades de la categoría; puede cambiarlo. Los workers de esta tarea reciben estas habilidades además de las suyas. Déjelo vacío para usar solo las habilidades predeterminadas del agente.",
+  search: "Buscar habilidades",
+  empty: "Ninguna habilidad coincide",
+  selected: "{count} seleccionadas",
+  selectMatching: "Seleccionar coincidencias ({count})",
+  clear: "Borrar",
+  appliedFromCategory: "Se aplicaron {count} habilidades de la categoría {name}",
 };

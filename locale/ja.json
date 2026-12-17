@@ -2039,5 +2039,7 @@
   "seed Claude credentials rule: %w": "Claude 認証情報ルールの初期化に失敗: %w",
   "[Built-in] Claude Code sign-in files": "[組み込み] Claude Code のサインインファイル",
   "Reading Claude Code sign-in files or tokens is blocked so a target cannot steal the Claude subscription": "ターゲットに Claude サブスクリプションを盗まれないよう、Claude Code のサインインファイルやトークンの読み取りをブロックします",
-  "Too many failed sign-in attempts; try again later": "サインインの失敗が多すぎます。しばらくしてから再試行してください"
+  "Too many failed sign-in attempts; try again later": "サインインの失敗が多すぎます。しばらくしてから再試行してください",
+  "invalid task skill set": "タスクのスキルセットが無効です",
+  "Invalid skill set: use skill folder names, at most 1000": "スキルセットが無効です: スキルのフォルダー名を使用し、最大 1000 個までにしてください"
 }

@@ -1338,7 +1338,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1004: "分類の管理",
   m1005: "タスクの分類管理",
   m1006:
-    "分類はタスクの絞り込みやアーカイブの整理に使います。変更は実行に影響しません。分類を削除すると、そのタスクは未分類に移動します。",
+    "分類はタスクの絞り込みやアーカイブの整理に使います。分類のスキルセットは新しいタスクにコピーされます。名前の変更や移動は実行に影響しません。分類を削除すると、そのタスクは未分類に移動します。",
   m1007: "新しい分類",
   m1008: "分類名",
   m1009: "例: 外部評価",
@@ -1364,7 +1364,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1029: "テスト対象と目標を入力してください。必要に応じて詳細設定を展開できます。",
   m1030: "名前（任意）",
   m1031: "わかりやすいタスク名を入力。例: Acme のウェブサイト評価",
-  m1032: "絞り込みやアーカイブ用に、分類を任意で 1 つ指定します。エージェントの実行には影響しません。",
+  m1032:
+    "絞り込みやアーカイブ用に、分類を任意で 1 つ指定します。分類にスキルセットがある場合、下のタスクのスキルがそのセットで埋められます。",
   m1033: "テスト対象と背景。例: example.com のサイトをテスト",
   m1034: "{p0} 件のファイルをアップロードしました。絶対パスを説明に追記しました（編集可能）",
   m1035: "複数のファイルを選択できます。ワーカーが Read/Bash で開けるよう、絶対パスを説明に追記します",
@@ -3625,4 +3626,20 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   repoRequired: "GitHub リポジトリを入力してください",
   noFindingsHint:
     "レポートにはこのタスクの検出結果が入ります。エージェントがローカル PoC でバグを確認するまでは空です。",
+};
+
+import type { en as taskSkillsSource } from "./taskSkills.ts";
+export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
+  label: "スキル",
+  presetLabel: "分類のスキルセット",
+  presetHelp:
+    "この分類の新しいタスクは、これらのスキルで開始します。ワーカーは自身のスキルに加えてこれらを受け取ります。作成済みのタスクは自身のセットを保持します。",
+  taskHelp:
+    "分類のスキルセットで埋められ、変更できます。このタスクのワーカーは自身のスキルに加えてこれらを受け取ります。空にするとエージェントの既定のスキルのみを使います。",
+  search: "スキルを検索",
+  empty: "一致するスキルがありません",
+  selected: "{count} 件選択",
+  selectMatching: "一致を選択 ({count})",
+  clear: "クリア",
+  appliedFromCategory: "分類 {name} のスキル {count} 件を適用しました",
 };

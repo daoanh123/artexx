@@ -16,6 +16,8 @@ const maxTaskCategoryRequestBytes = 16 << 10
 
 type taskCategoryRequest struct {
 	Name *string `json:"name"`
+	// Skills, when present, replaces the category's skill preset. Omitted keeps it.
+	Skills *[]string `json:"skills"`
 }
 
 func decodeTaskCategoryRequest(w http.ResponseWriter, r *http.Request) (*taskCategoryRequest, bool) {
@@ -38,12 +40,32 @@ func decodeTaskCategoryRequest(w http.ResponseWriter, r *http.Request) (*taskCat
 		writeErr(w, http.StatusBadRequest, "Category name must be at most 80 characters")
 		return nil, false
 	}
+	if request.Skills != nil {
+		if _, err := db.NormalizeTaskSkillNames(*request.Skills); err != nil {
+			writeErr(w, http.StatusBadRequest, "Invalid skill set: use skill folder names, at most 1000")
+			return nil, false
+		}
+	}
 	return &request, true
+}
+
+// applyTaskCategorySkills stores request.Skills (when sent) and refreshes the
+// category's Skills field for the response.
+func (s *Server) applyTaskCategorySkills(category *db.TaskCategory, request *taskCategoryRequest) error {
+	if request.Skills == nil || category == nil {
+		return nil
+	}
+	skills, err := s.m.pg.SetTaskCategorySkills(category.ID, *request.Skills)
+	if err != nil {
+		return err
+	}
+	category.Skills = skills
+	return nil
 }
 
 func writeTaskCategoryError(w http.ResponseWriter, err error) {
 	switch {
-	case errors.Is(err, db.ErrTaskCategoryInvalid):
+	case errors.Is(err, db.ErrTaskCategoryInvalid), errors.Is(err, db.ErrTaskSkillsInvalid):
 		writeError(w, http.StatusBadRequest, err)
 	case errors.Is(err, db.ErrTaskCategoryNameConflict):
 		writeErr(w, http.StatusConflict, "Category name already exists")
@@ -81,6 +103,10 @@ func (s *Server) pgCreateTaskCategory(w http.ResponseWriter, r *http.Request) {
 		writeTaskCategoryError(w, err)
 		return
 	}
+	if err := s.applyTaskCategorySkills(category, request); err != nil {
+		writeTaskCategoryError(w, err)
+		return
+	}
 	writeJSON(w, http.StatusCreated, category)
 }
 
@@ -96,6 +122,10 @@ func (s *Server) pgRenameTaskCategory(w http.ResponseWriter, r *http.Request) {
 	}
 	category, err := s.m.RenameTaskCategory(id, *request.Name)
 	if err != nil {
+		writeTaskCategoryError(w, err)
+		return
+	}
+	if err := s.applyTaskCategorySkills(category, request); err != nil {
 		writeTaskCategoryError(w, err)
 		return
 	}
