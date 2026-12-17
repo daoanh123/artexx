@@ -153,3 +153,5 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 
 ### Apache-2.0 (kali-pentest, Anthropic-Cybersecurity-Skills)
 http://www.apache.org/licenses/LICENSE-2.0
+
+- **cloudflare/security-audit-skill** (MIT, commit 0f8d276, added 2026-12-17): `security-audit`. Copied as-is from `skills/security-audit` (scripts need Node 18+ and git; `$SKILL_DIR` in the docs means the skill's base directory). `bench/` and `containers/` were not imported.
