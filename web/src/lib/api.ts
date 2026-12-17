@@ -56,6 +56,9 @@ import type {
   InterceptDetail,
   InterceptPending,
   InterceptRule,
+  JsRecon,
+  JsReconHunt,
+  JsReconReport,
   JudgeConfig,
   JudgeUsage,
   LLMModelDetail,
@@ -640,6 +643,24 @@ export const api = {
     content?: string;
     files?: { name: string; content: string }[];
   }) => post<CloudAuditResult>("/cloudaudit/analyze", input),
+  // ---- JS recon ----
+  jsRecons: () => get<{ recons: JsRecon[] | null }>("/jsrecon").then((r) => arr(r.recons)),
+  jsRecon: (id: string) => get<{ recon: JsRecon; report: JsReconReport | null }>(`/jsrecon/${encodeURIComponent(id)}`),
+  startJsRecon: (input: {
+    url: string;
+    mode: "auto" | "manual";
+    max_scripts?: number;
+    platform?: string;
+    cookie?: string;
+    notes?: string;
+  }) => post<JsRecon>("/jsrecon", input),
+  jsReconHunts: (
+    id: string,
+    items: { package?: string; name: string; repo_url: string; ref?: string; version?: string }[],
+    platform?: string,
+  ) => post<{ hunts: JsReconHunt[]; recon: JsRecon }>(`/jsrecon/${encodeURIComponent(id)}/hunts`, { items, platform }),
+  jsReconAnalyze: (id: string) =>
+    post<{ task_id: string; recon: JsRecon }>(`/jsrecon/${encodeURIComponent(id)}/analyze`),
   // ---- 0-day hunt ----
   zeroDayHunts: () =>
     get<{ hunts: ZeroDayHunt[] | null; platforms: string[] }>("/zeroday/hunts").then((r) => arr(r.hunts)),

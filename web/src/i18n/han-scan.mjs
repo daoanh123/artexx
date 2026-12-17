@@ -71,6 +71,7 @@ export function scanText(text, file = path.join(SRC_ROOT, "ordinary.tsx")) {
             "zeroday",
             "taskSkills",
             "cloudAudit",
+            "jsRecon",
           ].includes(declaration.name.getText(sf))
         )
           return;

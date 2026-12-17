@@ -1815,3 +1815,63 @@ export interface CloudAuditResult {
   warnings?: string[];
   dot?: string;
 }
+
+export interface JsReconLibrary {
+  name: string;
+  package?: string;
+  version?: string;
+  sources: string[];
+  repo_url?: string;
+  ref?: string;
+  resolved: boolean;
+}
+
+export interface JsReconHunt {
+  package: string;
+  name: string;
+  repo_url: string;
+  ref?: string;
+  hunt_id?: string;
+  error?: string;
+  auto: boolean;
+}
+
+export interface JsRecon {
+  id: string;
+  target: string;
+  mode: "auto" | "manual";
+  platform: string;
+  notes?: string;
+  max_scripts: number;
+  status: "running" | "done" | "failed";
+  error?: string;
+  dir: string;
+  files: number;
+  endpoints: number;
+  secrets: number;
+  libraries: JsReconLibrary[] | null;
+  hunts: JsReconHunt[] | null;
+  analysis_task_id?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface JsReconReport {
+  target: string;
+  final_url: string;
+  files: {
+    url: string;
+    saved?: string;
+    size: number;
+    status: number;
+    third_party: boolean;
+    source_map?: string;
+    map_sources?: number;
+    error?: string;
+  }[];
+  endpoints: { value: string; api: boolean; count: number }[];
+  domains: string[];
+  secrets: { kind: string; masked: string; file: string }[];
+  libraries: JsReconLibrary[];
+  errors?: string[];
+}
