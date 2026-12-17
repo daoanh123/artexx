@@ -2,8 +2,6 @@ package server
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -191,16 +189,7 @@ func (s *Server) jsReconCreate(w http.ResponseWriter, r *http.Request) {
 	if req.MaxScripts <= 0 || req.MaxScripts > 300 {
 		req.MaxScripts = 80
 	}
-	now := time.Now().UTC()
-	var b [3]byte
-	_, _ = rand.Read(b[:])
-	rec := &jsReconRecord{
-		ID: "js-" + now.Format("20060102-150405") + "-" + hex.EncodeToString(b[:]), Target: u.String(),
-		Mode: mode, Platform: platform, Notes: truncateRunes(strings.TrimSpace(req.Notes), 4000),
-		MaxScripts: req.MaxScripts, Status: reconRunning, CreatedAt: now, Language: locale.FromRequest(r),
-		Libraries: []jsrecon.Library{}, Hunts: []jsReconHunt{},
-	}
-	rec.Dir = jsReconDirName + "/" + rec.ID
+	rec := newJSReconRecord(u.String(), mode, platform, req.Notes, req.MaxScripts, locale.FromRequest(r))
 	if err := s.saveJSRecon(rec); err != nil {
 		writeError(w, 500, err)
 		return

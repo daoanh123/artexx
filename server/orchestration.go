@@ -43,6 +43,7 @@ func jsonResult(v any) (actool.Result, error) {
 func (s *Server) hostTools(ctx context.Context) ([]actool.CoreTool, map[string][]string) {
 	tools := append(s.m.HostTools(locale.FromContext(ctx)), s.orchestrationTools(locale.FromContext(ctx))...)
 	tools = append(tools, s.findingRetestTools(locale.FromContext(ctx))...)
+	tools = append(tools, s.reconTools(locale.FromContext(ctx))...) // JS recon + framework → 0-day for pentest agents.
 	tools = append(tools, s.platformTools(locale.FromContext(ctx))...) // Platform tools for Auto to create/edit skills, tools, and MCP servers.
 	custom, err := s.customToolsForLanguage(locale.FromContext(ctx))
 	if err != nil {
@@ -489,6 +490,12 @@ func (s *Server) seedOrchestrationTools() {
 	for _, t := range s.platformTools(locale.En) {
 		schema, _ := json.Marshal(t.InputSchema())
 		_ = s.m.PG().SeedTool(t.Name(), t.Description(), schema, autoAgents)
+	}
+	// JS recon tools are new keys, so first insert binds them on existing databases too.
+	pentestAgents, _ := json.Marshal([]string{"worker", "auto"})
+	for _, t := range s.reconTools(locale.En) {
+		schema, _ := json.Marshal(t.InputSchema())
+		_ = s.m.PG().SeedTool(t.Name(), t.Description(), schema, pentestAgents)
 	}
 	s.refreshBuiltinToolSchemas()
 	s.seedAutoDefaultBindings()
