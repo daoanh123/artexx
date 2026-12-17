@@ -61,9 +61,17 @@ export function scanText(text, file = path.join(SRC_ROOT, "ordinary.tsx")) {
           property.initializer === node &&
           declaration &&
           ts.isVariableDeclaration(declaration) &&
-          ["app", "common", "english", "interfaceMessages", "providers", "settings", "zeroday", "taskSkills"].includes(
-            declaration.name.getText(sf),
-          )
+          [
+            "app",
+            "common",
+            "english",
+            "interfaceMessages",
+            "providers",
+            "settings",
+            "zeroday",
+            "taskSkills",
+            "cloudAudit",
+          ].includes(declaration.name.getText(sf))
         )
           return;
         const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));

@@ -3643,3 +3643,50 @@ export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
   clear: "クリア",
   appliedFromCategory: "分類 {name} のスキル {count} 件を適用しました",
 };
+
+import type { en as cloudAuditSource } from "./cloudAudit.ts";
+export const cloudAudit: Record<keyof typeof cloudAuditSource, string> = {
+  navTitle: "クラウド監査",
+  title: "クラウド監査",
+  subtitle:
+    "読み取り専用のクラウドセキュリティ点検：IAM 権限昇格パス、Kubernetes RBAC、Terraform の設定ミス、公開ストレージバケット。重大度はモデルではなく固定ルールで決まります。",
+  tabIam: "IAM / RAM / CAM",
+  tabK8s: "Kubernetes RBAC",
+  tabTerraform: "Terraform",
+  tabStorage: "ストレージバケット",
+  helpIam:
+    'ポリシードキュメント、aws iam get-account-authorization-details の出力、または Aliyun RAM / Tencent CAM 用の {"entities": [{"name", "type", "policies": [...]}]} を貼り付けてください。',
+  helpK8s:
+    "kubectl get roles,clusterroles,rolebindings,clusterrolebindings -A -o json の出力を貼り付けてください（YAML も可）。",
+  helpTerraform:
+    "Terraform コードを貼り付けるか .tf ファイルを選択してください。何も適用せず、ファイルを読むだけです。",
+  helpStorage:
+    "1 行に 1 対象：s3://bucket、oss://bucket@cn-hangzhou、cos://bucket-appid@ap-guangzhou、obs://bucket@cn-north-4、gs://bucket、azure://account/container またはバケット URL。対象ごとに匿名 GET を 1 回送ります。",
+  provider: "プロバイダー",
+  providerAuto: "自動検出",
+  input: "入力",
+  files: "Terraform ファイル",
+  loadSample: "サンプルを読み込む",
+  analyze: "分析",
+  analyzing: "分析中…",
+  inputRequired: "先に分析する内容を貼り付けてください",
+  results: "結果",
+  noFindings: "問題は見つかりませんでした。",
+  colSeverity: "重大度",
+  colResource: "リソース",
+  colIssue: "問題",
+  colRule: "ルール",
+  paths: "権限昇格パス",
+  noPaths: "管理者または昇格した権限へのパスはありません。",
+  warnings: "警告",
+  exportJson: "JSON をエクスポート",
+  exportMarkdown: "Markdown をエクスポート",
+  exportDot: "グラフをエクスポート（DOT）",
+  sevCritical: "致命的",
+  sevHigh: "高",
+  sevMedium: "中",
+  sevLow: "低",
+  sevInfo: "情報",
+  detectedProvider: "プロバイダー：{provider}",
+  authorizedOnly: "テストの許可があるアカウントとバケットだけを監査してください。",
+};

@@ -22,6 +22,8 @@ import type {
   BatchCategoryItem,
   BatchControlItem,
   ChatAttachment,
+  CloudAuditKind,
+  CloudAuditResult,
   CommandRecord,
   Company,
   CompanyScopeMutation,
@@ -631,6 +633,13 @@ export const api = {
     a.remove();
     URL.revokeObjectURL(url);
   },
+  // ---- cloud audit ----
+  cloudAudit: (input: {
+    kind: CloudAuditKind;
+    provider?: string;
+    content?: string;
+    files?: { name: string; content: string }[];
+  }) => post<CloudAuditResult>("/cloudaudit/analyze", input),
   // ---- 0-day hunt ----
   zeroDayHunts: () =>
     get<{ hunts: ZeroDayHunt[] | null; platforms: string[] }>("/zeroday/hunts").then((r) => arr(r.hunts)),

@@ -3727,3 +3727,49 @@ export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
   clear: "Borrar",
   appliedFromCategory: "Se aplicaron {count} habilidades de la categoría {name}",
 };
+
+import type { en as cloudAuditSource } from "./cloudAudit.ts";
+export const cloudAudit: Record<keyof typeof cloudAuditSource, string> = {
+  navTitle: "Auditoría cloud",
+  title: "Auditoría cloud",
+  subtitle:
+    "Comprobaciones de seguridad cloud de solo lectura: rutas de escalada de privilegios IAM, RBAC de Kubernetes, configuraciones erróneas de Terraform y buckets públicos. La severidad viene de reglas fijas, no de un modelo.",
+  tabIam: "IAM / RAM / CAM",
+  tabK8s: "RBAC de Kubernetes",
+  tabTerraform: "Terraform",
+  tabStorage: "Buckets de almacenamiento",
+  helpIam:
+    'Pegue un documento de política, la salida de aws iam get-account-authorization-details o {"entities": [{"name", "type", "policies": [...]}]} para Aliyun RAM / Tencent CAM.',
+  helpK8s:
+    "Pegue la salida de kubectl get roles,clusterroles,rolebindings,clusterrolebindings -A -o json (también admite YAML).",
+  helpTerraform: "Pegue código Terraform o elija archivos .tf. No se aplica nada; solo se leen los archivos.",
+  helpStorage:
+    "Un objetivo por línea: s3://bucket, oss://bucket@cn-hangzhou, cos://bucket-appid@ap-guangzhou, obs://bucket@cn-north-4, gs://bucket, azure://account/container o la URL de un bucket. Cada objetivo recibe un único GET anónimo.",
+  provider: "Proveedor",
+  providerAuto: "Detectar automáticamente",
+  input: "Entrada",
+  files: "Archivos Terraform",
+  loadSample: "Cargar ejemplo",
+  analyze: "Analizar",
+  analyzing: "Analizando…",
+  inputRequired: "Pegue primero algo para analizar",
+  results: "Resultados",
+  noFindings: "No se encontraron problemas.",
+  colSeverity: "Severidad",
+  colResource: "Recurso",
+  colIssue: "Problema",
+  colRule: "Regla",
+  paths: "Rutas de escalada de privilegios",
+  noPaths: "No hay ninguna ruta hacia privilegios de administrador o elevados.",
+  warnings: "Advertencias",
+  exportJson: "Exportar JSON",
+  exportMarkdown: "Exportar Markdown",
+  exportDot: "Exportar grafo (DOT)",
+  sevCritical: "Crítica",
+  sevHigh: "Alta",
+  sevMedium: "Media",
+  sevLow: "Baja",
+  sevInfo: "Información",
+  detectedProvider: "Proveedor: {provider}",
+  authorizedOnly: "Audite solo cuentas y buckets que tenga autorización para probar.",
+};

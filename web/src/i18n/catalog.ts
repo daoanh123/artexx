@@ -5,6 +5,7 @@
 
 import { LOCALES, type Locale } from "./config.ts";
 import * as app from "./messages/app.ts";
+import * as cloudAudit from "./messages/cloudAudit.ts";
 import * as common from "./messages/common.ts";
 import * as english from "./messages/english.ts";
 import * as es from "./messages/es.ts";
@@ -26,6 +27,7 @@ const namespaces = {
   common,
   zeroday,
   taskSkills,
+  cloudAudit,
 };
 
 type Namespaces = typeof namespaces;
