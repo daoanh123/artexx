@@ -255,6 +255,7 @@ func newServer(ctx context.Context, m *Manager, skillDir string, dataDir string,
 			log.Printf("[retester] seed: %v", err)
 		}
 		s.backgroundWG.Go(func() { s.evidenceStore().RunGC(s.ctx) })
+		s.backgroundWG.Go(s.runFindingAutoValidation) // Independent validation of new findings (finder ≠ validator).
 		s.seedPythonInterpreter() // Detect and store the Python interpreter for custom scripts at startup, only when empty.
 		// Finding notification delivery runs independently beside Scheduler: its three-second responsiveness
 		// differs from trigger scheduling, and a stuck delivery must not block agent triggers.
@@ -776,6 +777,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/zeroday/hunts", s.zeroDayCreate)
 	mux.HandleFunc("GET /api/zeroday/hunts/{id}", s.zeroDayGet)
 	mux.HandleFunc("POST /api/cloudaudit/analyze", s.cloudAuditAnalyze)
+	mux.HandleFunc("GET /api/findings/auto-validate", s.getFindingAutoValidate)
+	mux.HandleFunc("PUT /api/findings/auto-validate", s.putFindingAutoValidate)
 	mux.HandleFunc("GET /api/jsrecon", s.jsReconList)
 	mux.HandleFunc("POST /api/jsrecon", s.jsReconCreate)
 	mux.HandleFunc("GET /api/jsrecon/{id}", s.jsReconGet)

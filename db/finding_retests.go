@@ -30,9 +30,16 @@ type FindingRetest struct {
 	CreatedAt      time.Time       `json:"created_at"`
 	StartedAt      *time.Time      `json:"started_at"`
 	FinishedAt     *time.Time      `json:"finished_at"`
+	Kind           string          `json:"kind"` // manual | validation
 }
 
-const retestCols = `id, finding_id, conversation_id, status, verdict, notes, summary, evidence, error, created_at, started_at, finished_at`
+// Retest kinds.
+const (
+	RetestManual     = "manual"
+	RetestValidation = "validation"
+)
+
+const retestCols = `id, finding_id, conversation_id, status, verdict, notes, summary, evidence, error, created_at, started_at, finished_at, kind`
 
 // ActiveFindingRetest is the small status payload polled by the findings list.
 // Finding IDs use the same string representation as the findings API.
@@ -64,7 +71,7 @@ func (d *DB) ListActiveFindingRetests(ctx context.Context) ([]ActiveFindingRetes
 func scanRetest(row interface{ Scan(...any) error }) (*FindingRetest, error) {
 	r := &FindingRetest{}
 	err := row.Scan(&r.ID, &r.FindingID, &r.ConversationID, &r.Status, &r.Verdict, &r.Notes,
-		&r.Summary, &r.Evidence, &r.Error, &r.CreatedAt, &r.StartedAt, &r.FinishedAt)
+		&r.Summary, &r.Evidence, &r.Error, &r.CreatedAt, &r.StartedAt, &r.FinishedAt, &r.Kind)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -75,6 +82,14 @@ func scanRetest(row interface{ Scan(...any) error }) (*FindingRetest, error) {
 // and persists the first message. A finding row lock deduplicates simultaneous
 // clicks across clients; an existing active run is returned without dispatching.
 func (d *DB) CreateFindingRetest(ctx context.Context, findingID int64, notes string) (*FindingRetest, *Conversation, bool, error) {
+	return d.CreateFindingRetestKind(ctx, findingID, notes, RetestManual)
+}
+
+// CreateFindingRetestKind is CreateFindingRetest with an explicit kind.
+func (d *DB) CreateFindingRetestKind(ctx context.Context, findingID int64, notes, kind string) (*FindingRetest, *Conversation, bool, error) {
+	if kind != RetestValidation {
+		kind = RetestManual
+	}
 	tx, err := d.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, nil, false, err
@@ -106,8 +121,8 @@ func (d *DB) CreateFindingRetest(ctx context.Context, findingID int64, notes str
 	if err != nil {
 		return nil, nil, false, err
 	}
-	r, err = scanRetest(tx.QueryRowContext(ctx, `INSERT INTO finding_retests(finding_id,conversation_id,notes,snapshot) VALUES ($1,$2,$3,$4) RETURNING `+retestCols,
-		findingID, c.ID, strings.TrimSpace(notes), snapshot))
+	r, err = scanRetest(tx.QueryRowContext(ctx, `INSERT INTO finding_retests(finding_id,conversation_id,notes,snapshot,kind) VALUES ($1,$2,$3,$4,$5) RETURNING `+retestCols,
+		findingID, c.ID, strings.TrimSpace(notes), snapshot, kind))
 	if err != nil {
 		return nil, nil, false, err
 	}
@@ -230,16 +245,32 @@ func (d *DB) FinishFindingRetest(id int64, status, reason string) error {
 	if err != nil {
 		return err
 	}
-	var finalStatus, verdict string
+	var finalStatus, verdict, kind string
 	err = tx.QueryRow(`UPDATE finding_retests SET
 	status=CASE WHEN $2='completed' AND verdict='' THEN 'failed' ELSE $2 END,
 	error=CASE WHEN $2='completed' AND verdict='' THEN $4 ELSE $3 END,
-	finished_at=now() WHERE id=$1 AND status IN ('pending','running') RETURNING status,verdict`, id, status, reason, locale.Text(locale.ServerDefault(), "The agent did not save a retest conclusion; review the conversation and retest")).Scan(&finalStatus, &verdict)
+	finished_at=now() WHERE id=$1 AND status IN ('pending','running') RETURNING status,verdict,kind`, id, status, reason, locale.Text(locale.ServerDefault(), "The agent did not save a retest conclusion; review the conversation and retest")).Scan(&finalStatus, &verdict, &kind)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil // A replay must not overwrite a later manual triage decision.
 	}
 	if err != nil {
 		return err
+	}
+	if kind == RetestValidation {
+		// An automatic validation only promotes a still-pending finding it
+		// reproduced; anything else is left for a human, never auto-closed.
+		if finalStatus == "completed" && verdict == "reproduced" {
+			var cur string
+			if err := tx.QueryRow(`SELECT status FROM findings WHERE id=$1`, findingID).Scan(&cur); err != nil {
+				return err
+			}
+			if cur == FindingPending {
+				if _, _, _, _, err := SetFindingStatusTx(context.Background(), tx, findingID, FindingConfirmed); err != nil {
+					return err
+				}
+			}
+		}
+		return tx.Commit()
 	}
 	if finalStatus == "completed" && verdict == "fixed" {
 		// Use the notifying variant, sharing semantics with manual status edits in the details page.
@@ -269,4 +300,33 @@ func (d *DB) RecoverFindingRetests() error {
  AND NOT EXISTS (SELECT 1 FROM chat_control_runs r WHERE r.input_id=i.id)
  ))`, locale.Text(locale.ServerDefault(), "Service restarted; retest interrupted. Start a new retest"))
 	return err
+}
+
+// FindingsAwaitingValidation returns findings created at or after since that
+// never had an automatic validation, oldest first.
+func (d *DB) FindingsAwaitingValidation(ctx context.Context, since time.Time, limit int) ([]int64, error) {
+	rows, err := d.QueryContext(ctx, `SELECT f.id FROM findings f
+	WHERE f.created_at >= $1 AND f.status = 'pending'
+	  AND NOT EXISTS (SELECT 1 FROM finding_retests r WHERE r.finding_id=f.id AND (r.kind='validation' OR r.status IN ('pending','running')))
+	ORDER BY f.id LIMIT $2`, since, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
+// ActiveValidationCount counts automatic validations still running.
+func (d *DB) ActiveValidationCount(ctx context.Context) (int, error) {
+	var n int
+	err := d.QueryRowContext(ctx, `SELECT count(*) FROM finding_retests WHERE kind='validation' AND status IN ('pending','running')`).Scan(&n)
+	return n, err
 }

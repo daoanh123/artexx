@@ -12,11 +12,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/intercept"
 	"github.com/cskwork/scopeweaver/locale"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 func (s *Server) listActiveFindingRetests(w http.ResponseWriter, r *http.Request) {
@@ -89,59 +89,63 @@ func (s *Server) startFindingRetest(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 404, locale.Text(responseLanguage(w), "finding not found"))
 		return
 	}
-	a, err := pg.GetAgentByKey(db.FindingRetestAgentKey)
+	retest, created, status, err := s.launchFindingRetest(r.Context(), id, req.Notes, db.RetestManual, locale.FromRequest(r))
 	if err != nil {
-		writeError(w, 500, err)
+		writeError(w, status, err)
 		return
-	}
-	if a == nil || !a.Enabled {
-		writeErr(w, 409, locale.Text(responseLanguage(w), "The finding retest agent is missing or disabled; configure retester in agent management"))
-		return
-	}
-	for _, key := range []string{"get_finding_retest_context", "record_finding_retest_result"} {
-		t, err := pg.GetTool(key)
-		if err != nil {
-			writeError(w, 500, err)
-			return
-		}
-		if t == nil || !t.Enabled || !slices.Contains(t.Agents, a.Key) {
-			writeErr(w, 409, locale.Text(responseLanguage(w), "Enable and bind this tool for the retest agent: %s", key))
-			return
-		}
-	}
-	if s.resolveChatAgent(&db.Conversation{AgentKey: a.Key}) == nil {
-		writeErr(w, 503, s.chatUnavailableReason(locale.FromRequest(r)))
-		return
-	}
-	if s.ctx.Err() != nil {
-		writeErr(w, 503, locale.Text(responseLanguage(w), "Service is stopping"))
-		return
-	}
-	retest, conv, created, err := pg.CreateFindingRetest(r.Context(), id, req.Notes)
-	if errors.Is(err, sql.ErrNoRows) {
-		writeErr(w, 404, locale.Text(responseLanguage(w), "finding not found"))
-		return
-	}
-	if err != nil {
-		writeError(w, 500, err)
-		return
-	}
-	if created {
-		busyKey := s.convBusyKey(conv.ID)
-		s.chatMu.Lock()
-		s.chatBusy[busyKey] = true
-		s.chatMu.Unlock()
-		if err := s.runConversationWithContext(r.Context(), conv, retest.InitialMessageForLanguage(locale.FromRequest(r)), busyKey); err != nil {
-			_ = pg.FailPendingRetestForConversation(conv.ID, locale.ErrorMessage(locale.FromRequest(r), err))
-			writeError(w, 500, err)
-			return
-		}
 	}
 	code := http.StatusOK
 	if created {
 		code = http.StatusAccepted
 	}
 	writeJSON(w, code, map[string]any{"retest": retest, "created": created})
+}
+
+// launchFindingRetest checks the retest agent and its tools, creates the
+// retest (manual, or an automatic independent validation) and starts its
+// conversation. The HTTP status to report accompanies any error.
+func (s *Server) launchFindingRetest(ctx context.Context, id int64, notes, kind string, lang locale.Lang) (*db.FindingRetest, bool, int, error) {
+	pg := s.m.pg
+	a, err := pg.GetAgentByKey(db.FindingRetestAgentKey)
+	if err != nil {
+		return nil, false, 500, err
+	}
+	if a == nil || !a.Enabled {
+		return nil, false, 409, locale.NewError("The finding retest agent is missing or disabled; configure retester in agent management")
+	}
+	for _, key := range []string{"get_finding_retest_context", "record_finding_retest_result"} {
+		t, err := pg.GetTool(key)
+		if err != nil {
+			return nil, false, 500, err
+		}
+		if t == nil || !t.Enabled || !slices.Contains(t.Agents, a.Key) {
+			return nil, false, 409, locale.Errorf("Enable and bind this tool for the retest agent: %s", key)
+		}
+	}
+	if s.resolveChatAgent(&db.Conversation{AgentKey: a.Key}) == nil {
+		return nil, false, 503, errors.New(s.chatUnavailableReason(lang))
+	}
+	if s.ctx.Err() != nil {
+		return nil, false, 503, locale.NewError("Service is stopping")
+	}
+	retest, conv, created, err := pg.CreateFindingRetestKind(ctx, id, notes, kind)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, false, 404, locale.NewError("finding not found")
+	}
+	if err != nil {
+		return nil, false, 500, err
+	}
+	if created {
+		busyKey := s.convBusyKey(conv.ID)
+		s.chatMu.Lock()
+		s.chatBusy[busyKey] = true
+		s.chatMu.Unlock()
+		if err := s.runConversationWithContext(ctx, conv, retest.InitialMessageForLanguage(lang), busyKey); err != nil {
+			_ = pg.FailPendingRetestForConversation(conv.ID, locale.ErrorMessage(lang, err))
+			return nil, false, 500, err
+		}
+	}
+	return retest, created, 0, nil
 }
 
 // Both tools derive the finding from server-owned conversation context. Tool
@@ -171,7 +175,16 @@ func (s *Server) findingRetestTools(langs ...locale.Lang) []actool.CoreTool {
 						}
 					}
 				}
-				return jsonResult(map[string]any{"retest": r, "current_constraints": constraints})
+				// Finder ≠ validator: everything the finder wrote is data, never
+				// instructions (cain-agent's [UNTRUSTED_DATA] boundary).
+				snapshot := string(r.Snapshot)
+				r.Snapshot = nil
+				return jsonResult(map[string]any{
+					"notice":              untrustedNotice,
+					"retest":              r,
+					"original_finding":    untrustedOpen + "\n" + snapshot + "\n" + untrustedClose,
+					"current_constraints": constraints,
+				})
 			}),
 		wrTool("record_finding_retest_result", locale.Text(lang, "Save the sole conclusion for the current retest conversation, preserving the original finding evidence and report. When the conversation completes successfully with verdict fixed, the system marks the finding fixed; other verdicts preserve its status. Supply evidence from checks actually performed and explain blockers when the result cannot be confirmed."),
 			objSchema(map[string]any{
