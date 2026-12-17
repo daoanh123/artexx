@@ -34,7 +34,9 @@ func wireAgentAugment(pg *db.DB, skillDir string, hostTools func(context.Context
 		// --- skills: load visible skills into reg (used for the Skill meta-tool
 		// and to know which MCP servers are skill-gated). ---
 		var reg *skill.Registry
-		if names, _ := pg.AgentSkillNames(a.ID); len(names) > 0 {
+		names, _ := pg.AgentSkillNames(a.ID)
+		names = withTaskSkills(ctx, pg, agentKey, names)
+		if len(names) > 0 {
 			nameSet := make(map[string]bool, len(names))
 			for _, n := range names {
 				nameSet[n] = true
@@ -380,6 +382,36 @@ func jsonStrMap(raw json.RawMessage) map[string]string {
 	out := map[string]string{}
 	if len(raw) > 0 {
 		_ = json.Unmarshal(raw, &out)
+	}
+	return out
+}
+
+// withTaskSkills adds the running task's skill set (picked from its category
+// preset at creation) to an agent's own visible skills. Workers always get the
+// task skills; other task agents (planner, main agent) only when the user has
+// already given them skills, so an agent configured without skills stays so.
+// Chat sessions carry no task id and are unaffected.
+func withTaskSkills(ctx context.Context, pg *db.DB, agentKey string, names []string) []string {
+	taskID := agent.RunInfoFrom(ctx).TaskID
+	if taskID <= 0 {
+		return names
+	}
+	if agentKey != "worker" && len(names) == 0 {
+		return names
+	}
+	taskSkills, err := pg.TaskSkillNames(taskID)
+	if err != nil || len(taskSkills) == 0 {
+		return names
+	}
+	seen := make(map[string]bool, len(names)+len(taskSkills))
+	out := make([]string, 0, len(names)+len(taskSkills))
+	for _, list := range [][]string{names, taskSkills} {
+		for _, n := range list {
+			if !seen[n] {
+				seen[n] = true
+				out = append(out, n)
+			}
+		}
 	}
 	return out
 }

@@ -157,6 +157,9 @@ type TaskCreateOptions struct {
 	CoverageEnabled *bool
 	// InterceptRules are task-level asset rules inserted into task_intercept_rules in the task-creation transaction.
 	InterceptRules []TaskInterceptRuleInput
+	// SkillNames is the task's skill set. nil copies the category's skill preset
+	// (if any); a non-nil empty slice explicitly selects no task skills.
+	SkillNames []string
 }
 
 // CreateTaskWithOptions creates an exploration, task, direct source relations,
@@ -173,6 +176,9 @@ func (d *DB) CreateTaskWithOptions(description, goal string, opts TaskCreateOpti
 		return nil, err
 	}
 	opts.CompanyIDs = companyIDs
+	if opts.SkillNames, err = NormalizeTaskSkillNames(opts.SkillNames); err != nil {
+		return nil, err
+	}
 	tx, err := d.Begin()
 	if err != nil {
 		return nil, err
@@ -241,6 +247,9 @@ RETURNING id, status, paused, created_at`, opts.Name, opts.CategoryID, descripti
 		}
 	}
 	if err := insertTaskRelations(tx, t.ID, opts.SourceTaskIDs); err != nil {
+		return nil, err
+	}
+	if err := insertTaskSkills(tx, t.ID, opts.CategoryID, opts.SkillNames); err != nil {
 		return nil, err
 	}
 	if err := insertTaskCompanies(tx, t.ID, opts.CompanyIDs, opts.Language); err != nil {

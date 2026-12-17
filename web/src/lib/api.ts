@@ -259,6 +259,7 @@ export const api = {
     planHeartbeatSeconds?: number;
     coverageEnabled?: boolean;
     interceptRules?: AssetInterceptRuleInput[];
+    skillNames?: string[];
   }) =>
     post<Task>("/tasks", {
       name: input.name ?? "",
@@ -273,13 +274,18 @@ export const api = {
       plan_heartbeat_seconds: input.planHeartbeatSeconds ?? 0, // 0 is normalized by the backend to 600 seconds (10 minutes).
       coverage_enabled: input.coverageEnabled ?? true, // Enabled by default; false disables asset coverage.
       intercept_rules: input.interceptRules ?? [], // Task-specific asset interception rules.
+      // Task skill set; omitted (null) lets the backend copy the category preset.
+      skill_names: input.skillNames ?? null,
     }),
   taskCategories: () => get<{ categories: TaskCategory[] }>("/task-categories").then((r) => arr(r.categories)),
   updateTask: (id: string, input: { name?: string; pinned?: boolean }) => patch<Task>(`/tasks/${id}`, input),
   renameTask: (id: string, name: string) => patch<Task>(`/tasks/${id}`, { name }),
   pinTask: (id: string, pinned: boolean) => patch<Task>(`/tasks/${id}`, { pinned }),
-  createTaskCategory: (name: string) => post<TaskCategory>("/task-categories", { name }),
-  renameTaskCategory: (id: number, name: string) => patch<TaskCategory>(`/task-categories/${id}`, { name }),
+  // skills, when given, replaces the category's skill preset; omitted keeps it.
+  createTaskCategory: (name: string, skills?: string[]) =>
+    post<TaskCategory>("/task-categories", skills ? { name, skills } : { name }),
+  renameTaskCategory: (id: number, name: string, skills?: string[]) =>
+    patch<TaskCategory>(`/task-categories/${id}`, skills ? { name, skills } : { name }),
   deleteTaskCategory: (id: number) => del<{ deleted: number }>(`/task-categories/${id}`),
   updateTaskCategory: (taskId: string, categoryId?: number) =>
     patch<Task>(`/tasks/${taskId}/category`, { category_id: categoryId ?? null }),

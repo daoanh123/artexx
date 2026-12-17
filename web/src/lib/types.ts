@@ -45,6 +45,7 @@ export interface TaskCategory {
   id: number;
   name: string;
   task_count: number;
+  skills?: string[]; // Skill folder names new tasks in this category start with.
   created_at: string;
   updated_at: string;
 }
