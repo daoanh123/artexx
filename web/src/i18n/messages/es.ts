@@ -10,9 +10,9 @@ export const providers: Record<keyof typeof providersSource, string> = {
   generalHelp:
     "Usa el endpoint de la API general y su facturación, separados de la cuota de suscripción de Coding Plan. Confirma el acceso al modelo y la facturación de tu cuenta de Z.ai.",
   codingHelp:
-    "Solo como referencia: Coding Plan usa un endpoint y una cuota de suscripción independientes. Z.ai lo restringe a herramientas oficialmente compatibles; ScopeWeaver no figura entre ellas. Obtén autorización de Z.ai antes de usar este endpoint con ScopeWeaver.",
+    "Solo como referencia: Coding Plan usa un endpoint y una cuota de suscripción independientes. Z.ai lo restringe a herramientas oficialmente compatibles; phắc diu no figura entre ellas. Obtén autorización de Z.ai antes de usar este endpoint con phắc diu.",
   modelHelp:
-    "GLM-5.3 solo admite texto y tiene un contexto de 1M de tokens. El razonamiento debe permanecer activado; admite los niveles low, high y max. Esta plantilla selecciona esfuerzo low, un límite de salida de 16,384 tokens y una ventana de contexto de 0 (200K por defecto). En la medición de ScopeWeaver de una tarea pequeña, low usó menos de la mitad de los tokens de max con el mismo hallazgo. Aumenta el esfuerzo para tareas más difíciles y revisa estos ajustes si cambias de modelo.",
+    "GLM-5.3 solo admite texto y tiene un contexto de 1M de tokens. El razonamiento debe permanecer activado; admite los niveles low, high y max. Esta plantilla selecciona esfuerzo low, un límite de salida de 16,384 tokens y una ventana de contexto de 0 (200K por defecto). En la medición de phắc diu de una tarea pequeña, low usó menos de la mitad de los tokens de max con el mismo hallazgo. Aumenta el esfuerzo para tareas más difíciles y revisa estos ajustes si cambias de modelo.",
   deepseek: "DeepSeek · deepseek-flash (económico)",
   claude: "Anthropic Claude · Haiku 5.5 (económico)",
   openai: "OpenAI · GPT-6 Luna, Responses API (económico)",
@@ -34,13 +34,13 @@ export const providers: Record<keyof typeof providersSource, string> = {
   openrouterHelp:
     "DeepSeek V4.1 Flash a través de OpenRouter. Esfuerzo low, límite de salida de 16,384 tokens enviado como max_tokens y ventana de contexto de 0 (200K por defecto). OpenRouter almacena automáticamente en caché los prefijos repetidos. El ahorro no se ha medido.",
   opencodeGoHelp:
-    "La pasarela de suscripción OpenCode Go (https://opencode.ai/zen/go/v1, compatible con OpenAI). Esfuerzo de razonamiento max, límite de salida de 16,384 tokens enviado como max_tokens y ventana de contexto de 0 (200K por defecto). La pasarela rechaza las solicitudes sin la cabecera x-opencode-session, por lo que esta plantilla rellena el campo Cabecera de sesión. Usa tu clave de suscripción de OpenCode (OPENCODE_API_KEY en opencode); está sujeta a las condiciones de suscripción de opencode: confirma que se permite usarla desde ScopeWeaver antes de guardar.",
+    "La pasarela de suscripción OpenCode Go (https://opencode.ai/zen/go/v1, compatible con OpenAI). Esfuerzo de razonamiento max, límite de salida de 16,384 tokens enviado como max_tokens y ventana de contexto de 0 (200K por defecto). La pasarela rechaza las solicitudes sin la cabecera x-opencode-session, por lo que esta plantilla rellena el campo Cabecera de sesión. Usa tu clave de suscripción de OpenCode (OPENCODE_API_KEY en opencode); está sujeta a las condiciones de suscripción de opencode: confirma que se permite usarla desde phắc diu antes de guardar.",
   cheaperInferenceHelp:
     "Pasarela compatible con OpenAI de Cheaper Inference (https://api.cheaperinference.com/v1). Esfuerzo de razonamiento omitido (predeterminado del modelo), límite de salida de 16,384 tokens enviado como max_completion_tokens y ventana de contexto de 0 (200K por defecto). Cargar modelos muestra los demás ID de modelo disponibles para tu clave. Al elegir esta plantilla, o al cambiar la URL base hacia o desde la pasarela, se borra la clave introducida para otro endpoint; introduce explícitamente tu clave de API de Cheaper Inference.",
   opencodeSdk: "OpenCode SDK · puente",
   sdkGroup: "Puente SDK",
   sdkHelp:
-    "Entornos del puente: CLI/cliente native 2.3.0 (predeterminado; conserva los argumentos originales de las herramientas) o SDK legacy 1.19.4 (JSON con estructura segura; no conserva los bytes originales). Ninguno es compatible con Windows. ScopeWeaver mantiene el control de la ejecución y aprobación de las herramientas del sistema anfitrión.",
+    "Entornos del puente: CLI/cliente native 2.3.0 (predeterminado; conserva los argumentos originales de las herramientas) o SDK legacy 1.19.4 (JSON con estructura segura; no conserva los bytes originales). Ninguno es compatible con Windows. phắc diu mantiene el control de la ejecución y aprobación de las herramientas del sistema anfitrión.",
   sdkSecurity:
     "Un puente de bucle local también puede llamar a proveedores en la nube. Este formato no se puede usar en el modo LLM solo local. Los ID de modelos gratuitos indican su disponibilidad actual, no derechos de suscripción ni uso ilimitado.",
   sdkToken: "Token del puente",
@@ -53,9 +53,9 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "La salida se limita al máximo declarado por el modelo nativo. Usa opciones de razonamiento compatibles con el modelo elegido; los ajustes no compatibles pueden fallar en el proveedor. Este selector del campo de salida no se aplica.",
   claudeCode: "Claude Code · suscripción",
   claudeCodeHelp:
-    "Ejecuta cada paso del modelo con la CLI de Claude Code instalada en el servidor de ScopeWeaver, usando la suscripción de Claude (Pro, Max, Team o Enterprise) con la que se inició sesión allí. No se necesita ni se guarda ninguna clave de API. ScopeWeaver conserva sus propias herramientas, aprobaciones y comprobaciones de alcance; las herramientas integradas, los servidores MCP y las skills de Claude Code se desactivan en estas llamadas.",
+    "Ejecuta cada paso del modelo con la CLI de Claude Code instalada en el servidor de phắc diu, usando la suscripción de Claude (Pro, Max, Team o Enterprise) con la que se inició sesión allí. No se necesita ni se guarda ninguna clave de API. phắc diu conserva sus propias herramientas, aprobaciones y comprobaciones de alcance; las herramientas integradas, los servidores MCP y las skills de Claude Code se desactivan en estas llamadas.",
   claudeCodeSignIn:
-    "Configuración: instala Claude Code en el servidor, ejecuta claude con el mismo usuario del sistema que ejecuta ScopeWeaver e inicia sesión con /login. ScopeWeaver nunca ve tus credenciales de Claude. Define SCOPEWEAVER_CLAUDE_CODE_BIN si claude no está en el PATH.",
+    "Configuración: instala Claude Code en el servidor, ejecuta claude con el mismo usuario del sistema que ejecuta phắc diu e inicia sesión con /login. phắc diu nunca ve tus credenciales de Claude. Define SCOPEWEAVER_CLAUDE_CODE_BIN si claude no está en el PATH.",
   claudeCodeBilling:
     "El uso programático (claude -p) se descuenta de la asignación de uso del Agent SDK de tu plan, no de tus límites de chat interactivo. Usa solo tu propia cuenta; no se permite compartir una suscripción con otros usuarios.",
   claudeCodeTerms: "Términos de autenticación y uso de Anthropic",
@@ -63,7 +63,7 @@ export const providers: Record<keyof typeof providersSource, string> = {
   claudeCodeOptionsHelp:
     "Claude Code decide el límite de salida. El esfuerzo de razonamiento se pasa como --effort; el interruptor de thinking y este selector del campo de salida no se aplican.",
   sdkSessionHelp:
-    "Este puente no admite cabeceras de sesión personalizadas. ScopeWeaver proporciona el historial de conversación en cada solicitud.",
+    "Este puente no admite cabeceras de sesión personalizadas. phắc diu proporciona el historial de conversación en cada solicitud.",
   sdkEndpoint: "URL del puente",
   sdkProxyHelp:
     "No se admiten proxies del puente. Usa una URL de bucle local y configura en el puente la conexión con el proveedor de destino.",
@@ -76,15 +76,15 @@ export const providers: Record<keyof typeof providersSource, string> = {
   ollamaDockerHost: "Ollama · host desde Docker (host.docker.internal)",
   ollamaCompose: "Ollama · servicio Compose incluido (ollama)",
   ollamaHostHelp:
-    "Para ScopeWeaver ejecutado directamente en el equipo donde Ollama escucha en su dirección predeterminada.",
+    "Para phắc diu ejecutado directamente en el equipo donde Ollama escucha en su dirección predeterminada.",
   ollamaDockerHostHelp:
-    "Para ScopeWeaver en Docker que accede a Ollama instalado en el host. Dentro de un contenedor, 127.0.0.1 es el propio contenedor. El archivo Compose incluido asigna host.docker.internal a la pasarela del host. En Linux, Ollama en el host también debe escuchar fuera de loopback (OLLAMA_HOST=0.0.0.0:11434), lo que lo expone a la red; restringe el puerto 11434 con un cortafuegos.",
+    "Para phắc diu en Docker que accede a Ollama instalado en el host. Dentro de un contenedor, 127.0.0.1 es el propio contenedor. El archivo Compose incluido asigna host.docker.internal a la pasarela del host. En Linux, Ollama en el host también debe escuchar fuera de loopback (OLLAMA_HOST=0.0.0.0:11434), lo que lo expone a la red; restringe el puerto 11434 con un cortafuegos.",
   ollamaComposeHelp:
     "Para el contenedor opcional de Ollama iniciado con docker compose --profile local-llm. Ese servicio establece OLLAMA_NO_CLOUD=1. En macOS, los contenedores no pueden usar la GPU de Apple, por lo que solo utilizan CPU y los modelos grandes son lentos; ejecuta Ollama de forma nativa y usa la plantilla del host.",
   ollamaDefaultsHelp:
     "Valores de la plantilla: API nativa de Ollama, sin clave API, ventana de contexto de 32 K (num_ctx 32,768), una solicitud a la vez, keep-alive de 30m, límite de salida de 4,096 tokens y pensamiento según el modelo. Selecciona un modelo instalado en este servidor, dando preferencia a los que declaran compatibilidad con herramientas. Si falla la detección o la lista está vacía, el modelo queda en blanco: comprueba el servidor y usa Cargar modelos o escribe una etiqueta de modelo. No se descarga ni ejecuta ningún modelo automáticamente.",
   ollamaCloudWarning:
-    "Ollama puede reenviar solicitudes a modelos de la nube de Ollama. ScopeWeaver no puede desactivarlo en tu servidor: establece OLLAMA_NO_CLOUD=1 en cada servidor Ollama usado para trabajos que no deban salir de tu red.",
+    "Ollama puede reenviar solicitudes a modelos de la nube de Ollama. phắc diu no puede desactivarlo en tu servidor: establece OLLAMA_NO_CLOUD=1 en cada servidor Ollama usado para trabajos que no deban salir de tu red.",
   officialOllama: "Documentación de la API de Ollama",
   keyOptional: "Opcional para Ollama",
   ollamaKeyHelp:
@@ -101,7 +101,7 @@ export const providers: Record<keyof typeof providersSource, string> = {
   maxTokensFieldOllama:
     "Ollama envía el límite de salida como options.num_predict; 0 usa 4,096. Esta selección no se aplica.",
   noTools:
-    "Advertencia: este modelo no declara compatibilidad nativa con llamadas a herramientas. Los agentes de ScopeWeaver necesitan llamadas a herramientas para actualizar los grafos de activos y exploración.",
+    "Advertencia: este modelo no declara compatibilidad nativa con llamadas a herramientas. Los agentes de phắc diu necesitan llamadas a herramientas para actualizar los grafos de activos y exploración.",
   noToolsBadge: "sin herramientas",
   capabilitiesUnknown: "Capacidades no disponibles: {error}",
   diagnostics: "Diagnóstico de Ollama",
@@ -190,7 +190,7 @@ export const settings: Record<keyof typeof settingsSource, string> = {
     "SCOPEWEAVER_LOCAL_LLM_ONLY=true en el entorno del servidor no se puede desactivar aquí. También se aplican los CIDR de SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS, pero no se pueden editar aquí.",
   allowlistLabel: "CIDR de confianza adicionales",
   allowlistHelp:
-    "Uno por línea o separados por comas. Permite únicamente el servidor de inferencia, por ejemplo 192.168.1.20/32 para una dirección de LAN o host Docker, o fd00::20/128 para IPv6. Usa la dirección a la que realmente se conecta el servidor ScopeWeaver (en Docker, la pasarela del host o la IP del contenedor Ollama). Todo servidor de un rango de confianza se considera un servidor LLM local.",
+    "Uno por línea o separados por comas. Permite únicamente el servidor de inferencia, por ejemplo 192.168.1.20/32 para una dirección de LAN o host Docker, o fd00::20/128 para IPv6. Usa la dirección a la que realmente se conecta el servidor phắc diu (en Docker, la pasarela del host o la IP del contenedor Ollama). Todo servidor de un rango de confianza se considera un servidor LLM local.",
   localOnlyOn: "Red LLM exclusivamente local activada",
   localOnlyOff: "Red LLM exclusivamente local desactivada",
   allowlistSaved: "CIDR de confianza guardados",
@@ -413,17 +413,17 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0003: "Nombre de usuario o contraseña incorrectos",
   m0004: "Comprobando estado de inicio de sesión…",
   m0005: "Iniciar sesión",
-  m0006: "Bienvenido de nuevo. Introduce tu contraseña para continuar usando ScopeWeaver",
+  m0006: "Bienvenido de nuevo. Introduce tu contraseña para continuar usando phắc diu",
   m0007: "Nombre de usuario",
   m0008: "Contraseña",
   m0009: "Introduce tu contraseña",
   m0010: "He leído y acepto",
   m0011: "Términos de uso",
   m0012: "Iniciando sesión…",
-  m0013: "Términos de uso y exención de responsabilidad de ScopeWeaver",
+  m0013: "Términos de uso y exención de responsabilidad de phắc diu",
   m0014: "Versión 1.0 · En vigor desde el 18 de septiembre de 2026 · Lee todos los términos antes de iniciar sesión",
   m0015:
-    "Estos Términos de uso y exención de responsabilidad (la «Declaración») rigen el uso de este software en relación con los autores y colaboradores del proyecto ScopeWeaver. Lee y comprende todas las disposiciones antes de usarlo, especialmente las exenciones de responsabilidad, limitaciones de responsabilidad y prohibiciones resaltadas en negrita o en paneles de color.",
+    "Estos Términos de uso y exención de responsabilidad (la «Declaración») rigen el uso de este software en relación con los autores y colaboradores del proyecto phắc diu. Lee y comprende todas las disposiciones antes de usarlo, especialmente las exenciones de responsabilidad, limitaciones de responsabilidad y prohibiciones resaltadas en negrita o en paneles de color.",
   m0016:
     "Al descargar, instalar, acceder o usar de cualquier otra forma este software, reconoces que has leído, comprendido y aceptado íntegramente esta Declaración.",
   m0017: "Artículo 1 · Definiciones y licencia de código abierto",
@@ -466,7 +466,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0042: "La contraseña debe tener al menos 8 caracteres",
   m0043: "Error de inicialización",
   m0044: "Establecer contraseña inicial",
-  m0045: "Bienvenido a ScopeWeaver. Establece una contraseña para tu cuenta (al menos 8 caracteres)",
+  m0045: "Bienvenido a phắc diu. Establece una contraseña para tu cuenta (al menos 8 caracteres)",
   m0046: "Nueva contraseña",
   m0047: "Al menos 8 caracteres",
   m0048: "Confirmar contraseña",
@@ -1918,7 +1918,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1409: "Salida en transmisión",
   m1410: "Límite de salida · Máximo de tokens",
   m1411:
-    "Máximo de tokens generados por respuesta, enviado con cada solicitud. 0 (predeterminado) deja que ScopeWeaver decida: los turnos de agente envían 32768, las llamadas directas únicas a Anthropic usan 8192 y Ollama nativo aplica su propio valor predeterminado. Difiere de la ventana de contexto, que es la capacidad total del modelo usada localmente para calcular umbrales de compresión. Un límite demasiado bajo puede cortar el razonamiento antes de producir una respuesta.",
+    "Máximo de tokens generados por respuesta, enviado con cada solicitud. 0 (predeterminado) deja que phắc diu decida: los turnos de agente envían 32768, las llamadas directas únicas a Anthropic usan 8192 y Ollama nativo aplica su propio valor predeterminado. Difiere de la ventana de contexto, que es la capacidad total del modelo usada localmente para calcular umbrales de compresión. Un límite demasiado bajo puede cortar el razonamiento antes de producir una respuesta.",
   m1412: "Nombre del campo de límite",
   m1413: "Interruptor de pensamiento · thinking.type",
   m1414:
@@ -2989,12 +2989,12 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2407: "Llamada a herramienta #{p0} localizada",
   m2408: "· Incluye razonamiento",
   m2409: "Transmitiendo en directo…",
-  m2410: "ScopeWeaver — Consola de pruebas de penetración autónomas",
+  m2410: "phắc diu — Consola de pruebas de penetración autónomas",
   m2411: "Consola de un sistema autónomo de pruebas de penetración impulsado por LLM",
   m2412: "No se pudieron interpretar los datos de preguntas paralelas. Vuelve a abrir el panel",
   m2413: "No autorizado",
   m2414:
-    "# Informe de pruebas de penetración de ScopeWeaver — Acme Corp\n\n## Resumen\n- Alcance: acme.com (incluidos los subdominios www / admin / api / shop / vpn)\n- Hallazgos confirmados: 6 (Alta 3 · Media 3 · Baja 2)\n- Modo del motor: explorando\n\n## Hallazgos principales\n1. **[Alta] Contraseña de administrador predeterminada** admin.acme.com admin/admin123 → acceso completo de administrador.\n2. **[Alta] Inyección SQL** www.acme.com/search?q= → acceso de lectura a acme_prod.\n3. **[Alta] IDOR** api.acme.com/v1/orders?id= → pedidos de otros usuarios expuestos, incluidos teléfonos y direcciones.\n4. **[Media] XSS reflejado**, **código fuente .git expuesto**, **sin límite de frecuencia de inicio de sesión**.\n\n## Recomendaciones\n- Exigir cambios de contraseña de administrador y MFA; prohibir credenciales predeterminadas.\n- Usar consultas de búsqueda parametrizadas y codificación de salida.\n- Exigir autorización por objeto en la API y sustituir secretos JWT débiles.\n\n> Informe de demostración generado con datos simulados, solo para mostrar la interfaz.",
+    "# Informe de pruebas de penetración de phắc diu — Acme Corp\n\n## Resumen\n- Alcance: acme.com (incluidos los subdominios www / admin / api / shop / vpn)\n- Hallazgos confirmados: 6 (Alta 3 · Media 3 · Baja 2)\n- Modo del motor: explorando\n\n## Hallazgos principales\n1. **[Alta] Contraseña de administrador predeterminada** admin.acme.com admin/admin123 → acceso completo de administrador.\n2. **[Alta] Inyección SQL** www.acme.com/search?q= → acceso de lectura a acme_prod.\n3. **[Alta] IDOR** api.acme.com/v1/orders?id= → pedidos de otros usuarios expuestos, incluidos teléfonos y direcciones.\n4. **[Media] XSS reflejado**, **código fuente .git expuesto**, **sin límite de frecuencia de inicio de sesión**.\n\n## Recomendaciones\n- Exigir cambios de contraseña de administrador y MFA; prohibir credenciales predeterminadas.\n- Usar consultas de búsqueda parametrizadas y codificación de salida.\n- Exigir autorización por objeto en la API y sustituir secretos JWT débiles.\n\n> Informe de demostración generado con datos simulados, solo para mostrar la interfaz.",
   m2415: "Error al subir: {p0}",
   m2416: "(demostración) Contenido de descarga de ejemplo para {p0}.",
   m2417: "Error al descargar: {p0}",
@@ -3338,11 +3338,11 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2682: "Indicios de rutas de exploración",
   m2683: "Priorizar superficies de autorización administrativas y de API",
   m2684: "Reforzar indicaciones de pruebas de autorización",
-  m2685: "Eres el planificador de ScopeWeaver…",
+  m2685: "Eres el planificador de phắc diu…",
   m2686: "Ajuste inicial",
-  m2687: "Eres el planificador de ScopeWeaver (v2)…",
+  m2687: "Eres el planificador de phắc diu (v2)…",
   m2688:
-    "Eres «{p0}» de ScopeWeaver.\nObjetivo: {{.Goal}}\nResumen de activos: {{.AssetSummary}}\nIndicios de ruta: {{.RouteHint}}\nContinúa la exploración con esta información y escribe los resultados en el grafo mediante herramientas.",
+    "Eres «{p0}» de phắc diu.\nObjetivo: {{.Goal}}\nResumen de activos: {{.AssetSummary}}\nIndicios de ruta: {{.RouteHint}}\nContinúa la exploración con esta información y escribe los resultados en el grafo mediante herramientas.",
   m2689:
     "El presupuesto de tiempo/pasos casi se ha agotado. Resume los hallazgos confirmados y marca el estado final de la intención.",
   m2690: "Se agotó el tiempo de la tarea. Cierra inmediatamente y guarda las conclusiones actuales.",
@@ -3578,11 +3578,11 @@ export const app: Record<keyof typeof appSource, string> = {
   operator: "Operador",
   commandPalette: "Paleta de comandos",
   commandSearch: "Busca un comando para ejecutar…",
-  metaTitle: "ScopeWeaver — Consola de pruebas de penetración autónomas",
+  metaTitle: "phắc diu — Consola de pruebas de penetración autónomas",
   metaDescription: "Consola de un sistema autónomo de pruebas de penetración impulsado por LLM",
   language: "Idioma",
   languageSelectAria: "Seleccionar idioma de interfaz",
-  attribution: "ScopeWeaver · Licencia AGPL-3.0",
+  attribution: "phắc diu · ScopeWeaver · Licencia AGPL-3.0",
   notFoundTitle: "Página no encontrada.",
   notFoundBody: "No se pudo encontrar la página que buscas.",
   goHome: "Volver al inicio",
@@ -3597,7 +3597,7 @@ export const app: Record<keyof typeof appSource, string> = {
   reportFailedStatus: "Error de informe: {status}",
   mockDownloadContent: "(demostración) Contenido de descarga de ejemplo para {path}.",
   findingExportLayout: "Formato del informe",
-  findingExportLayoutDefault: "ScopeWeaver (predeterminado)",
+  findingExportLayoutDefault: "phắc diu (predeterminado)",
   findingExportLayoutHelp:
     "Los formatos de plataforma siguen el formulario de envío de cada plataforma, en inglés. Las secciones que faltan en el informe guardado se marcan como TODO.",
 };
