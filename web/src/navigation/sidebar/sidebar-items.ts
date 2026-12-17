@@ -6,6 +6,7 @@ import {
   Brain,
   Bug,
   ClipboardList,
+  Cloud,
   Crosshair,
   FolderOpen,
   FolderSync,
@@ -110,6 +111,14 @@ export const sidebarItems: NavGroup[] = [
         },
         url: "/function/zeroday",
         icon: Crosshair,
+      },
+      {
+        id: "cloud-audit",
+        get title() {
+          return swt("cloudAudit.navTitle");
+        },
+        url: "/function/cloud-audit",
+        icon: Cloud,
       },
       {
         id: "traffic",

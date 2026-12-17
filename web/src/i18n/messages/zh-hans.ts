@@ -3529,3 +3529,48 @@ export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
   clear: "清空",
   appliedFromCategory: "已应用分类 {name} 的 {count} 个技能",
 };
+
+import type { en as cloudAuditSource } from "./cloudAudit.ts";
+export const cloudAudit: Record<keyof typeof cloudAuditSource, string> = {
+  navTitle: "云审计",
+  title: "云审计",
+  subtitle:
+    "只读云安全检查：IAM 提权路径、Kubernetes RBAC、Terraform 配置错误和公开存储桶。严重程度由固定规则决定，而不是由模型决定。",
+  tabIam: "IAM / RAM / CAM 权限",
+  tabK8s: "Kubernetes RBAC 权限",
+  tabTerraform: "Terraform 代码",
+  tabStorage: "存储桶",
+  helpIam:
+    '粘贴策略文档、aws iam get-account-authorization-details 的输出，或用于阿里云 RAM / 腾讯云 CAM 的 {"entities": [{"name", "type", "policies": [...]}]}。',
+  helpK8s: "粘贴 kubectl get roles,clusterroles,rolebindings,clusterrolebindings -A -o json 的输出（也支持 YAML）。",
+  helpTerraform: "粘贴 Terraform 代码或选择 .tf 文件。不会执行任何变更，只读取文件。",
+  helpStorage:
+    "每行一个目标：s3://bucket、oss://bucket@cn-hangzhou、cos://bucket-appid@ap-guangzhou、obs://bucket@cn-north-4、gs://bucket、azure://account/container 或存储桶 URL。每个目标只发送一次匿名 GET。",
+  provider: "云厂商",
+  providerAuto: "自动识别",
+  input: "输入",
+  files: "Terraform 文件",
+  loadSample: "加载示例",
+  analyze: "分析",
+  analyzing: "分析中…",
+  inputRequired: "请先粘贴要分析的内容",
+  results: "结果",
+  noFindings: "未发现问题。",
+  colSeverity: "严重程度",
+  colResource: "资源",
+  colIssue: "问题",
+  colRule: "规则",
+  paths: "提权路径",
+  noPaths: "没有通往管理员或更高权限的路径。",
+  warnings: "警告",
+  exportJson: "导出 JSON",
+  exportMarkdown: "导出 Markdown",
+  exportDot: "导出图（DOT）",
+  sevCritical: "严重",
+  sevHigh: "高",
+  sevMedium: "中",
+  sevLow: "低",
+  sevInfo: "信息",
+  detectedProvider: "云厂商：{provider}",
+  authorizedOnly: "只审计你已获授权测试的账号和存储桶。",
+};

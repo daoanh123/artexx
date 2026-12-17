@@ -1789,3 +1789,29 @@ export interface ZeroDayHunt {
   created_at: string;
   updated_at: string;
 }
+
+export type CloudAuditKind = "iam" | "k8s" | "terraform" | "storage";
+export type CloudAuditSeverity = "critical" | "high" | "medium" | "low" | "info";
+
+export interface CloudAuditFinding {
+  rule_id: string;
+  severity: CloudAuditSeverity;
+  resource: string;
+  title: string;
+  detail?: string;
+  evidence?: Record<string, unknown>;
+}
+
+export interface CloudAuditResult {
+  kind: CloudAuditKind;
+  provider?: string;
+  findings: CloudAuditFinding[];
+  graph?: {
+    nodes: { id: string; type: string; label: string }[];
+    edges: { from: string; to: string; label: string }[];
+  };
+  paths?: string[][];
+  summary: Record<CloudAuditSeverity, number>;
+  warnings?: string[];
+  dot?: string;
+}

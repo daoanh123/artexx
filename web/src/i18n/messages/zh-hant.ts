@@ -3529,3 +3529,48 @@ export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
   clear: "清除",
   appliedFromCategory: "已套用分類 {name} 的 {count} 個技能",
 };
+
+import type { en as cloudAuditSource } from "./cloudAudit.ts";
+export const cloudAudit: Record<keyof typeof cloudAuditSource, string> = {
+  navTitle: "雲端稽核",
+  title: "雲端稽核",
+  subtitle:
+    "唯讀雲端安全檢查：IAM 提權路徑、Kubernetes RBAC、Terraform 設定錯誤與公開儲存桶。嚴重程度由固定規則決定，而非由模型決定。",
+  tabIam: "IAM / RAM / CAM 權限",
+  tabK8s: "Kubernetes RBAC 權限",
+  tabTerraform: "Terraform 程式碼",
+  tabStorage: "儲存桶",
+  helpIam:
+    '貼上政策文件、aws iam get-account-authorization-details 的輸出，或用於阿里雲 RAM / 騰訊雲 CAM 的 {"entities": [{"name", "type", "policies": [...]}]}。',
+  helpK8s: "貼上 kubectl get roles,clusterroles,rolebindings,clusterrolebindings -A -o json 的輸出（也支援 YAML）。",
+  helpTerraform: "貼上 Terraform 程式碼或選擇 .tf 檔案。不會套用任何變更，只讀取檔案。",
+  helpStorage:
+    "每行一個目標：s3://bucket、oss://bucket@cn-hangzhou、cos://bucket-appid@ap-guangzhou、obs://bucket@cn-north-4、gs://bucket、azure://account/container 或儲存桶 URL。每個目標只送出一次匿名 GET。",
+  provider: "雲端廠商",
+  providerAuto: "自動偵測",
+  input: "輸入",
+  files: "Terraform 檔案",
+  loadSample: "載入範例",
+  analyze: "分析",
+  analyzing: "分析中…",
+  inputRequired: "請先貼上要分析的內容",
+  results: "結果",
+  noFindings: "未發現問題。",
+  colSeverity: "嚴重程度",
+  colResource: "資源",
+  colIssue: "問題",
+  colRule: "規則",
+  paths: "提權路徑",
+  noPaths: "沒有通往管理員或更高權限的路徑。",
+  warnings: "警告",
+  exportJson: "匯出 JSON",
+  exportMarkdown: "匯出 Markdown",
+  exportDot: "匯出圖（DOT）",
+  sevCritical: "嚴重",
+  sevHigh: "高",
+  sevMedium: "中",
+  sevLow: "低",
+  sevInfo: "資訊",
+  detectedProvider: "雲端廠商：{provider}",
+  authorizedOnly: "只稽核你已獲授權測試的帳號與儲存桶。",
+};
