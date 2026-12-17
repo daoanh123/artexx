@@ -1,8 +1,5 @@
 "use client";
 
-import { LanguageSelector } from "@/i18n/language-selector";
-import { translate as swt } from "@/i18n/runtime";
-import { useI18n } from "@/i18n";
 import { useEffect, useState } from "react";
 
 import { useRouter } from "next/navigation";
@@ -10,6 +7,9 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useI18n } from "@/i18n";
+import { LanguageSelector } from "@/i18n/language-selector";
+import { translate as swt } from "@/i18n/runtime";
 import { api } from "@/lib/api";
 import { auth } from "@/lib/auth";
 
@@ -25,8 +25,10 @@ export default function SetupPage() {
   const [checking, setChecking] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: swt is a module-level translator, not reactive state.
   useEffect(() => {
-    api.authStatus()
+    api
+      .authStatus()
       .then(({ initialized }) => {
         if (initialized) router.replace("/login");
       })
@@ -64,7 +66,9 @@ export default function SetupPage() {
 
   return (
     <div className="relative flex min-h-dvh">
-      <div className="absolute right-4 top-4 z-10"><LanguageSelector /></div>
+      <div className="absolute right-4 top-4 z-10">
+        <LanguageSelector />
+      </div>
       {/* Left panel */}
       <div className="hidden flex-col items-center justify-center bg-primary p-12 text-center lg:flex lg:w-1/3">
         <div className="relative flex items-center justify-center">
@@ -72,13 +76,7 @@ export default function SetupPage() {
           <div className="absolute size-60 rounded-full border border-primary-foreground/15" />
           <div className="absolute size-40 rounded-full border border-primary-foreground/20" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/scopeweaver.svg"
-            alt="ScopeWeaver"
-            width={160}
-            height={160}
-            className="relative"
-          />
+          <img src="/phac-diu.png" alt="phắc diu" width={160} height={160} className="relative rounded-3xl" />
         </div>
       </div>
 
@@ -86,8 +84,12 @@ export default function SetupPage() {
       <div className="flex w-full items-center justify-center bg-background p-8 lg:w-2/3">
         <div className="w-full max-w-md space-y-10 py-24 lg:py-32">
           <div className="space-y-4 text-center">
-            <h2 className="text-2xl font-medium tracking-tight">{unavailable ? swt("settings.setupUnavailableTitle") : swt("interface.m0044")}</h2>
-            <p className="mx-auto max-w-xl text-muted-foreground">{unavailable ? swt("settings.setupUnavailableHelp") : swt("interface.m0045")}</p>
+            <h2 className="text-2xl font-medium tracking-tight">
+              {unavailable ? swt("settings.setupUnavailableTitle") : swt("interface.m0044")}
+            </h2>
+            <p className="mx-auto max-w-xl text-muted-foreground">
+              {unavailable ? swt("settings.setupUnavailableHelp") : swt("interface.m0045")}
+            </p>
           </div>
           {unavailable ? (
             <div className="flex flex-col gap-4">

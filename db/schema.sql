@@ -567,6 +567,19 @@ ALTER TABLE tasks ADD COLUMN IF NOT EXISTS pinned_at TIMESTAMPTZ;
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS active_llm_profile_id BIGINT REFERENCES llm_profiles(id) ON DELETE SET NULL;
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS llm_chain_revision BIGINT NOT NULL DEFAULT 0;
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;
+-- Skill presets: a category may carry a skill set; a task copies it (or the user's
+-- adjusted selection) at creation. Workers of that task then also see these skills
+-- on top of their own agent_skill_visibility. Empty = agent defaults only.
+CREATE TABLE IF NOT EXISTS task_category_skills (
+    category_id BIGINT NOT NULL REFERENCES task_categories(id) ON DELETE CASCADE,
+    skill_name  TEXT   NOT NULL,
+    PRIMARY KEY (category_id, skill_name)
+);
+CREATE TABLE IF NOT EXISTS task_skills (
+    task_id    BIGINT NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    skill_name TEXT   NOT NULL,
+    PRIMARY KEY (task_id, skill_name)
+);
 CREATE INDEX IF NOT EXISTS idx_tasks_category ON tasks(category_id, created_at DESC)
     WHERE deleted_at IS NULL AND category_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_tasks_pinned ON tasks(pinned_at DESC)

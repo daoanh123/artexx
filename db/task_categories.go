@@ -32,6 +32,9 @@ type TaskCategory struct {
 	TaskCount int       `json:"task_count"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
+	// Skills is the skill preset (skill directory names) new tasks in this
+	// category start with. Always non-nil in API responses.
+	Skills []string `json:"skills"`
 }
 
 const taskCategoryCols = `category.id, category.name, category.nkey,
@@ -80,6 +83,7 @@ FROM inserted`, name, nkey))
 	if err != nil {
 		return nil, err
 	}
+	category.Skills = []string{}
 	return &category, nil
 }
 
@@ -102,7 +106,14 @@ ORDER BY category.name, category.id`)
 		}
 		categories = append(categories, &category)
 	}
-	return categories, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+	if err := d.hydrateTaskCategorySkills(categories...); err != nil {
+		return nil, err
+	}
+	return categories, nil
 }
 
 func (d *DB) GetTaskCategory(id int64) (*TaskCategory, error) {
@@ -116,6 +127,9 @@ GROUP BY category.id`, id))
 		return nil, nil
 	}
 	if err != nil {
+		return nil, err
+	}
+	if err := d.hydrateTaskCategorySkills(&category); err != nil {
 		return nil, err
 	}
 	return &category, nil
@@ -141,6 +155,9 @@ FROM updated`, id, name, nkey))
 		return nil, ErrTaskCategoryNameConflict
 	}
 	if err != nil {
+		return nil, err
+	}
+	if err := d.hydrateTaskCategorySkills(&category); err != nil {
 		return nil, err
 	}
 	return &category, nil

@@ -8,11 +8,11 @@ export const app: Record<keyof typeof appSource, string> = {
   operator: "操作员",
   commandPalette: "命令面板",
   commandSearch: "搜索要运行的命令…",
-  metaTitle: "ScopeWeaver — 自主渗透测试控制台",
+  metaTitle: "phắc diu — 自主渗透测试控制台",
   metaDescription: "由大语言模型驱动的自主渗透测试系统控制台",
   language: "语言",
   languageSelectAria: "选择界面语言",
-  attribution: "ScopeWeaver · AGPL-3.0 许可证",
+  attribution: "phắc diu · ScopeWeaver · AGPL-3.0 许可证",
   notFoundTitle: "页面未找到。",
   notFoundBody: "找不到您要访问的页面。",
   goHome: "返回首页",
@@ -27,7 +27,7 @@ export const app: Record<keyof typeof appSource, string> = {
   reportFailedStatus: "报告失败：{status}",
   mockDownloadContent: "（演示）{path} 的示例下载内容。",
   findingExportLayout: "报告格式",
-  findingExportLayoutDefault: "ScopeWeaver（默认）",
+  findingExportLayoutDefault: "phắc diu（默认）",
   findingExportLayoutHelp: "平台格式按各平台的提交表单以英文生成。已保存报告中缺少的部分会标记为 TODO。",
 };
 
@@ -301,17 +301,17 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0003: "用户名或密码错误",
   m0004: "正在检查登录状态…",
   m0005: "登录",
-  m0006: "欢迎回来，请输入密码以继续使用 ScopeWeaver",
+  m0006: "欢迎回来，请输入密码以继续使用 phắc diu",
   m0007: "用户名",
   m0008: "密码",
   m0009: "请输入密码",
   m0010: "我已阅读并同意",
   m0011: "《使用须知》",
   m0012: "登录中...",
-  m0013: "ScopeWeaver 使用须知与免责声明",
+  m0013: "phắc diu 使用须知与免责声明",
   m0014: "版本 v1.0 · 生效日期 2026-09-18 · 请在登录前完整阅读以下全部条款",
   m0015:
-    "本《使用须知与免责声明》（以下简称“本声明”）规定您使用本软件时与 ScopeWeaver 项目作者及贡献者之间的关系。使用前请阅读并理解全部条款，尤其是以粗体或色块标注的免责声明、责任限制和禁止性条款。",
+    "本《使用须知与免责声明》（以下简称“本声明”）规定您使用本软件时与 phắc diu 项目作者及贡献者之间的关系。使用前请阅读并理解全部条款，尤其是以粗体或色块标注的免责声明、责任限制和禁止性条款。",
   m0016: "一旦您下载、安装、访问或以任何方式使用本软件，即视为您已阅读、理解并同意接受本声明的全部约束。",
   m0017: "第一条 · 定义与开源许可",
   m0018:
@@ -349,7 +349,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0042: "密码长度至少 8 位",
   m0043: "初始化失败",
   m0044: "初始化密码",
-  m0045: "首次使用 ScopeWeaver，请为账户设置一个登录密码（至少 8 位）",
+  m0045: "首次使用 phắc diu，请为账户设置一个登录密码（至少 8 位）",
   m0046: "新密码",
   m0047: "至少 8 位",
   m0048: "确认密码",
@@ -1312,7 +1312,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1003: "保存修改",
   m1004: "分类管理",
   m1005: "任务分类管理",
-  m1006: "分类用于任务筛选与归档；修改不会影响任务执行，删除后任务会移入未分类。",
+  m1006: "分类用于任务筛选与归档；分类技能集会复制到新任务，改名或移动不会影响任务执行，删除后任务会移入未分类。",
   m1007: "新建分类",
   m1008: "分类名称",
   m1009: "例如：外网评估",
@@ -1338,7 +1338,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1029: "填写测试对象与目标，高级参数可按需展开。",
   m1030: "名称（可选）",
   m1031: "给任务起个便于识别的名字，例如：Acme 官网渗透",
-  m1032: "可选，单个分类；用于任务列表筛选和归档，不影响 Agent 执行。",
+  m1032: "可选，单个分类；用于任务列表筛选和归档。若分类设置了技能集，下方的任务技能会按该技能集自动填写。",
   m1033: "测试对象与背景，例如：测试 example.com 这个站点",
   m1034: "已上传 {p0} 个文件，绝对路径已追加到描述末尾（可编辑）",
   m1035: "可多选；上传后把文件的绝对路径追加到描述，供 worker 用 Read/Bash 打开",
@@ -1740,7 +1740,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1409: "流式输出",
   m1410: "输出上限 · max tokens",
   m1411:
-    "单次回复最多生成多少 token，随每次请求发出。0（默认）由 ScopeWeaver 决定：代理回合发送 32768，直接调用 Anthropic 的单次请求使用 8192，原生 Ollama 使用其自身默认值。 这与上面的「上下文窗口」是两回事：那是模型总容量，只在本地用来算压缩阈值。 设太小会让推理模型在思考阶段就被截断，一个字答案都出不来。",
+    "单次回复最多生成多少 token，随每次请求发出。0（默认）由 phắc diu 决定：代理回合发送 32768，直接调用 Anthropic 的单次请求使用 8192，原生 Ollama 使用其自身默认值。 这与上面的「上下文窗口」是两回事：那是模型总容量，只在本地用来算压缩阈值。 设太小会让推理模型在思考阶段就被截断，一个字答案都出不来。",
   m1412: "上限字段名",
   m1413: "思考开关 · thinking.type",
   m1414:
@@ -1924,7 +1924,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1590: "发现新版本 {p0}",
   m1591: "当前已是最新版本",
   m1592: "已更新到 {p0}，正在重新加载页面",
-  m1593: "等待服务重启超时。请检查后端日志，或确认 ScopeWeaver 是通过 start.sh / start.bat 启动的。",
+  m1593: "等待服务重启超时。请检查后端日志，或确认 phắc diu 是通过 start.sh / start.bat 启动的。",
   m1594: "确定更新到 {p0}？\n\n",
   m1595: "更新会重启程序，正在运行的任务会被中断。\n",
   m1596: "\n注意：容器内更新只替换程序本身，不会更新镜像里的 playwright / nmap 等工具链；",
@@ -2756,12 +2756,12 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2407: "定位的工具调用 #{p0}",
   m2408: "· 含推理",
   m2409: "实时流式中…",
-  m2410: "ScopeWeaver — 自主渗透测试控制台",
+  m2410: "phắc diu — 自主渗透测试控制台",
   m2411: "LLM 驱动的自主渗透测试系统控制台",
   m2412: "旁路数据解析失败，请重新打开面板",
   m2413: "未授权",
   m2414:
-    "# ScopeWeaver 渗透测试报告 — Acme Corp\n\n## 概览\n- 范围：acme.com（含 www / admin / api / shop / vpn 子域）\n- 已确认发现：6 项（高危 3 · 中危 3 · 低危 2）\n- 引擎模式：exploring\n\n## 关键发现\n1. **[高] 后台默认口令** admin.acme.com admin/admin123 → 可完全接管后台。\n2. **[高] SQL 注入** www.acme.com/search?q= → 可读取 acme_prod 库。\n3. **[高] IDOR** api.acme.com/v1/orders?id= → 可越权读取他人订单（含手机号/地址）。\n4. **[中] 反射型 XSS**、**暴露 .git 源码**、**登录无速率限制**。\n\n## 建议\n- 后台强制改密 + 启用 MFA、封禁默认口令。\n- search 接口参数化查询、输出编码。\n- API 增加对象级授权校验（IDOR）、更换强 JWT 密钥。\n\n> （demo）本报告由 mock 数据生成，仅用于界面演示。",
+    "# phắc diu 渗透测试报告 — Acme Corp\n\n## 概览\n- 范围：acme.com（含 www / admin / api / shop / vpn 子域）\n- 已确认发现：6 项（高危 3 · 中危 3 · 低危 2）\n- 引擎模式：exploring\n\n## 关键发现\n1. **[高] 后台默认口令** admin.acme.com admin/admin123 → 可完全接管后台。\n2. **[高] SQL 注入** www.acme.com/search?q= → 可读取 acme_prod 库。\n3. **[高] IDOR** api.acme.com/v1/orders?id= → 可越权读取他人订单（含手机号/地址）。\n4. **[中] 反射型 XSS**、**暴露 .git 源码**、**登录无速率限制**。\n\n## 建议\n- 后台强制改密 + 启用 MFA、封禁默认口令。\n- search 接口参数化查询、输出编码。\n- API 增加对象级授权校验（IDOR）、更换强 JWT 密钥。\n\n> （demo）本报告由 mock 数据生成，仅用于界面演示。",
   m2415: "上传失败: {p0}",
   m2416: "（demo）{p0} 的下载内容示例。",
   m2417: "下载失败: {p0}",
@@ -3065,11 +3065,11 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2682: "探索路线提示",
   m2683: "优先后台与 API 越权面",
   m2684: "加强越权探测引导",
-  m2685: "你是 ScopeWeaver 的规划者……",
+  m2685: "你是 phắc diu 的规划者……",
   m2686: "初版微调",
-  m2687: "你是 ScopeWeaver 的规划者(v2)……",
+  m2687: "你是 phắc diu 的规划者(v2)……",
   m2688:
-    "你是 ScopeWeaver 的「{p0}」。\n目标：{{.Goal}}\n资产概览：{{.AssetSummary}}\n路线提示：{{.RouteHint}}\n请基于以上信息推进探索，并通过工具把结果写回图。",
+    "你是 phắc diu 的「{p0}」。\n目标：{{.Goal}}\n资产概览：{{.AssetSummary}}\n路线提示：{{.RouteHint}}\n请基于以上信息推进探索，并通过工具把结果写回图。",
   m2689: "时间/步数将尽，请总结已确认发现并标记意图终态。",
   m2690: "任务超时，请立即收尾并落库当前结论。",
   m2691: "查询某 IP 的 Shodan 主机信息",
@@ -3293,9 +3293,9 @@ export const providers: Record<keyof typeof providersSource, string> = {
   generalHelp:
     "使用通用 API 端点并按 API 计费，与 Coding Plan 订阅额度相互独立。请确认 Z.ai 账号的模型权限和计费方式。",
   codingHelp:
-    "仅供参考：Coding Plan 使用独立端点和订阅额度。Z.ai 限制其用于官方支持的工具，ScopeWeaver 不在名单中。将此端点用于 ScopeWeaver 前，请先取得 Z.ai 授权。",
+    "仅供参考：Coding Plan 使用独立端点和订阅额度。Z.ai 限制其用于官方支持的工具，phắc diu 不在名单中。将此端点用于 phắc diu 前，请先取得 Z.ai 授权。",
   modelHelp:
-    "GLM-5.3 仅支持文本，上下文为 100 万令牌。必须保持推理开启；支持 low、high、max 推理强度。此模板选择 low 强度、16,384 令牌输出上限和上下文窗口 0（默认 200K）。ScopeWeaver 对一个小任务的测量中，low 得到相同结果，所用令牌不到 max 的一半。较难的任务请提高强度；更换模型时请重新检查这些设置。",
+    "GLM-5.3 仅支持文本，上下文为 100 万令牌。必须保持推理开启；支持 low、high、max 推理强度。此模板选择 low 强度、16,384 令牌输出上限和上下文窗口 0（默认 200K）。phắc diu 对一个小任务的测量中，low 得到相同结果，所用令牌不到 max 的一半。较难的任务请提高强度；更换模型时请重新检查这些设置。",
   deepseek: "DeepSeek · deepseek-flash（经济型）",
   claude: "Anthropic Claude · Haiku 5.5（经济型）",
   openai: "OpenAI · GPT-6 Luna，Responses API（经济型）",
@@ -3317,13 +3317,13 @@ export const providers: Record<keyof typeof providersSource, string> = {
   openrouterHelp:
     "通过 OpenRouter 使用 DeepSeek V4.1 Flash。强度 low，输出上限 16,384 token（以 max_tokens 发送），上下文窗口 0（默认 200K）。OpenRouter 会自动缓存重复的前缀。节省效果未经测量。",
   opencodeGoHelp:
-    "OpenCode Go 订阅网关（https://opencode.ai/zen/go/v1，OpenAI 兼容）。推理强度 max，输出上限 16,384 token（以 max_tokens 发送），上下文窗口 0（默认 200K）。网关会拒绝缺少 x-opencode-session 标头的请求，因此该模板会自动填写“会话标头”字段。使用你的 OpenCode 订阅密钥（opencode 中的 OPENCODE_API_KEY）。该密钥受 opencode 订阅条款约束，保存前请确认允许在 ScopeWeaver 中使用。",
+    "OpenCode Go 订阅网关（https://opencode.ai/zen/go/v1，OpenAI 兼容）。推理强度 max，输出上限 16,384 token（以 max_tokens 发送），上下文窗口 0（默认 200K）。网关会拒绝缺少 x-opencode-session 标头的请求，因此该模板会自动填写“会话标头”字段。使用你的 OpenCode 订阅密钥（opencode 中的 OPENCODE_API_KEY）。该密钥受 opencode 订阅条款约束，保存前请确认允许在 phắc diu 中使用。",
   cheaperInferenceHelp:
     "Cheaper Inference OpenAI 兼容网关（https://api.cheaperinference.com/v1）。省略推理强度（模型默认），输出上限 16,384 token（以 max_completion_tokens 发送），上下文窗口 0（默认 200K）。“加载模型”会列出该密钥可用的其他模型 ID。选择此模板，或将 Base URL 改为网关或从网关改为其他地址时，会清除为其他端点输入的密钥；请明确输入你的 Cheaper Inference API 密钥。",
   opencodeSdk: "OpenCode SDK · 桥接服务",
   sdkGroup: "SDK 桥接服务",
   sdkHelp:
-    "桥接运行时：native CLI/客户端 2.3.0（默认，保留原始工具参数）或 legacy SDK 1.19.4（安全的结构化 JSON，不保留原始字节）。两者均不支持 Windows。主机工具执行和审批仍由 ScopeWeaver 管理。",
+    "桥接运行时：native CLI/客户端 2.3.0（默认，保留原始工具参数）或 legacy SDK 1.19.4（安全的结构化 JSON，不保留原始字节）。两者均不支持 Windows。主机工具执行和审批仍由 phắc diu 管理。",
   sdkSecurity:
     "回环桥接服务仍可能调用云端提供商，因此不能用于仅限本地 LLM 模式。免费模型 ID 只表示当前可用性，不代表订阅使用权或无限使用额度。",
   sdkToken: "桥接令牌",
@@ -3336,16 +3336,16 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "输出受原生模型声明的上限约束。请使用所选模型支持的推理选项；不支持的设置可能在提供商端失败。此输出字段选择器不适用。",
   claudeCode: "Claude Code · 订阅",
   claudeCodeHelp:
-    "通过 ScopeWeaver 服务器上安装的 Claude Code CLI 运行每个模型步骤，并使用在该处登录的 Claude 订阅（Pro、Max、Team 或 Enterprise）。无需也不会保存 API 密钥。ScopeWeaver 保留自己的工具、审批和范围检查；这些调用会关闭 Claude Code 的内置工具、MCP 服务器和技能。",
+    "通过 phắc diu 服务器上安装的 Claude Code CLI 运行每个模型步骤，并使用在该处登录的 Claude 订阅（Pro、Max、Team 或 Enterprise）。无需也不会保存 API 密钥。phắc diu 保留自己的工具、审批和范围检查；这些调用会关闭 Claude Code 的内置工具、MCP 服务器和技能。",
   claudeCodeSignIn:
-    "设置：在服务器上安装 Claude Code，以运行 ScopeWeaver 的同一系统用户运行 claude，并使用 /login 登录。ScopeWeaver 永远不会看到你的 Claude 凭据。如果 claude 不在 PATH 中，请设置 SCOPEWEAVER_CLAUDE_CODE_BIN。",
+    "设置：在服务器上安装 Claude Code，以运行 phắc diu 的同一系统用户运行 claude，并使用 /login 登录。phắc diu 永远不会看到你的 Claude 凭据。如果 claude 不在 PATH 中，请设置 SCOPEWEAVER_CLAUDE_CODE_BIN。",
   claudeCodeBilling:
     "程序化使用（claude -p）计入套餐的 Agent SDK 用量额度，而不是交互式聊天限额。请仅使用你自己的账号；不允许与其他用户共享订阅。",
   claudeCodeTerms: "Anthropic 身份验证与使用条款",
   claudeCodeModelHelp: "使用 Claude Code 别名（opus、sonnet、haiku）或完整模型 ID。",
   claudeCodeOptionsHelp:
     "输出上限由 Claude Code 决定。推理强度通过 --effort 传递；thinking 开关和此输出字段选择器不适用。",
-  sdkSessionHelp: "此桥接服务不支持自定义会话请求头。ScopeWeaver 会为每次请求提供对话历史。",
+  sdkSessionHelp: "此桥接服务不支持自定义会话请求头。phắc diu 会为每次请求提供对话历史。",
   sdkEndpoint: "桥接 URL",
   sdkProxyHelp: "不支持桥接代理。请使用回环 URL，并在桥接服务上配置下游提供商连接。",
   officialModel: "GLM-5.3 模型指南",
@@ -3356,15 +3356,15 @@ export const providers: Record<keyof typeof providersSource, string> = {
   ollamaHost: "Ollama · 本机（127.0.0.1）",
   ollamaDockerHost: "Ollama · 从 Docker 访问主机（host.docker.internal）",
   ollamaCompose: "Ollama · 内置 Compose 服务（ollama）",
-  ollamaHostHelp: "适用于 ScopeWeaver 与 Ollama 运行在同一台机器上，且 Ollama 监听默认地址的情况。",
+  ollamaHostHelp: "适用于 phắc diu 与 Ollama 运行在同一台机器上，且 Ollama 监听默认地址的情况。",
   ollamaDockerHostHelp:
-    "适用于 Docker 中的 ScopeWeaver 访问主机上安装的 Ollama。在容器内，127.0.0.1 指向容器自身。内置 Compose 文件将 host.docker.internal 映射到主机网关。在 Linux 上，主机 Ollama 还必须监听回环以外的地址（OLLAMA_HOST=0.0.0.0:11434），这会将其暴露到网络中；请用防火墙限制 11434 端口。",
+    "适用于 Docker 中的 phắc diu 访问主机上安装的 Ollama。在容器内，127.0.0.1 指向容器自身。内置 Compose 文件将 host.docker.internal 映射到主机网关。在 Linux 上，主机 Ollama 还必须监听回环以外的地址（OLLAMA_HOST=0.0.0.0:11434），这会将其暴露到网络中；请用防火墙限制 11434 端口。",
   ollamaComposeHelp:
     "适用于通过 docker compose --profile local-llm 启动的可选 Ollama 容器。该服务设置了 OLLAMA_NO_CLOUD=1。在 macOS 上，容器无法使用 Apple GPU，只能用 CPU 运行，大模型会很慢；请改为在主机上直接运行 Ollama 并使用主机模板。",
   ollamaDefaultsHelp:
     "模板值：原生 Ollama API、无 API 密钥、上下文窗口 32K（num_ctx 32,768）、每次 1 个请求、keep-alive 30m、输出上限 4,096 个令牌，是否思考由模型决定。从此服务器已安装的模型中选择，优先选择声明支持工具调用的模型。查询失败或列表为空时，模型字段保持空白：请检查服务器并点击加载模型，或手动输入模型标签。不会自动下载或运行模型。",
   ollamaCloudWarning:
-    "Ollama 可以将请求转发到 Ollama 云端模型。ScopeWeaver 无法在你的服务器上关闭此功能：凡是用于不得离开本地网络的工作的 Ollama 服务器，都请设置 OLLAMA_NO_CLOUD=1。",
+    "Ollama 可以将请求转发到 Ollama 云端模型。phắc diu 无法在你的服务器上关闭此功能：凡是用于不得离开本地网络的工作的 Ollama 服务器，都请设置 OLLAMA_NO_CLOUD=1。",
   officialOllama: "Ollama API 文档",
   keyOptional: "Ollama 可不填",
   ollamaKeyHelp:
@@ -3378,7 +3378,7 @@ export const providers: Record<keyof typeof providersSource, string> = {
   contextOllama:
     "Ollama：该值按二进制 K 计算，并作为 options.num_ctx 发送（32 = 32,768 个令牌）。0 表示使用 32。窗口越大，所需 GPU 内存越多。",
   maxTokensFieldOllama: "Ollama 将输出上限作为 options.num_predict 发送；0 表示使用 4,096。此选项不适用。",
-  noTools: "警告：此模型未声明原生工具调用支持。ScopeWeaver 代理需要工具调用来更新资产图和探索图。",
+  noTools: "警告：此模型未声明原生工具调用支持。phắc diu 代理需要工具调用来更新资产图和探索图。",
   noToolsBadge: "不支持工具",
   capabilitiesUnknown: "无法获取能力信息：{error}",
   diagnostics: "Ollama 诊断",
@@ -3461,7 +3461,7 @@ export const settings: Record<keyof typeof settingsSource, string> = {
     "服务器环境中的 SCOPEWEAVER_LOCAL_LLM_ONLY=true无法在此关闭。SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS中的 CIDR 也会额外生效，但无法在此编辑。",
   allowlistLabel: "其他受信任 CIDR",
   allowlistHelp:
-    "每行一个或用逗号分隔。只允许推理服务器，例如局域网或 Docker 主机地址使用 192.168.1.20/32，IPv6 使用 fd00::20/128。请使用 ScopeWeaver 服务器实际连接的地址（Docker 中为主机网关或 Ollama 容器的 IP）。受信任范围内的每台服务器都会被视为本地 LLM 服务器。",
+    "每行一个或用逗号分隔。只允许推理服务器，例如局域网或 Docker 主机地址使用 192.168.1.20/32，IPv6 使用 fd00::20/128。请使用 phắc diu 服务器实际连接的地址（Docker 中为主机网关或 Ollama 容器的 IP）。受信任范围内的每台服务器都会被视为本地 LLM 服务器。",
   localOnlyOn: "已开启仅本地 LLM 网络",
   localOnlyOff: "已关闭仅本地 LLM 网络",
   allowlistSaved: "已保存受信任 CIDR",
@@ -3513,4 +3513,19 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   fileRequired: "请选择要上传的文件",
   repoRequired: "请输入 GitHub 仓库",
   noFindingsHint: "报告列出此任务的发现；在智能体用本地 PoC 确认漏洞之前为空。",
+};
+
+import type { en as taskSkillsSource } from "./taskSkills.ts";
+export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
+  label: "技能",
+  presetLabel: "分类技能集",
+  presetHelp: "此分类下的新任务以这些技能开始。Worker 在自身技能之外还会获得这些技能。已创建的任务保留各自的技能集。",
+  taskHelp:
+    "按分类的技能集自动填写，可修改。此任务的 Worker 在自身技能之外还会获得这些技能。留空则只使用 Agent 默认技能。",
+  search: "搜索技能",
+  empty: "没有匹配的技能",
+  selected: "已选 {count} 个",
+  selectMatching: "选择匹配项（{count}）",
+  clear: "清空",
+  appliedFromCategory: "已应用分类 {name} 的 {count} 个技能",
 };

@@ -8,11 +8,11 @@ export const app: Record<keyof typeof appSource, string> = {
   operator: "オペレーター",
   commandPalette: "コマンドパレット",
   commandSearch: "実行するコマンドを検索…",
-  metaTitle: "ScopeWeaver — 自律型ペネトレーションテストコンソール",
+  metaTitle: "phắc diu — 自律型ペネトレーションテストコンソール",
   metaDescription: "LLM を活用する自律型ペネトレーションテストシステムのコンソール",
   language: "言語",
   languageSelectAria: "画面の言語を選択",
-  attribution: "ScopeWeaver · AGPL-3.0 ライセンス",
+  attribution: "phắc diu · ScopeWeaver · AGPL-3.0 ライセンス",
   notFoundTitle: "ページが見つかりません。",
   notFoundBody: "お探しのページは見つかりませんでした。",
   goHome: "ホームに戻る",
@@ -27,7 +27,7 @@ export const app: Record<keyof typeof appSource, string> = {
   reportFailedStatus: "レポートに失敗しました: {status}",
   mockDownloadContent: "（デモ）{path} のサンプルダウンロード内容。",
   findingExportLayout: "レポート形式",
-  findingExportLayoutDefault: "ScopeWeaver（既定）",
+  findingExportLayoutDefault: "phắc diu（既定）",
   findingExportLayoutHelp:
     "プラットフォーム形式は各プラットフォームの提出フォームに英語で従います。保存済みレポートにないセクションは TODO と表示されます。",
 };
@@ -305,17 +305,17 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0003: "ユーザー名またはパスワードが正しくありません",
   m0004: "ログイン状態を確認中…",
   m0005: "サインイン",
-  m0006: "おかえりなさい。パスワードを入力して ScopeWeaver を続行してください",
+  m0006: "おかえりなさい。パスワードを入力して phắc diu を続行してください",
   m0007: "ユーザー名",
   m0008: "パスワード",
   m0009: "パスワードを入力",
   m0010: "以下を読み、同意します:",
   m0011: "利用規約",
   m0012: "サインイン中…",
-  m0013: "ScopeWeaver 利用規約および免責事項",
+  m0013: "phắc diu 利用規約および免責事項",
   m0014: "バージョン 1.0 · 2026 年 9 月 18 日施行 · サインインする前にすべての条項をお読みください",
   m0015:
-    "本利用規約および免責事項（以下「本声明」）は、ScopeWeaver プロジェクトの作者および貢献者との関係における本ソフトウェアの利用を規定します。利用前にすべての条項を読み、理解してください。特に、太字または色付きのパネルで強調された免責事項、責任の制限および禁止事項を確認してください。",
+    "本利用規約および免責事項（以下「本声明」）は、phắc diu プロジェクトの作者および貢献者との関係における本ソフトウェアの利用を規定します。利用前にすべての条項を読み、理解してください。特に、太字または色付きのパネルで強調された免責事項、責任の制限および禁止事項を確認してください。",
   m0016:
     "本ソフトウェアをダウンロード、インストール、アクセス、その他の方法で利用することにより、本声明のすべてを読み、理解し、その拘束を受けることに同意したものとみなされます。",
   m0017: "第 1 条 · 定義およびオープンソースライセンス",
@@ -358,7 +358,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0042: "パスワードは 8 文字以上である必要があります",
   m0043: "初期設定に失敗しました",
   m0044: "初期パスワードを設定",
-  m0045: "ScopeWeaver へようこそ。アカウントのパスワードを設定してください（8 文字以上）",
+  m0045: "phắc diu へようこそ。アカウントのパスワードを設定してください（8 文字以上）",
   m0046: "新しいパスワード",
   m0047: "8 文字以上",
   m0048: "パスワードの確認",
@@ -1338,7 +1338,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1004: "分類の管理",
   m1005: "タスクの分類管理",
   m1006:
-    "分類はタスクの絞り込みやアーカイブの整理に使います。変更は実行に影響しません。分類を削除すると、そのタスクは未分類に移動します。",
+    "分類はタスクの絞り込みやアーカイブの整理に使います。分類のスキルセットは新しいタスクにコピーされます。名前の変更や移動は実行に影響しません。分類を削除すると、そのタスクは未分類に移動します。",
   m1007: "新しい分類",
   m1008: "分類名",
   m1009: "例: 外部評価",
@@ -1364,7 +1364,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1029: "テスト対象と目標を入力してください。必要に応じて詳細設定を展開できます。",
   m1030: "名前（任意）",
   m1031: "わかりやすいタスク名を入力。例: Acme のウェブサイト評価",
-  m1032: "絞り込みやアーカイブ用に、分類を任意で 1 つ指定します。エージェントの実行には影響しません。",
+  m1032:
+    "絞り込みやアーカイブ用に、分類を任意で 1 つ指定します。分類にスキルセットがある場合、下のタスクのスキルがそのセットで埋められます。",
   m1033: "テスト対象と背景。例: example.com のサイトをテスト",
   m1034: "{p0} 件のファイルをアップロードしました。絶対パスを説明に追記しました（編集可能）",
   m1035: "複数のファイルを選択できます。ワーカーが Read/Bash で開けるよう、絶対パスを説明に追記します",
@@ -1780,7 +1781,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1409: "ストリーミング出力",
   m1410: "出力上限 · 最大トークン",
   m1411:
-    "応答ごとに生成するトークンの上限で、各リクエストに送信します。0（既定）の場合は ScopeWeaver が選択し、エージェントのターンは 32768、Anthropic の単発直接呼び出しは 8192、ネイティブ Ollama は独自の既定値を使用します。これはコンテキストウィンドウとは異なります。コンテキストウィンドウはモデルの総容量であり、ローカルで圧縮の閾値を計算するために使います。上限が小さすぎると、回答が生成される前に推論が途切れる場合があります。",
+    "応答ごとに生成するトークンの上限で、各リクエストに送信します。0（既定）の場合は phắc diu が選択し、エージェントのターンは 32768、Anthropic の単発直接呼び出しは 8192、ネイティブ Ollama は独自の既定値を使用します。これはコンテキストウィンドウとは異なります。コンテキストウィンドウはモデルの総容量であり、ローカルで圧縮の閾値を計算するために使います。上限が小さすぎると、回答が生成される前に推論が途切れる場合があります。",
   m1412: "上限フィールド名",
   m1413: "思考機能の切り替え · thinking.type",
   m1414:
@@ -2829,12 +2830,12 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2407: "ツール呼び出し #{p0} を特定しました",
   m2408: "· 推論を含む",
   m2409: "ライブ配信中…",
-  m2410: "ScopeWeaver — 自律型ペネトレーションテストコンソール",
+  m2410: "phắc diu — 自律型ペネトレーションテストコンソール",
   m2411: "LLM を活用する自律型ペネトレーションテストシステムのコンソール",
   m2412: "補足の質問データを解析できませんでした。パネルを開き直してください",
   m2413: "認証されていません",
   m2414:
-    "# ScopeWeaver ペネトレーションテストレポート — Acme Corp\n\n## 概要\n- スコープ: acme.com（www / admin / api / shop / vpn サブドメインを含む）\n- 確認済みの検出事項: 6（高 3 · 中 3 · 低 2）\n- エンジンモード: exploring\n\n## 主な検出事項\n1. **[高] 管理者の既定パスワード** admin.acme.com の admin/admin123 → 管理者の全権限。\n2. **[高] SQL インジェクション** www.acme.com/search?q= → acme_prod の読み取り権限。\n3. **[高] IDOR** api.acme.com/v1/orders?id= → 電話番号や住所を含む他のユーザーの注文が公開。\n4. **[中] 反射型 XSS**、**.git ソースの公開**、**ログインのレート制限なし**。\n\n## 推奨事項\n- 管理者パスワードの変更と MFA を必須にし、既定の認証情報を禁止する。\n- 検索クエリのパラメーター化と出力のエンコードを行う。\n- API のオブジェクト単位の認可を徹底し、弱い JWT シークレットを置き換える。\n\n> 画面のデモンストレーション専用に、模擬データから生成したデモレポート。",
+    "# phắc diu ペネトレーションテストレポート — Acme Corp\n\n## 概要\n- スコープ: acme.com（www / admin / api / shop / vpn サブドメインを含む）\n- 確認済みの検出事項: 6（高 3 · 中 3 · 低 2）\n- エンジンモード: exploring\n\n## 主な検出事項\n1. **[高] 管理者の既定パスワード** admin.acme.com の admin/admin123 → 管理者の全権限。\n2. **[高] SQL インジェクション** www.acme.com/search?q= → acme_prod の読み取り権限。\n3. **[高] IDOR** api.acme.com/v1/orders?id= → 電話番号や住所を含む他のユーザーの注文が公開。\n4. **[中] 反射型 XSS**、**.git ソースの公開**、**ログインのレート制限なし**。\n\n## 推奨事項\n- 管理者パスワードの変更と MFA を必須にし、既定の認証情報を禁止する。\n- 検索クエリのパラメーター化と出力のエンコードを行う。\n- API のオブジェクト単位の認可を徹底し、弱い JWT シークレットを置き換える。\n\n> 画面のデモンストレーション専用に、模擬データから生成したデモレポート。",
   m2415: "アップロードに失敗しました: {p0}",
   m2416: "（デモ）{p0} のサンプルダウンロード内容。",
   m2417: "ダウンロードに失敗しました: {p0}",
@@ -3158,11 +3159,11 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m2682: "探索経路のヒント",
   m2683: "管理画面と API の認可を優先",
   m2684: "認可テストの指針を強化",
-  m2685: "あなたは ScopeWeaver のプランナーです…",
+  m2685: "あなたは phắc diu のプランナーです…",
   m2686: "初期調整",
-  m2687: "あなたは ScopeWeaver のプランナーです（v2）…",
+  m2687: "あなたは phắc diu のプランナーです（v2）…",
   m2688:
-    "あなたは ScopeWeaver の「{p0}」です。\n目標: {{.Goal}}\n資産の概要: {{.AssetSummary}}\n経路のヒント: {{.RouteHint}}\nこの情報を使って探索を続け、ツールで結果をグラフに書き込んでください。",
+    "あなたは phắc diu の「{p0}」です。\n目標: {{.Goal}}\n資産の概要: {{.AssetSummary}}\n経路のヒント: {{.RouteHint}}\nこの情報を使って探索を続け、ツールで結果をグラフに書き込んでください。",
   m2689: "時間・ステップ数の予算が残りわずかです。確認済みの検出事項を要約し、探索方針の最終状態を記録してください。",
   m2690: "タスクがタイムアウトしました。即座に終了処理を行い、現在の結論を永続化してください。",
   m2691: "IP の Shodan ホスト情報を照会",
@@ -3392,9 +3393,9 @@ export const providers: Record<keyof typeof providersSource, string> = {
   generalHelp:
     "General API のエンドポイントと API 課金を使用します。Coding Plan のサブスクリプション枠とは別です。Z.ai アカウントのモデル利用権限と課金を確認してください。",
   codingHelp:
-    "参考情報のみです。Coding Plan は別のエンドポイントとサブスクリプション枠を使用します。Z.ai は公式対応ツールのみに利用を制限しており、ScopeWeaver は対象に含まれていません。このエンドポイントを ScopeWeaver で利用する前に、Z.ai の許可を得てください。",
+    "参考情報のみです。Coding Plan は別のエンドポイントとサブスクリプション枠を使用します。Z.ai は公式対応ツールのみに利用を制限しており、phắc diu は対象に含まれていません。このエンドポイントを phắc diu で利用する前に、Z.ai の許可を得てください。",
   modelHelp:
-    "GLM-5.3 はテキスト専用で、コンテキストは 1M トークンです。推論は有効のままにする必要があり、対応する推論強度は low、high、max です。このテンプレートは low、出力上限 16,384 トークン、コンテキストウィンドウ 0（既定 200K）を選択します。ScopeWeaver の小規模なタスク 1 件の測定では、同じ検出事項に到達した際に low が使ったトークンは max の半分未満でした。難しいタスクでは推論強度を上げ、モデルを変更する場合はこれらの設定も見直してください。",
+    "GLM-5.3 はテキスト専用で、コンテキストは 1M トークンです。推論は有効のままにする必要があり、対応する推論強度は low、high、max です。このテンプレートは low、出力上限 16,384 トークン、コンテキストウィンドウ 0（既定 200K）を選択します。phắc diu の小規模なタスク 1 件の測定では、同じ検出事項に到達した際に low が使ったトークンは max の半分未満でした。難しいタスクでは推論強度を上げ、モデルを変更する場合はこれらの設定も見直してください。",
   deepseek: "DeepSeek · deepseek-flash（節約）",
   claude: "Anthropic Claude · Haiku 5.5（節約）",
   openai: "OpenAI · GPT-6 Luna、Responses API（節約）",
@@ -3416,13 +3417,13 @@ export const providers: Record<keyof typeof providersSource, string> = {
   openrouterHelp:
     "OpenRouter 経由の DeepSeek V4.1 Flash です。推論強度 low、max_tokens として送信する出力上限 16,384 トークン、コンテキストウィンドウ 0（既定 200K）を使用します。OpenRouter は繰り返されるプレフィックスを自動でキャッシュします。削減効果は未測定です。",
   opencodeGoHelp:
-    "OpenCode Go のサブスクリプションゲートウェイ（https://opencode.ai/zen/go/v1、OpenAI 互換）です。推論強度 max、max_tokens として送信する出力上限 16,384 トークン、コンテキストウィンドウ 0（既定 200K）を使用します。ゲートウェイは x-opencode-session ヘッダーのないリクエストを拒否するため、このテンプレートが「セッションヘッダー」欄を設定します。OpenCode のサブスクリプションキー（opencode の OPENCODE_API_KEY）を使用します。このキーは opencode 独自のサブスクリプション規約に従うため、保存前に ScopeWeaver からの利用が認められることを確認してください。",
+    "OpenCode Go のサブスクリプションゲートウェイ（https://opencode.ai/zen/go/v1、OpenAI 互換）です。推論強度 max、max_tokens として送信する出力上限 16,384 トークン、コンテキストウィンドウ 0（既定 200K）を使用します。ゲートウェイは x-opencode-session ヘッダーのないリクエストを拒否するため、このテンプレートが「セッションヘッダー」欄を設定します。OpenCode のサブスクリプションキー（opencode の OPENCODE_API_KEY）を使用します。このキーは opencode 独自のサブスクリプション規約に従うため、保存前に phắc diu からの利用が認められることを確認してください。",
   cheaperInferenceHelp:
     "Cheaper Inference の OpenAI 互換ゲートウェイ（https://api.cheaperinference.com/v1）。推論強度は省略（モデルの既定値）、出力上限 16,384 トークン（max_completion_tokens として送信）、コンテキストウィンドウ 0（既定 200K）。「モデルを読み込む」で、このキーで使える他のモデル ID を表示します。このテンプレートを選ぶか、ベース URL をゲートウェイへ、またはゲートウェイから変更すると、別のエンドポイント用に入力したキーは消去されます。Cheaper Inference の API キーを明示的に入力してください。",
   opencodeSdk: "OpenCode SDK · ブリッジ",
   sdkGroup: "SDK ブリッジ",
   sdkHelp:
-    "ブリッジの実行環境は native CLI／クライアント 2.3.0（既定、ツール引数の原文を保持）または legacy SDK 1.19.4（安全な構造の JSON。元のバイト列は保持しません）です。どちらも Windows には対応していません。ホスト側のツール実行と承認は引き続き ScopeWeaver が管理します。",
+    "ブリッジの実行環境は native CLI／クライアント 2.3.0（既定、ツール引数の原文を保持）または legacy SDK 1.19.4（安全な構造の JSON。元のバイト列は保持しません）です。どちらも Windows には対応していません。ホスト側のツール実行と承認は引き続き phắc diu が管理します。",
   sdkSecurity:
     "ループバックのブリッジもクラウドプロバイダーを呼び出せるため、ローカル専用 LLM モードでは使用できません。無料モデルの ID は現在の利用可能性を示すもので、サブスクリプションの利用権や無制限の利用枠を保証しません。",
   sdkToken: "ブリッジトークン",
@@ -3435,9 +3436,9 @@ export const providers: Record<keyof typeof providersSource, string> = {
     "出力はネイティブモデルが宣言する上限までに制限します。選択したモデルが対応する推論オプションを使用してください。未対応の設定はプロバイダー側で失敗する場合があります。この出力フィールドの選択は適用されません。",
   claudeCode: "Claude Code · サブスクリプション",
   claudeCodeHelp:
-    "ScopeWeaver サーバーにインストールされた Claude Code CLI で各モデルステップを実行し、そこでサインインしている Claude サブスクリプション（Pro、Max、Team、Enterprise）を使用します。API キーは不要で、保存もしません。ScopeWeaver は独自のツール、承認、スコープチェックを維持し、これらの呼び出しでは Claude Code の組み込みツール、MCP サーバー、スキルを無効にします。",
+    "phắc diu サーバーにインストールされた Claude Code CLI で各モデルステップを実行し、そこでサインインしている Claude サブスクリプション（Pro、Max、Team、Enterprise）を使用します。API キーは不要で、保存もしません。phắc diu は独自のツール、承認、スコープチェックを維持し、これらの呼び出しでは Claude Code の組み込みツール、MCP サーバー、スキルを無効にします。",
   claudeCodeSignIn:
-    "設定: サーバーに Claude Code をインストールし、ScopeWeaver を実行する OS ユーザーで claude を起動して /login でサインインしてください。ScopeWeaver が Claude の認証情報を見ることはありません。claude が PATH にない場合は SCOPEWEAVER_CLAUDE_CODE_BIN を設定してください。",
+    "設定: サーバーに Claude Code をインストールし、phắc diu を実行する OS ユーザーで claude を起動して /login でサインインしてください。phắc diu が Claude の認証情報を見ることはありません。claude が PATH にない場合は SCOPEWEAVER_CLAUDE_CODE_BIN を設定してください。",
   claudeCodeBilling:
     "プログラムによる利用（claude -p）は、対話チャットの上限ではなくプランの Agent SDK 利用枠から差し引かれます。ご自身のアカウントのみを使用してください。サブスクリプションを他のユーザーと共有することはできません。",
   claudeCodeTerms: "Anthropic の認証と利用規約",
@@ -3445,7 +3446,7 @@ export const providers: Record<keyof typeof providersSource, string> = {
   claudeCodeOptionsHelp:
     "出力上限は Claude Code が決定します。推論の強度は --effort として渡されます。thinking の切り替えとこの出力フィールドの選択は適用されません。",
   sdkSessionHelp:
-    "このブリッジはカスタムセッションヘッダーに対応していません。ScopeWeaver がリクエストごとに会話履歴を渡します。",
+    "このブリッジはカスタムセッションヘッダーに対応していません。phắc diu がリクエストごとに会話履歴を渡します。",
   sdkEndpoint: "ブリッジ URL",
   sdkProxyHelp:
     "ブリッジ用のプロキシには対応していません。ループバック URL を使い、接続先プロバイダーへの接続はブリッジ側で設定してください。",
@@ -3457,15 +3458,15 @@ export const providers: Record<keyof typeof providersSource, string> = {
   ollamaHost: "Ollama · 同じマシン（127.0.0.1）",
   ollamaDockerHost: "Ollama · Docker からホストへ接続（host.docker.internal）",
   ollamaCompose: "Ollama · 同梱の Compose サービス（ollama）",
-  ollamaHostHelp: "Ollama が既定のアドレスで待ち受けるマシン上で、ScopeWeaver を直接実行する場合に使用します。",
+  ollamaHostHelp: "Ollama が既定のアドレスで待ち受けるマシン上で、phắc diu を直接実行する場合に使用します。",
   ollamaDockerHostHelp:
-    "Docker 内の ScopeWeaver から、ホストにインストールした Ollama に接続する場合に使用します。コンテナー内の 127.0.0.1 は、そのコンテナー自身を指します。同梱の Compose ファイルは host.docker.internal をホストゲートウェイに割り当てます。Linux では、ホストの Ollama がループバック以外でも待ち受ける必要があります（OLLAMA_HOST=0.0.0.0:11434）。これによりネットワークに公開されるため、ファイアウォールでポート 11434 を制限してください。",
+    "Docker 内の phắc diu から、ホストにインストールした Ollama に接続する場合に使用します。コンテナー内の 127.0.0.1 は、そのコンテナー自身を指します。同梱の Compose ファイルは host.docker.internal をホストゲートウェイに割り当てます。Linux では、ホストの Ollama がループバック以外でも待ち受ける必要があります（OLLAMA_HOST=0.0.0.0:11434）。これによりネットワークに公開されるため、ファイアウォールでポート 11434 を制限してください。",
   ollamaComposeHelp:
     "docker compose --profile local-llm で起動する任意の Ollama コンテナー用です。このサービスは OLLAMA_NO_CLOUD=1 を設定します。macOS のコンテナーは Apple GPU を利用できないため、CPU のみで動作し、大きなモデルでは遅くなります。代わりに Ollama をネイティブで実行し、ホスト用テンプレートを使用してください。",
   ollamaDefaultsHelp:
     "テンプレートの値: ネイティブ Ollama API、API キーなし、コンテキストウィンドウ 32 K（num_ctx 32,768）、同時リクエスト 1 件、キープアライブ 30m、出力上限 4,096 トークン、思考機能はモデルに任せます。このサーバーにインストール済みのモデルから、ツール対応を宣言しているものを優先して選択します。検出に失敗した場合や一覧が空の場合、モデル欄は空欄のままです。サーバーを確認して「モデルを読み込む」を使用するか、モデルタグを入力してください。モデルのダウンロードや実行は自動では行いません。",
   ollamaCloudWarning:
-    "Ollama はリクエストを Ollama のクラウドモデルへ転送できます。ScopeWeaver からサーバー上のこの機能を無効にすることはできません。ネットワーク外に出してはならない作業に使うすべての Ollama サーバーで、OLLAMA_NO_CLOUD=1 を設定してください。",
+    "Ollama はリクエストを Ollama のクラウドモデルへ転送できます。phắc diu からサーバー上のこの機能を無効にすることはできません。ネットワーク外に出してはならない作業に使うすべての Ollama サーバーで、OLLAMA_NO_CLOUD=1 を設定してください。",
   officialOllama: "Ollama API ドキュメント",
   keyOptional: "Ollama では任意",
   ollamaKeyHelp:
@@ -3482,7 +3483,7 @@ export const providers: Record<keyof typeof providersSource, string> = {
   maxTokensFieldOllama:
     "Ollama は出力上限を options.num_predict として送信します。0 の場合は 4,096 を使用します。この選択項目は適用されません。",
   noTools:
-    "警告: このモデルはネイティブのツール呼び出し対応を宣言していません。ScopeWeaver のエージェントは、資産グラフと探索グラフを更新するためにツール呼び出しを必要とします。",
+    "警告: このモデルはネイティブのツール呼び出し対応を宣言していません。phắc diu のエージェントは、資産グラフと探索グラフを更新するためにツール呼び出しを必要とします。",
   noToolsBadge: "ツール非対応",
   capabilitiesUnknown: "機能情報を取得できません: {error}",
   diagnostics: "Ollama の診断",
@@ -3571,7 +3572,7 @@ export const settings: Record<keyof typeof settingsSource, string> = {
     "サーバー環境の SCOPEWEAVER_LOCAL_LLM_ONLY=trueは、ここでは解除できません。SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRSの CIDR も適用されますが、ここでは編集できません。",
   allowlistLabel: "追加で信頼する CIDR",
   allowlistHelp:
-    "1 行に 1 件、またはカンマ区切りで入力してください。推論サーバーのみを許可してください。例として、LAN または Docker ホストのアドレスには 192.168.1.20/32、IPv6 には fd00::20/128 を指定します。ScopeWeaver サーバーが実際に接続するアドレス（Docker ではホストゲートウェイまたは Ollama コンテナーの IP）を使用してください。信頼する範囲内のすべてのサーバーは、ローカル LLM サーバーとして扱われます。",
+    "1 行に 1 件、またはカンマ区切りで入力してください。推論サーバーのみを許可してください。例として、LAN または Docker ホストのアドレスには 192.168.1.20/32、IPv6 には fd00::20/128 を指定します。phắc diu サーバーが実際に接続するアドレス（Docker ではホストゲートウェイまたは Ollama コンテナーの IP）を使用してください。信頼する範囲内のすべてのサーバーは、ローカル LLM サーバーとして扱われます。",
   localOnlyOn: "LLM のローカル限定接続を有効にしました",
   localOnlyOff: "LLM のローカル限定接続を無効にしました",
   allowlistSaved: "信頼する CIDR を保存しました",
@@ -3625,4 +3626,20 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   repoRequired: "GitHub リポジトリを入力してください",
   noFindingsHint:
     "レポートにはこのタスクの検出結果が入ります。エージェントがローカル PoC でバグを確認するまでは空です。",
+};
+
+import type { en as taskSkillsSource } from "./taskSkills.ts";
+export const taskSkills: Record<keyof typeof taskSkillsSource, string> = {
+  label: "スキル",
+  presetLabel: "分類のスキルセット",
+  presetHelp:
+    "この分類の新しいタスクは、これらのスキルで開始します。ワーカーは自身のスキルに加えてこれらを受け取ります。作成済みのタスクは自身のセットを保持します。",
+  taskHelp:
+    "分類のスキルセットで埋められ、変更できます。このタスクのワーカーは自身のスキルに加えてこれらを受け取ります。空にするとエージェントの既定のスキルのみを使います。",
+  search: "スキルを検索",
+  empty: "一致するスキルがありません",
+  selected: "{count} 件選択",
+  selectMatching: "一致を選択 ({count})",
+  clear: "クリア",
+  appliedFromCategory: "分類 {name} のスキル {count} 件を適用しました",
 };

@@ -1599,6 +1599,10 @@ type createTaskReq struct {
 	CoverageEnabled      *bool    `json:"coverage_enabled,omitempty"`  // Asset coverage defaults true. False disables calculation/display/automatic scope accumulation and hides add_task_scope/list_untested_assets; company associations remain available.
 	// InterceptRules stores task-local asset interception/allow rules in task_intercept_rules, never the global table.
 	InterceptRules []taskInterceptRuleReq `json:"intercept_rules,omitempty"`
+	// SkillNames is the task's skill set (skill folder names). Omitted/null copies the
+	// category's skill preset; [] explicitly selects none. Workers see these skills in
+	// addition to their own agent skill visibility.
+	SkillNames []string `json:"skill_names"`
 }
 
 func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
@@ -1650,6 +1654,10 @@ func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 400, locale.Text(responseLanguage(w), "Invalid task interception rules: ")+locale.ErrorMessage(responseLanguage(w), err))
 		return
 	}
+	if _, err := db.NormalizeTaskSkillNames(req.SkillNames); err != nil {
+		writeErr(w, 400, locale.Text(responseLanguage(w), "Invalid skill set: use skill folder names, at most 1000"))
+		return
+	}
 	t, err := s.m.CreateTaskWithOptions(req.Description, req.Goal, db.TaskCreateOptions{
 		Language: locale.FromRequest(r),
 		Name:     strings.TrimSpace(req.Name), CategoryID: req.CategoryID,
@@ -1657,6 +1665,7 @@ func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
 		TimeoutSeconds: req.TimeoutSeconds, PlanHeartbeatSeconds: req.PlanHeartbeatSeconds,
 		CoverageEnabled: req.CoverageEnabled,
 		InterceptRules:  interceptRules,
+		SkillNames:      req.SkillNames,
 	})
 	if err != nil {
 		if errors.Is(err, db.ErrTaskCategoryInvalid) || errors.Is(err, db.ErrTaskCategoryNotFound) {

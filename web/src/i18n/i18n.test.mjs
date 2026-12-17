@@ -99,8 +99,9 @@ test("every shipped catalog is complete and preserves placeholders and rich tags
   // + 2 Cheaper Inference template keys (providers.cheaperInference, providers.cheaperInferenceHelp)
   // + 7 Claude Code subscription provider labels (providers.claudeCode*)
   // + 3 findings export platform-layout labels (app.findingExportLayout*)
-  // + 39 0-day hunt page labels (zeroday.*).
-  assert.equal(Object.keys(catalogs.en).length, 3337);
+  // + 39 0-day hunt page labels (zeroday.*)
+  // + 10 task skill set labels (taskSkills.*).
+  assert.equal(Object.keys(catalogs.en).length, 3347);
   assert.deepEqual(catalogLocales.sort(), [...LOCALES].sort());
   assert.deepEqual(Object.keys(catalogs).sort(), [...LOCALES].sort());
   for (const locale of LOCALES) checkCatalog(catalogs.en, catalogs[locale], locale);
