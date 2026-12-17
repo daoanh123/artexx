@@ -669,6 +669,7 @@ export const api = {
     source: "github" | "upload";
     repoUrl?: string;
     ref?: string;
+    patchRef?: string;
     file?: File;
     name?: string;
     platform: string;
@@ -678,6 +679,7 @@ export const api = {
     fd.append("source", input.source);
     if (input.repoUrl) fd.append("repo_url", input.repoUrl);
     if (input.ref) fd.append("ref", input.ref);
+    if (input.patchRef) fd.append("patch_ref", input.patchRef);
     if (input.file) fd.append("file", input.file);
     if (input.name) fd.append("name", input.name);
     fd.append("platform", input.platform);

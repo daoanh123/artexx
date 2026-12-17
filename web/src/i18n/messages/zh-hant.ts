@@ -3482,6 +3482,9 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   sourceUpload: "上傳應用程式或壓縮檔",
   repoUrl: "儲存庫 URL",
   ref: "分支或標籤（選填）",
+  patchRef: "修補差異的修正版本（選填）",
+  patchRefHelp:
+    "包含安全修正的標籤、分支或提交。與上方版本（或該提交的父提交）做差異比對，在本機重現該漏洞並尋找未修補的變種。",
   file: "應用程式檔案",
   fileHelp:
     "APK/AAB、JAR/WAR/DEX、IPA、.NET EXE/DLL、ELF/Mach-O，或原始碼的 zip/tar。伺服器上已安裝的反編譯器（jadx、apktool、ilspycmd）會自動執行，其餘交給代理處理。",

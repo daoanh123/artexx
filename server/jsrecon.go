@@ -268,7 +268,7 @@ func (s *Server) recordJSHunt(rec *jsReconRecord, pkg, name, repoURL, ref, versi
 		notes += "\n" + rec.Notes
 	}
 	hn := jsReconHunt{Package: pkg, Name: name, RepoURL: repoURL, Ref: ref, Auto: auto}
-	h, err := s.startGitHubZeroDay(name+libVersionSuffix(version), repoURL, ref, rec.Platform, notes, rec.Language)
+	h, err := s.startGitHubZeroDay(name+libVersionSuffix(version), repoURL, ref, "", rec.Platform, notes, rec.Language)
 	if err != nil {
 		hn.Error = err.Error()
 	} else {

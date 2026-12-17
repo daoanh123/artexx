@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/cskwork/scopeweaver/db"
@@ -96,29 +97,46 @@ func (s *Server) autoValidateOnce(ctx context.Context) {
 // GET/PUT /api/findings/auto-validate
 func (s *Server) getFindingAutoValidate(w http.ResponseWriter, _ *http.Request) {
 	on, _ := s.autoValidateEnabled()
-	writeJSON(w, 200, map[string]bool{"enabled": on})
+	writeJSON(w, 200, map[string]any{"enabled": on, "votes": db.ValidationVotes(s.m.pg)})
 }
 
 func (s *Server) putFindingAutoValidate(w http.ResponseWriter, r *http.Request) {
 	var req struct {
-		Enabled bool `json:"enabled"`
+		Enabled *bool `json:"enabled"` // omitted = unchanged
+		// Votes: independent validators per finding (1-5, optional). With more
+		// than one, a majority must reproduce it before it is confirmed.
+		Votes *int `json:"votes"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&req); err != nil {
 		writeErr(w, 400, "Invalid request body")
 		return
 	}
 	was, _ := s.autoValidateEnabled()
-	if req.Enabled && !was {
+	enabled := was
+	if req.Enabled != nil {
+		enabled = *req.Enabled
+	}
+	if enabled && !was {
 		// Re-enabling validates only findings reported from now on.
 		_ = s.m.pg.SetSetting(autoValidateSinceKey, time.Now().UTC().Format(time.RFC3339))
 	}
 	v := "false"
-	if req.Enabled {
+	if enabled {
 		v = "true"
+	}
+	if req.Votes != nil {
+		if *req.Votes < 1 || *req.Votes > 5 {
+			writeErr(w, 400, "votes must be between 1 and 5")
+			return
+		}
+		if err := s.m.pg.SetSetting(db.ValidationVotesKey, strconv.Itoa(*req.Votes)); err != nil {
+			writeError(w, 500, err)
+			return
+		}
 	}
 	if err := s.m.pg.SetSetting(autoValidateKey, v); err != nil {
 		writeError(w, 500, err)
 		return
 	}
-	writeJSON(w, 200, map[string]bool{"enabled": req.Enabled})
+	writeJSON(w, 200, map[string]any{"enabled": enabled, "votes": db.ValidationVotes(s.m.pg)})
 }

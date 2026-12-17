@@ -3677,6 +3677,9 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   sourceUpload: "Subir aplicación o archivo comprimido",
   repoUrl: "URL del repositorio",
   ref: "Rama o etiqueta (opcional)",
+  patchRef: "Versión corregida para patch-diff (opcional)",
+  patchRefHelp:
+    "Etiqueta, rama o commit con una corrección de seguridad. Se compara con la versión anterior (o con el padre del commit), se reproduce el fallo en local y se buscan variantes sin parchear.",
   file: "Archivo de la aplicación",
   fileHelp:
     "APK/AAB, JAR/WAR/DEX, IPA, EXE/DLL de .NET, ELF/Mach-O, o un zip/tar del código. Los descompiladores instalados en el servidor (jadx, apktool, ilspycmd) se ejecutan automáticamente; el resto queda para los agentes.",
