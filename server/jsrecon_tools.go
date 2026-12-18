@@ -15,7 +15,9 @@ import (
 	actool "github.com/Autumn-27/norma/tool"
 	"github.com/cskwork/scopeweaver/jsrecon"
 	"github.com/cskwork/scopeweaver/locale"
+	"github.com/cskwork/scopeweaver/patchdiff"
 	"github.com/cskwork/scopeweaver/report"
+	"github.com/cskwork/scopeweaver/scout"
 )
 
 const (
@@ -89,23 +91,25 @@ func (s *Server) reconTools(_ ...locale.Lang) []actool.CoreTool {
 			"Open a source-level 0-day hunt on a third-party framework/library the target uses (normally one returned by js_recon). The exact version is cloned from GitHub to the local work directory, reviewed by agents, built and run locally with a harness, and each bug is proven with a local PoC only (never against the live target). "+
 				"Runs in the background and shows on the 0-day hunt page; returns the hunt id and local directory. Pass recon_id to link the hunt to that recon and give the hunters the target's usage of the library.",
 			objSchema(map[string]any{
-				"repo_url": strParam("GitHub repository URL, e.g. https://github.com/jquery/jquery"),
-				"ref":      strParam("Git tag or branch matching the version the target runs (the ref from js_recon); empty = default branch"),
-				"name":     strParam("Library name, e.g. jQuery"),
-				"version":  strParam("Version the target runs, e.g. 3.4.1"),
-				"package":  strParam("npm package name, if known"),
-				"recon_id": strParam("Optional js_recon id this library came from"),
-				"notes":    strParam("Optional extra focus for the hunters, e.g. how the target calls the library"),
+				"repo_url":  strParam("GitHub repository URL, e.g. https://github.com/jquery/jquery"),
+				"ref":       strParam("Git tag or branch matching the version the target runs (the ref from js_recon); empty = default branch"),
+				"name":      strParam("Library name, e.g. jQuery"),
+				"version":   strParam("Version the target runs, e.g. 3.4.1"),
+				"package":   strParam("npm package name, if known"),
+				"recon_id":  strParam("Optional js_recon id this library came from"),
+				"patch_ref": strParam("Optional fixed version (tag/branch/commit) of a known security fix: the hunt diffs it against ref (or its parent commit when ref is empty), reproduces that 1-day locally and hunts unpatched variants"),
+				"notes":     strParam("Optional extra focus for the hunters, e.g. how the target calls the library"),
 			}, "repo_url"),
 			func(ctx context.Context, in json.RawMessage) (actool.Result, error) {
 				var a struct {
-					RepoURL string `json:"repo_url"`
-					Ref     string `json:"ref"`
-					Name    string `json:"name"`
-					Version string `json:"version"`
-					Package string `json:"package"`
-					ReconID string `json:"recon_id"`
-					Notes   string `json:"notes"`
+					RepoURL  string `json:"repo_url"`
+					Ref      string `json:"ref"`
+					Name     string `json:"name"`
+					Version  string `json:"version"`
+					Package  string `json:"package"`
+					ReconID  string `json:"recon_id"`
+					PatchRef string `json:"patch_ref"`
+					Notes    string `json:"notes"`
 				}
 				if err := json.Unmarshal(in, &a); err != nil {
 					return actool.Errorf(fmt.Sprintf("invalid input: %v", err)), nil
@@ -115,7 +119,8 @@ func (s *Server) reconTools(_ ...locale.Lang) []actool.CoreTool {
 				if name == "" {
 					name = strings.TrimSpace(a.Package)
 				}
-				if a.ReconID != "" {
+				a.PatchRef = strings.TrimSpace(a.PatchRef)
+				if a.ReconID != "" && a.PatchRef == "" {
 					rec, err := s.loadJSRecon(strings.TrimSpace(a.ReconID))
 					if err != nil {
 						return actool.Errorf(fmt.Sprintf("recon not found: %s", a.ReconID)), nil
@@ -141,13 +146,95 @@ func (s *Server) reconTools(_ ...locale.Lang) []actool.CoreTool {
 				if a.Notes != "" {
 					notes += "\n" + truncateRunes(strings.TrimSpace(a.Notes), 4000)
 				}
-				h, err := s.startGitHubZeroDay(name+libVersionSuffix(a.Version), a.RepoURL, a.Ref, string(report.StyleGitHub), notes, locale.FromContext(ctx))
+				h, err := s.startGitHubZeroDay(name+libVersionSuffix(a.Version), a.RepoURL, a.Ref, a.PatchRef, string(report.StyleGitHub), notes, locale.FromContext(ctx))
 				if err != nil {
 					return actool.Errorf(fmt.Sprintf("%v", err)), nil
 				}
 				return jsonResult(s.zeroDayToolResult(h.ID, a.RepoURL, a.Ref))
 			}),
+		roTool("check_patch_root_cause",
+			"Deterministic hallucination check for a patch-diff hunt: give the hunt's changeset.json path and your root-cause statement with function/variable names in backticks; returns the names that do not appear anywhere in the patch. Rewrite the statement until unknown is empty.",
+			objSchema(map[string]any{
+				"changeset": strParam("Absolute path to <hunt dir>/patch/changeset.json"),
+				"statement": strParam("Root-cause statement, symbols in backticks"),
+			}, "changeset", "statement"),
+			func(_ context.Context, in json.RawMessage) (actool.Result, error) {
+				var a struct {
+					Changeset string `json:"changeset"`
+					Statement string `json:"statement"`
+				}
+				if err := json.Unmarshal(in, &a); err != nil {
+					return actool.Errorf(fmt.Sprintf("invalid input: %v", err)), nil
+				}
+				root := filepath.Clean(s.zeroDayRoot()) + string(filepath.Separator)
+				p := filepath.Clean(a.Changeset)
+				if !strings.HasPrefix(p, root) || filepath.Base(p) != "changeset.json" {
+					return actool.Errorf("changeset must be a patch/changeset.json inside the 0-day hunt directory"), nil
+				}
+				b, err := os.ReadFile(p)
+				if err != nil {
+					return actool.Errorf(fmt.Sprintf("read changeset: %v", err)), nil
+				}
+				var cs patchdiff.ChangeSet
+				if err := json.Unmarshal(b, &cs); err != nil {
+					return actool.Errorf(fmt.Sprintf("parse changeset: %v", err)), nil
+				}
+				unknown := cs.UnknownSymbols(a.Statement)
+				return jsonResult(map[string]any{"ok": len(unknown) == 0, "unknown": unknown, "patch_symbols": cs.Symbols})
+			}),
+		s.compareAccessTool(),
+		s.scanImageTool(),
+		roTool("scout_hypotheses",
+			"Zero-token hypothesis generation (cain-agent scout): turns endpoints into a prioritised list of 'test <class> on <endpoint> because <signal>' with the first concrete check and the skill to load. Use it between recon and testing instead of loading every skill. Pass endpoints (URLs or paths, optionally 'POST /path'), or recon_id to use a js_recon result. Rules are conservative: endpoints without a signal yield nothing.",
+			objSchema(map[string]any{
+				"endpoints": map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "URLs or paths, e.g. https://x.test/api/orders/12, POST /api/upload, /download?file=a.pdf"},
+				"recon_id":  strParam("Optional js_recon id: use its extracted endpoints"),
+				"max":       map[string]any{"type": "integer", "description": "Maximum hypotheses (default 40, max 200)"},
+			}),
+			func(_ context.Context, in json.RawMessage) (actool.Result, error) {
+				var a struct {
+					Endpoints []string `json:"endpoints"`
+					ReconID   string   `json:"recon_id"`
+					Max       int      `json:"max"`
+				}
+				if err := json.Unmarshal(in, &a); err != nil {
+					return actool.Errorf(fmt.Sprintf("invalid input: %v", err)), nil
+				}
+				if a.ReconID != "" {
+					rec, err := s.loadJSRecon(strings.TrimSpace(a.ReconID))
+					if err != nil {
+						return actool.Errorf(fmt.Sprintf("recon not found: %s", a.ReconID)), nil
+					}
+					a.Endpoints = append(a.Endpoints, s.jsReconEndpoints(rec)...)
+				}
+				if len(a.Endpoints) == 0 {
+					return actool.Errorf("give endpoints or recon_id"), nil
+				}
+				if len(a.Endpoints) > 5000 {
+					a.Endpoints = a.Endpoints[:5000]
+				}
+				if a.Max <= 0 {
+					a.Max = 40
+				}
+				if a.Max > 200 {
+					a.Max = 200
+				}
+				hs := scout.Generate(a.Endpoints, a.Max)
+				return jsonResult(map[string]any{"hypotheses": hs, "count": len(hs), "endpoints_checked": len(a.Endpoints)})
+			}),
 	}
+}
+
+func (s *Server) jsReconEndpoints(rec *jsReconRecord) []string {
+	var rep jsrecon.Report
+	if b, err := os.ReadFile(filepath.Join(s.jsReconRoot(), rec.ID, "report.json")); err == nil {
+		_ = json.Unmarshal(b, &rep)
+	}
+	out := make([]string, 0, len(rep.Endpoints))
+	for _, e := range rep.Endpoints {
+		out = append(out, e.Value)
+	}
+	return out
 }
 
 func (s *Server) zeroDayToolResult(id, repo, ref string) map[string]any {
@@ -174,7 +261,8 @@ func (s *Server) jsReconToolSummary(rec *jsReconRecord) map[string]any {
 			other = append(other, e.Value)
 		}
 	}
-	endpoints := append(api, other...)
+	all := append(api, other...)
+	endpoints := all
 	if len(endpoints) > jsReconToolMaxEndpoints {
 		endpoints = endpoints[:jsReconToolMaxEndpoints]
 	}
@@ -199,6 +287,7 @@ func (s *Server) jsReconToolSummary(rec *jsReconRecord) map[string]any {
 		"domains":           rep.Domains,
 		"secrets_masked":    secrets,
 		"libraries":         rec.Libraries,
+		"hypotheses":        scout.Generate(all, 25),
 		"errors":            rep.Errors,
 		"next":              "Libraries with repo_url+ref can go to start_framework_zeroday_hunt (pass recon_id). Full values of masked secrets are in the saved files.",
 	}

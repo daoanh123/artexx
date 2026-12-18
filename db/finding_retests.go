@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/cskwork/scopeweaver/locale"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -259,7 +260,15 @@ func (d *DB) FinishFindingRetest(id int64, status, reason string) error {
 	if kind == RetestValidation {
 		// An automatic validation only promotes a still-pending finding it
 		// reproduced; anything else is left for a human, never auto-closed.
-		if finalStatus == "completed" && verdict == "reproduced" {
+		// With N votes (setting finding_auto_validate_votes, default 1) the
+		// finding is confirmed once a majority of independent validators
+		// reproduced it (cain-agent's verification pool, run sequentially).
+		votes := ValidationVotes(tx)
+		var reproduced int
+		if err := tx.QueryRow(`SELECT count(*) FROM finding_retests WHERE finding_id=$1 AND kind='validation' AND status='completed' AND verdict='reproduced'`, findingID).Scan(&reproduced); err != nil {
+			return err
+		}
+		if finalStatus == "completed" && verdict == "reproduced" && reproduced >= votes/2+1 {
 			var cur string
 			if err := tx.QueryRow(`SELECT status FROM findings WHERE id=$1`, findingID).Scan(&cur); err != nil {
 				return err
@@ -302,13 +311,43 @@ func (d *DB) RecoverFindingRetests() error {
 	return err
 }
 
-// FindingsAwaitingValidation returns findings created at or after since that
-// never had an automatic validation, oldest first.
+// ValidationVotesKey is the number of independent validators per finding (1-5).
+const ValidationVotesKey = "finding_auto_validate_votes"
+
+type settingQuerier interface {
+	QueryRow(query string, args ...any) *sql.Row
+}
+
+// ValidationVotes reads the configured validator count (default 1, max 5).
+func ValidationVotes(q settingQuerier) int {
+	var raw string
+	if err := q.QueryRow(`SELECT value FROM settings WHERE key=$1`, ValidationVotesKey).Scan(&raw); err != nil {
+		return 1
+	}
+	n, err := strconv.Atoi(strings.TrimSpace(raw))
+	if err != nil || n < 1 {
+		return 1
+	}
+	if n > 5 {
+		return 5
+	}
+	return n
+}
+
+// FindingsAwaitingValidation returns pending findings created at or after
+// since that still need another independent validation: fewer than votes
+// attempts, no majority reached yet and a majority still possible, oldest first.
 func (d *DB) FindingsAwaitingValidation(ctx context.Context, since time.Time, limit int) ([]int64, error) {
+	votes := ValidationVotes(d)
+	need := votes/2 + 1
 	rows, err := d.QueryContext(ctx, `SELECT f.id FROM findings f
+	LEFT JOIN LATERAL (SELECT count(*) AS n,
+	   count(*) FILTER (WHERE r.status='completed' AND r.verdict='reproduced') AS yes
+	   FROM finding_retests r WHERE r.finding_id=f.id AND r.kind='validation') v ON true
 	WHERE f.created_at >= $1 AND f.status = 'pending'
-	  AND NOT EXISTS (SELECT 1 FROM finding_retests r WHERE r.finding_id=f.id AND (r.kind='validation' OR r.status IN ('pending','running')))
-	ORDER BY f.id LIMIT $2`, since, limit)
+	  AND NOT EXISTS (SELECT 1 FROM finding_retests r WHERE r.finding_id=f.id AND r.status IN ('pending','running'))
+	  AND v.n < $3::int AND v.yes < $4::int AND (v.n - v.yes) <= $3::int - $4::int
+	ORDER BY f.id LIMIT $2`, since, limit, votes, need)
 	if err != nil {
 		return nil, err
 	}

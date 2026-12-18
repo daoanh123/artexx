@@ -3593,6 +3593,9 @@ export const zeroday: Record<keyof typeof zerodaySource, string> = {
   sourceUpload: "アプリまたはアーカイブをアップロード",
   repoUrl: "リポジトリ URL",
   ref: "ブランチまたはタグ（任意）",
+  patchRef: "パッチ差分用の修正版（任意）",
+  patchRefHelp:
+    "セキュリティ修正を含むタグ、ブランチまたはコミット。上のバージョン（またはコミットの親）と差分を取り、そのバグをローカルで再現して未修正の亜種を探します。",
   file: "アプリケーションファイル",
   fileHelp:
     "APK/AAB、JAR/WAR/DEX、IPA、.NET EXE/DLL、ELF/Mach-O、またはソースの zip/tar。サーバーにインストール済みの逆コンパイラー（jadx、apktool、ilspycmd）は自動で実行され、それ以外はエージェントが処理します。",

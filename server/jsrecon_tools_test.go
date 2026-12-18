@@ -26,7 +26,7 @@ func TestJSReconAgentTool(t *testing.T) {
 	defer site.Close()
 	s := &Server{m: &Manager{dir: t.TempDir()}, ctx: context.Background()}
 	tools := s.reconTools()
-	if len(tools) != 2 || tools[0].Name() != "js_recon" || tools[1].Name() != "start_framework_zeroday_hunt" {
+	if len(tools) != 6 || tools[0].Name() != "js_recon" || tools[1].Name() != "start_framework_zeroday_hunt" {
 		t.Fatalf("unexpected tools")
 	}
 	in, _ := json.Marshal(map[string]any{"url": site.URL + "/"})
@@ -45,7 +45,7 @@ func TestJSReconAgentTool(t *testing.T) {
 	for _, c := range got.Content {
 		text += c.Text
 	}
-	for _, want := range []string{"recon_id", "/api/v1/users/", "recovered_sources"} {
+	for _, want := range []string{"recon_id", "/api/v1/users/", "recovered_sources", "hypotheses", "hunt-idor"} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("summary missing %q: %s", want, text)
 		}

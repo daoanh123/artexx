@@ -1777,7 +1777,14 @@ export interface ZeroDayStep {
 export interface ZeroDayHunt {
   id: string;
   name: string;
-  source: { kind: "github" | "upload"; repo_url?: string; ref?: string; file_name?: string; file_size?: number };
+  source: {
+    kind: "github" | "upload";
+    repo_url?: string;
+    ref?: string;
+    patch_ref?: string;
+    file_name?: string;
+    file_size?: number;
+  };
   platform: string;
   notes?: string;
   status: ZeroDayHuntStatus;

@@ -11,6 +11,9 @@ export const en = {
   sourceUpload: "Upload app or archive",
   repoUrl: "Repository URL",
   ref: "Branch or tag (optional)",
+  patchRef: "Fixed version for patch-diff (optional)",
+  patchRefHelp:
+    "Tag, branch or commit that contains a security fix. The hunt diffs it against the version above (or against the commit's parent), reproduces that bug locally and hunts unpatched variants.",
   file: "Application file",
   fileHelp:
     "APK/AAB, JAR/WAR/DEX, IPA, .NET EXE/DLL, ELF/Mach-O, or a zip/tar of the source. Decompilers installed on the server (jadx, apktool, ilspycmd) run automatically; anything else is left to the agents.",
@@ -57,6 +60,9 @@ export const ko: Record<keyof typeof en, string> = {
   sourceUpload: "앱 또는 압축 파일 업로드",
   repoUrl: "저장소 URL",
   ref: "브랜치 또는 태그(선택)",
+  patchRef: "패치 diff용 수정 버전(선택)",
+  patchRefHelp:
+    "보안 수정이 들어간 태그, 브랜치 또는 커밋입니다. 위 버전(또는 커밋의 부모)과 diff하여 해당 버그를 로컬에서 재현하고 패치되지 않은 변종을 찾습니다.",
   file: "애플리케이션 파일",
   fileHelp:
     "APK/AAB, JAR/WAR/DEX, IPA, .NET EXE/DLL, ELF/Mach-O 또는 소스 zip/tar. 서버에 설치된 디컴파일러(jadx, apktool, ilspycmd)는 자동으로 실행되며, 나머지는 에이전트가 처리합니다.",

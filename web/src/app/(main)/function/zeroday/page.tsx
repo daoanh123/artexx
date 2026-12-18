@@ -84,6 +84,7 @@ function NewHuntCard({ onStarted }: { onStarted: () => void }) {
   const [source, setSource] = React.useState<"github" | "upload">("github");
   const [repoUrl, setRepoUrl] = React.useState("");
   const [ref, setRef] = React.useState("");
+  const [patchRef, setPatchRef] = React.useState("");
   const [file, setFile] = React.useState<File | null>(null);
   const [name, setName] = React.useState("");
   const [platform, setPlatform] = React.useState<string>("github");
@@ -107,6 +108,7 @@ function NewHuntCard({ onStarted }: { onStarted: () => void }) {
         source,
         repoUrl: source === "github" ? repoUrl.trim() : undefined,
         ref: source === "github" ? ref.trim() : undefined,
+        patchRef: source === "github" ? patchRef.trim() : undefined,
         file: source === "upload" ? (file ?? undefined) : undefined,
         name: name.trim(),
         platform,
@@ -115,6 +117,7 @@ function NewHuntCard({ onStarted }: { onStarted: () => void }) {
       toast.success(t("zeroday.started"));
       setRepoUrl("");
       setRef("");
+      setPatchRef("");
       setFile(null);
       setName("");
       setNotes("");
@@ -158,6 +161,17 @@ function NewHuntCard({ onStarted }: { onStarted: () => void }) {
               <div className="flex flex-col gap-2">
                 <Label htmlFor="zd-ref">{t("zeroday.ref")}</Label>
                 <Input id="zd-ref" value={ref} onChange={(e) => setRef(e.target.value)} placeholder="main" />
+              </div>
+              <div className="flex flex-col gap-2 md:col-span-2">
+                <Label htmlFor="zd-patch-ref">{t("zeroday.patchRef")}</Label>
+                <Input
+                  id="zd-patch-ref"
+                  value={patchRef}
+                  onChange={(e) => setPatchRef(e.target.value)}
+                  placeholder="v1.2.4"
+                  autoComplete="off"
+                />
+                <p className="text-muted-foreground text-xs">{t("zeroday.patchRefHelp")}</p>
               </div>
             </>
           ) : (
@@ -252,7 +266,7 @@ function HuntTable({ hunts }: { hunts: ZeroDayHunt[] }) {
         {hunts.map((h) => {
           const src =
             h.source.kind === "github"
-              ? `${h.source.repo_url ?? ""}${h.source.ref ? `@${h.source.ref}` : ""}`
+              ? `${h.source.repo_url ?? ""}${h.source.ref ? `@${h.source.ref}` : ""}${h.source.patch_ref ? ` → ${h.source.patch_ref}` : ""}`
               : `${h.source.file_name ?? ""}${h.artifact_kind ? ` (${h.artifact_kind})` : ""}`;
           const steps = h.steps ?? [];
           return (

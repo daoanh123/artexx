@@ -2314,6 +2314,11 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 500, err)
 		return
 	}
+	// Exports leave the platform: scrub credentials from the finding text
+	// unless the caller explicitly opts out with redact=0. Stored rows are untouched.
+	if q.Get("redact") != "0" {
+		redactFindings(fs)
+	}
 
 	stage, err := os.MkdirTemp("", "scopeweaver-finding-export-")
 	if err != nil {
