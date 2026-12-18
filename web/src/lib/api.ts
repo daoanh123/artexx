@@ -22,6 +22,8 @@ import type {
   BatchCategoryItem,
   BatchControlItem,
   ChatAttachment,
+  CloudAuditKind,
+  CloudAuditResult,
   CommandRecord,
   Company,
   CompanyScopeMutation,
@@ -54,6 +56,9 @@ import type {
   InterceptDetail,
   InterceptPending,
   InterceptRule,
+  JsRecon,
+  JsReconHunt,
+  JsReconReport,
   JudgeConfig,
   JudgeUsage,
   LLMModelDetail,
@@ -631,6 +636,31 @@ export const api = {
     a.remove();
     URL.revokeObjectURL(url);
   },
+  // ---- cloud audit ----
+  cloudAudit: (input: {
+    kind: CloudAuditKind;
+    provider?: string;
+    content?: string;
+    files?: { name: string; content: string }[];
+  }) => post<CloudAuditResult>("/cloudaudit/analyze", input),
+  // ---- JS recon ----
+  jsRecons: () => get<{ recons: JsRecon[] | null }>("/jsrecon").then((r) => arr(r.recons)),
+  jsRecon: (id: string) => get<{ recon: JsRecon; report: JsReconReport | null }>(`/jsrecon/${encodeURIComponent(id)}`),
+  startJsRecon: (input: {
+    url: string;
+    mode: "auto" | "manual";
+    max_scripts?: number;
+    platform?: string;
+    cookie?: string;
+    notes?: string;
+  }) => post<JsRecon>("/jsrecon", input),
+  jsReconHunts: (
+    id: string,
+    items: { package?: string; name: string; repo_url: string; ref?: string; version?: string }[],
+    platform?: string,
+  ) => post<{ hunts: JsReconHunt[]; recon: JsRecon }>(`/jsrecon/${encodeURIComponent(id)}/hunts`, { items, platform }),
+  jsReconAnalyze: (id: string) =>
+    post<{ task_id: string; recon: JsRecon }>(`/jsrecon/${encodeURIComponent(id)}/analyze`),
   // ---- 0-day hunt ----
   zeroDayHunts: () =>
     get<{ hunts: ZeroDayHunt[] | null; platforms: string[] }>("/zeroday/hunts").then((r) => arr(r.hunts)),
@@ -639,6 +669,7 @@ export const api = {
     source: "github" | "upload";
     repoUrl?: string;
     ref?: string;
+    patchRef?: string;
     file?: File;
     name?: string;
     platform: string;
@@ -648,6 +679,7 @@ export const api = {
     fd.append("source", input.source);
     if (input.repoUrl) fd.append("repo_url", input.repoUrl);
     if (input.ref) fd.append("ref", input.ref);
+    if (input.patchRef) fd.append("patch_ref", input.patchRef);
     if (input.file) fd.append("file", input.file);
     if (input.name) fd.append("name", input.name);
     fd.append("platform", input.platform);

@@ -5,11 +5,13 @@
 
 import { LOCALES, type Locale } from "./config.ts";
 import * as app from "./messages/app.ts";
+import * as cloudAudit from "./messages/cloudAudit.ts";
 import * as common from "./messages/common.ts";
 import * as english from "./messages/english.ts";
 import * as es from "./messages/es.ts";
 import * as interfaceMessages from "./messages/interface.ts";
 import * as ja from "./messages/ja.ts";
+import * as jsRecon from "./messages/jsRecon.ts";
 import * as providers from "./messages/providers.ts";
 import * as settings from "./messages/settings.ts";
 import * as taskSkills from "./messages/taskSkills.ts";
@@ -26,6 +28,8 @@ const namespaces = {
   common,
   zeroday,
   taskSkills,
+  cloudAudit,
+  jsRecon,
 };
 
 type Namespaces = typeof namespaces;

@@ -1777,7 +1777,14 @@ export interface ZeroDayStep {
 export interface ZeroDayHunt {
   id: string;
   name: string;
-  source: { kind: "github" | "upload"; repo_url?: string; ref?: string; file_name?: string; file_size?: number };
+  source: {
+    kind: "github" | "upload";
+    repo_url?: string;
+    ref?: string;
+    patch_ref?: string;
+    file_name?: string;
+    file_size?: number;
+  };
   platform: string;
   notes?: string;
   status: ZeroDayHuntStatus;
@@ -1788,4 +1795,90 @@ export interface ZeroDayHunt {
   dir: string;
   created_at: string;
   updated_at: string;
+}
+
+export type CloudAuditKind = "iam" | "k8s" | "terraform" | "storage";
+export type CloudAuditSeverity = "critical" | "high" | "medium" | "low" | "info";
+
+export interface CloudAuditFinding {
+  rule_id: string;
+  severity: CloudAuditSeverity;
+  resource: string;
+  title: string;
+  detail?: string;
+  evidence?: Record<string, unknown>;
+}
+
+export interface CloudAuditResult {
+  kind: CloudAuditKind;
+  provider?: string;
+  findings: CloudAuditFinding[];
+  graph?: {
+    nodes: { id: string; type: string; label: string }[];
+    edges: { from: string; to: string; label: string }[];
+  };
+  paths?: string[][];
+  summary: Record<CloudAuditSeverity, number>;
+  warnings?: string[];
+  dot?: string;
+}
+
+export interface JsReconLibrary {
+  name: string;
+  package?: string;
+  version?: string;
+  sources: string[];
+  repo_url?: string;
+  ref?: string;
+  resolved: boolean;
+}
+
+export interface JsReconHunt {
+  package: string;
+  name: string;
+  repo_url: string;
+  ref?: string;
+  hunt_id?: string;
+  error?: string;
+  auto: boolean;
+}
+
+export interface JsRecon {
+  id: string;
+  target: string;
+  mode: "auto" | "manual";
+  platform: string;
+  notes?: string;
+  max_scripts: number;
+  status: "running" | "done" | "failed";
+  error?: string;
+  dir: string;
+  files: number;
+  endpoints: number;
+  secrets: number;
+  libraries: JsReconLibrary[] | null;
+  hunts: JsReconHunt[] | null;
+  analysis_task_id?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface JsReconReport {
+  target: string;
+  final_url: string;
+  files: {
+    url: string;
+    saved?: string;
+    size: number;
+    status: number;
+    third_party: boolean;
+    source_map?: string;
+    map_sources?: number;
+    error?: string;
+  }[];
+  endpoints: { value: string; api: boolean; count: number }[];
+  domains: string[];
+  secrets: { kind: string; masked: string; file: string }[];
+  libraries: JsReconLibrary[];
+  errors?: string[];
 }

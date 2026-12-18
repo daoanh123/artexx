@@ -73,6 +73,7 @@ type zeroDaySource struct {
 	Kind     string `json:"kind"` // github | upload
 	RepoURL  string `json:"repo_url,omitempty"`
 	Ref      string `json:"ref,omitempty"`
+	PatchRef string `json:"patch_ref,omitempty"` // fixed tag/branch/commit: 1-day patch diff → variant hunting
 	FileName string `json:"file_name,omitempty"`
 	FileSize int64  `json:"file_size,omitempty"`
 }
@@ -315,7 +316,12 @@ func (s *Server) zeroDayCreate(w http.ResponseWriter, r *http.Request) {
 			writeErr(w, 400, "Invalid branch or tag")
 			return
 		}
-		h.Source = zeroDaySource{Kind: "github", RepoURL: strings.TrimSuffix(cloneURL, ".git"), Ref: ref}
+		patchRef := form("patch_ref")
+		if patchRef != "" && !validGitRef(patchRef) {
+			writeErr(w, 400, "Invalid branch or tag")
+			return
+		}
+		h.Source = zeroDaySource{Kind: "github", RepoURL: strings.TrimSuffix(cloneURL, ".git"), Ref: ref, PatchRef: patchRef}
 		if h.Name == "" {
 			h.Name = owner + "/" + repo
 		}
@@ -391,6 +397,9 @@ func (s *Server) runZeroDayHunt(h *zeroDayHunt) {
 		}
 		h.step("clone", strings.TrimSpace(h.Source.RepoURL+" "+h.Source.Ref), true)
 		h.ArtifactKind = "source"
+		if h.Source.PatchRef != "" {
+			h.Steps = append(h.Steps, preparePatchDiff(s.ctx, h, huntDir)...)
+		}
 	case "upload":
 		in := filepath.Join(huntDir, "input", h.Source.FileName)
 		kind, err := detectArtifact(in)
@@ -740,6 +749,9 @@ func zeroDayBrief(h *zeroDayHunt, huntDir string) string {
 			ref = "default branch"
 		}
 		fmt.Fprintf(&b, "- GitHub repository: %s (%s, shallow clone)\n", h.Source.RepoURL, ref)
+		if h.Source.PatchRef != "" {
+			fmt.Fprintf(&b, "- Security patch: %s (fixed) — source/ is the vulnerable version before it\n", h.Source.PatchRef)
+		}
 	case "upload":
 		fmt.Fprintf(&b, "- Uploaded build: %s/input/%s (%d bytes, detected: %s)\n", huntDir, h.Source.FileName, h.Source.FileSize, h.ArtifactKind)
 	}
@@ -755,6 +767,9 @@ func zeroDayBrief(h *zeroDayHunt, huntDir string) string {
 	}
 	if h.Notes != "" {
 		fmt.Fprintf(&b, "\n## Focus from the requester\n\n%s\n", h.Notes)
+	}
+	if h.Source.PatchRef != "" {
+		b.WriteString(patchDiffBrief(huntDir))
 	}
 	b.WriteString(`
 ## Method

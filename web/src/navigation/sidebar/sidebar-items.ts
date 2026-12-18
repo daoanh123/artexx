@@ -6,6 +6,7 @@ import {
   Brain,
   Bug,
   ClipboardList,
+  Cloud,
   Crosshair,
   FolderOpen,
   FolderSync,
@@ -14,6 +15,7 @@ import {
   MessageSquare,
   Network,
   Plug,
+  Radar,
   Radio,
   ScrollText,
   Settings2,
@@ -110,6 +112,22 @@ export const sidebarItems: NavGroup[] = [
         },
         url: "/function/zeroday",
         icon: Crosshair,
+      },
+      {
+        id: "cloud-audit",
+        get title() {
+          return swt("cloudAudit.navTitle");
+        },
+        url: "/function/cloud-audit",
+        icon: Cloud,
+      },
+      {
+        id: "js-recon",
+        get title() {
+          return swt("jsRecon.navTitle");
+        },
+        url: "/function/js-recon",
+        icon: Radar,
       },
       {
         id: "traffic",

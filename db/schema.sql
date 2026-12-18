@@ -1150,6 +1150,9 @@ CREATE TABLE IF NOT EXISTS finding_retests (
     started_at TIMESTAMPTZ,
     finished_at TIMESTAMPTZ
 );
+-- kind: manual (started from finding details) or validation (automatic, independent
+-- check of a newly reported finding by a different agent session than the finder).
+ALTER TABLE finding_retests ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'manual';
 CREATE INDEX IF NOT EXISTS idx_finding_retests_history ON finding_retests(finding_id, id DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_finding_retests_active ON finding_retests(finding_id)
     WHERE status IN ('pending','running');
