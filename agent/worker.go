@@ -393,6 +393,7 @@ func (w *Worker) execute(ctx context.Context, name string, taskID int64, as *db.
 		sysBody += constraintBlock(ts, locale.FromContext(ctx)) // Inject operating constraints for strict worker compliance.
 	}
 	// Append intent, anchored assets, and startup instruction after the system body, like constraints.
+	sysBody += renderKnowledgeBase(locale.FromContext(ctx))
 	sysBody += renderIntentTask(intent)
 	if as != nil {
 		if ids := intentAssetIDs(intent); len(ids) > 0 {
