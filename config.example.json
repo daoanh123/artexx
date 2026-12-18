@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy to config.json, or select another path with SCOPEWEAVER_CONFIG. Only database and skill_dir are read from this file. Configure LLM options through environment variables or application settings.",
+  "_comment": "Copy to config.json, or select another path with SCOPEWEAVER_CONFIG. Only database, skill_dir and knowledge_dir are read from this file. Configure LLM options through environment variables or application settings.",
   "_comment_database": "PostgreSQL connection. SCOPEWEAVER_PG_DSN overrides database. Use either individual fields below or database.dsn with a complete connection string.",
   "database": {
     "host": "127.0.0.1",
@@ -16,5 +16,7 @@
     }
   },
   "_comment_skill_dir": "Skill root: each child directory contains SKILL.md. Precedence: SCOPEWEAVER_SKILL_DIR, this field, then skills/ beside the executable. Omit or leave empty for the default. Relative paths resolve against the working directory.",
-  "skill_dir": "/opt/scopeweaver/skills"
+  "skill_dir": "/opt/scopeweaver/skills",
+  "_comment_knowledge_dir": "Offline knowledge base (PayloadsAllTheThings, HackTricks, nuclei-templates, ...) fetched by scripts/fetch-knowledge.sh. Precedence: SCOPEWEAVER_KNOWLEDGE_DIR, this field, then knowledge/ beside the executable. Workers get a search hint only when it contains at least one collection folder.",
+  "knowledge_dir": ""
 }

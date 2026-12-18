@@ -256,7 +256,21 @@ Hoặc thủ công với Docker: `docker compose up -d --build scopeweaver`.
 
 ---
 
-## 9. Xử lý sự cố thường gặp
+## 9. Kho kiến thức offline (tùy chọn)
+
+Worker có thể tra cứu kho tài liệu cục bộ trước khi đoán payload: PayloadsAllTheThings, InternalAllTheThings, HackTricks, HackTricks Cloud, nuclei-templates, vulhub (SecLists tải riêng nếu cần). Cần có `git`.
+
+```bash
+cd <thư mục chứa binary scopeweaver>   # ví dụ thư mục chạy ./start.sh
+./scripts/fetch-knowledge.sh            # tải vào ./knowledge (khoảng vài GB)
+./scripts/fetch-knowledge.sh "" SecLists  # chỉ tải thêm một bộ
+```
+
+- Chạy lại script để cập nhật (`git pull`). Không cần khởi động lại server, intent kế tiếp sẽ thấy ngay.
+- Đặt chỗ khác: biến `SCOPEWEAVER_KNOWLEDGE_DIR` hoặc `knowledge_dir` trong `config.json`. Với Docker, nên đặt `SCOPEWEAVER_KNOWLEDGE_DIR=/app/data/knowledge` để dữ liệu nằm trong volume.
+- Khi thư mục có ít nhất một bộ tài liệu, prompt của worker được thêm đường dẫn và gợi ý `rg -il "<từ khóa>" <thư mục>`. Không có thư mục thì prompt giữ nguyên.
+
+## 10. Xử lý sự cố thường gặp
 
 | Hiện tượng | Cách xử lý |
 | --- | --- |

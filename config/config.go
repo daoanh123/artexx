@@ -29,6 +29,7 @@ type Database struct {
 type Config struct {
 	Database             Database `json:"database"`
 	SkillDir             string   `json:"skill_dir"`
+	KnowledgeDir         string   `json:"knowledge_dir"`
 	LLM                  LLM      `json:"llm"`
 	LocalLLMOnly         bool     `json:"local_llm_only"`
 	LocalLLMAllowedCIDRs []string `json:"local_llm_allowed_cidrs"`
@@ -133,6 +134,23 @@ func SkillDir() string {
 	}
 	_ = os.MkdirAll(d, 0o755)
 	return d
+}
+
+// KnowledgeDir returns the offline knowledge-base root (PayloadsAllTheThings,
+// HackTricks, nuclei-templates, ... cloned by scripts/fetch-knowledge.sh) with precedence:
+//
+//	env SCOPEWEAVER_KNOWLEDGE_DIR  >  config file (knowledge_dir)  >  BaseDir()/knowledge
+//
+// Unlike SkillDir it is NOT created: an absent or empty directory simply means the
+// knowledge base is not installed and agents get no knowledge-base hint.
+func KnowledgeDir() string {
+	if v := strings.TrimSpace(os.Getenv("SCOPEWEAVER_KNOWLEDGE_DIR")); v != "" {
+		return v
+	}
+	if v := strings.TrimSpace(Load().KnowledgeDir); v != "" {
+		return v
+	}
+	return filepath.Join(BaseDir(), "knowledge")
 }
 
 // PostgresDSN resolves the connection string with precedence:
